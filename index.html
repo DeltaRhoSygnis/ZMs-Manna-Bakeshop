@@ -3,263 +3,554 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zm's Manna Bakeshop - Home</title>
+
+  <title>Zm's Manna Bakeshop — Toasted Biscocho, Hopia &amp; Mammon | Valencia City</title>
+  <meta name="description" content="Toasted biscocho, hopia and mammon baked in small batches in P-2 Lumbo, Valencia City, Bukidnon. 100 g retail pouches and wholesale cartons across Mindanao. Call 0926-177-4681.">
+  <meta name="theme-color" content="#fbf7ee">
+  <link rel="canonical" href="https://zms-manna-bakeshop.pages.dev/">
+
+  <!-- Link previews: Facebook is how this bakery actually gets shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Zm's Manna Bakeshop">
+  <meta property="og:title" content="Zm's Manna Bakeshop — toasted biscocho, hopia &amp; mammon, Valencia City">
+  <meta property="og:description" content="Small-batch bakehouse in P-2 Lumbo, Valencia City, Bukidnon. 100 g retail pouches and wholesale cartons across Mindanao.">
+  <meta property="og:image" content="https://zms-manna-bakeshop.pages.dev/assets/og-image.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_PH">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" href="assets/favicon.ico">
 
   <!-- banner is the LCP image: fetch it as early as possible -->
   <link rel="preload" as="image" href="assets/banner.webp" fetchpriority="high">
 
-  <!-- Google Fonts: Fraunces & Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Self-hosted typefaces (105 KB, latin subset): Playfair Display for
+       display and italic accents, Plus Jakarta Sans for the interface.
+       Preloaded so they are usually resolved before first paint; `swap` in
+       fonts.css guarantees the copy is never hidden behind a slow font. -->
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-display-latin-var.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/playfair-display-latin-italic-var.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/plus-jakarta-sans-latin-var.woff2" crossorigin>
 
-  <!-- Single consolidated stylesheet entry point -->
-  <link rel="stylesheet" href="styles/main.css?v=7">
+  <!-- Six external stylesheets in cascade order. No @import: that makes the
+       browser discover each file serially and blocks first paint.
+       animation.css is last so the motion layer and the reduced-motion policy
+       have the final say over motion declared in the component files. -->
+  <link rel="stylesheet" href="styles/fonts.css?v=29">
+  <link rel="stylesheet" href="styles/tokens.css?v=29">
+  <link rel="stylesheet" href="styles/components.css?v=29">
+  <link rel="stylesheet" href="styles/sections.css?v=29">
+  <link rel="stylesheet" href="styles/editorial.css?v=29">
+  <link rel="stylesheet" href="styles/animation.css?v=29">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "Zm's Manna Bakeshop",
+    "description": "Small-batch bakehouse producing toasted biscocho, hopia, mammon, patatas and pasalubong in P-2 Lumbo, Valencia City, Bukidnon.",
+    "url": "https://zms-manna-bakeshop.pages.dev/",
+    "image": "https://zms-manna-bakeshop.pages.dev/assets/og-image.webp",
+    "telephone": "+63-926-177-4681",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "P-2 Malinawon, Lumbo",
+      "addressLocality": "Valencia City",
+      "addressRegion": "Bukidnon",
+      "addressCountry": "PH"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      "opens": "07:00",
+      "closes": "18:00"
+    }
+  }
+  </script>
 </head>
 <body>
 
-  <!-- ==========================================
-       1. HEADER / NAVIGATION
-       Sticky header with logo, navigation, and CTA
-       ========================================== -->
+  <a href="#main" class="skip-link">Skip to content</a>
 
+  <!-- 1. Header and navigation -->
   <header class="header" role="banner">
-    <div class="container header__row">
+    <div class="container">
 
-      <!-- Bakery Logo & Title -->
       <a href="#home" class="logo" aria-label="Zm's Manna Bakeshop - Home">
-        <img src="assets/ZmsLogo.webp" alt="" class="logo__img" aria-hidden="true">
-        <div class="logo__text">
-          <span class="logo__name">Zm's Manna</span>
-          <span class="logo__location">Bakeshop · Valencia</span>
-        </div>
+        <img src="assets/ZmsLogo.webp" alt="" aria-hidden="true">
+        <span>
+          <strong>Zm's Manna</strong>
+          <small>Valencia City · Bukidnon</small>
+        </span>
       </a>
 
-      <!-- Navigation links -->
-      <nav class="nav" aria-label="Main navigation">
-        <ul class="nav__list">
-          <li><a href="#home" class="nav__link" aria-current="page">Home</a></li>
-          <li><a href="#products" class="nav__link">Products</a></li>
-          <li><a href="#packaging" class="nav__link">Packaging</a></li>
-          <li><a href="#about" class="nav__link">About</a></li>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#packaging">Wholesale</a></li>
+          <li><a href="#about">Our story</a></li>
+          <li class="nav-visit"><a href="#contact">Visit Lumbo</a></li>
         </ul>
       </nav>
 
-      <!-- Contact CTA Button -->
-      <div class="header__cta">
-        <a href="#contact" class="btn btn--primary">Contact Us</a>
-      </div>
+      <a href="#contact" class="btn btn-dark">Inquire wholesale</a>
+
     </div>
     <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <!-- ==========================================
-       2. BANNER SECTION
-       Full-bleed banner with background image, scrim, grain overlay
-       ========================================== -->
+  <main id="main">
 
+  <!-- 2. Banner: full-bleed image, scrim and grain overlays -->
   <section class="banner" id="home" aria-labelledby="banner-headline">
-    <div class="banner__media" aria-hidden="true">
-      <img
-        src="assets/banner.webp"
-        alt="Zm's Manna biscuit pouches arranged on a wooden table beside coffee and fresh biscuits"
-        width="1920"
-        height="1080"
-        fetchpriority="high"
-        decoding="async"
-      >
-    </div>
-    <div class="banner__scrim" aria-hidden="true"></div>
-    <div class="banner__grain" aria-hidden="true"></div>
+    <img
+      src="assets/banner.webp"
+      alt="Zm's Manna biscuit pouches arranged on a wooden table beside coffee and fresh biscuits"
+      width="1375"
+      height="767"
+      fetchpriority="high"
+      decoding="async"
+    >
+    <div class="banner-scrim" aria-hidden="true"></div>
+    <div class="banner-grain" aria-hidden="true"></div>
 
-    <div class="container banner__inner">
-      <div class="banner__copy">
-        <p class="tag tag--gold">Fresh From Valencia City</p>
-        <h1 id="banner-headline" class="banner__headline">Local Biscuits, Bread & Pasalubong from Valencia City</h1>
-        <p class="banner__lede">
-          Zm's Manna Bakeshop provides quality baked biscuits, toasted bread, and pasalubong
-          favorites produced in P-2 Lumbo, Valencia City, Bukidnon for individual customers and
-          bulk wholesale buyers across Mindanao.
-        </p>
-        <div class="banner__actions">
-          <a href="#contact" class="btn btn--banner-primary">Contact Us</a>
-          <a href="#products" class="btn btn--banner-ghost">View Products</a>
-        </div>
+    <div class="container banner-inner">
+      <h1 id="banner-headline">
+        The Golden Crunch of Valencia.
+      </h1>
+
+      <h2 class="banner-motto">&ldquo;Love at first bite!&rdquo;</h2>
+
+      <p class="banner-lede">
+        Twice-toasted artisanal biscocho and hearth pastries, baked slowly with butter,
+        Bukidnon cane sugar, and patient heritage.
+      </p>
+
+      <p class="banner-body">
+        Every dawn in P-2 Lumbo, fresh artisan loaves are baked through, chilled,
+        precision-sliced, and double-brushed with dairy butter and cane crystals. Slipped back
+        into the oven for a second low roast, each slice gains the crystalline golden snap that
+        travelers carry across Mindanao.
+      </p>
+
+      <div class="banner-actions">
+        <a href="#products" class="btn btn-banner-primary">Explore specialties</a>
+        <a href="#packaging" class="btn btn-banner-ghost">Wholesale &amp; reseller inquiries</a>
       </div>
+
     </div>
   </section>
 
-  <!-- ==========================================
-       3. PRODUCT COLLECTION (Looping Carousel)
-       Interactive product showcase with drag/swipe/keyboard navigation
-       ========================================== -->
+  <div class="section-divider" aria-hidden="true"><span>✦</span></div>
 
-  <section class="collection" id="products" aria-labelledby="products-title">
-    <div class="container collection__header">
-      <div class="collection__intro">
-        <h2 class="collection__title" id="products-title">Take home a taste of Valencia.</h2>
+  <!-- 3. The bakehouse band: the first thing after the hero, because the
+       story is the reason the crunch is worth paying for. -->
+  <section class="section story" id="story" aria-labelledby="story-title">
+    <div class="container">
+      <div class="story-intro">
+        <p class="section-kicker">How we bake</p>
+        <h2 id="story-title">&ldquo;Everything starts as real bread.&rdquo;</h2>
+        <p class="story-body">
+          We slice it, brush it with pure golden butter and raw sugar, then send it through the
+          oven a second time until the sugar sets glassy. That second pass is the signature
+          crunch in every biscocho and mammon we pack.
+        </p>
+        <p class="story-body">
+          The hopia and cookie de longa are folded and filled by hand, then sealed in clear
+          pouches with the ingredients, allergens, and expiry printed on the front. Sealing is
+          what lets a pouch ride a bus to Cagayan de Oro and still be worth opening at the other
+          end.
+        </p>
       </div>
+
+      <ul class="story-ledger">
+        <li>Est. Valencia City 2018</li>
+        <li>100 g fresh heat-sealed pouches</li>
+        <li>Mindanao-wide transit</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"><span>✦</span></div>
+
+  <!-- 3. Product collection: CSS-only scroll-snap carousel.
+       Swiping and snapping are CSS (sections.css); the "01"…"20" corner
+       numbers are a CSS counter in the same file. -->
+  <section class="collection" id="products" aria-labelledby="products-title">
+    <div class="container">
+      <h2 class="collection-title" id="products-title">Take home a taste of Valencia.</h2>
     </div>
 
-    <!-- CSS-only carousel: scroll-snap. Each card is a link to its modal (:target). -->
-    <div class="showcase" id="product-carousel">
+    <!-- each card is a link to its modal (:target), the carousel is pure CSS -->
+    <div class="showcase">
       <div
-        class="showcase__viewport"
+        class="showcase-viewport"
         tabindex="0"
         role="group"
         aria-roledescription="carousel"
-        aria-label="Six baked favorites. Scroll sideways to browse."
+        aria-label="Baked favorites. Swipe or scroll sideways to browse."
       >
-        <ul class="showcase__track">
+        <ul class="showcase-track">
 
-          <li class="showcase__item" id="slide-0">
+          <li>
             <a class="product-card" href="#product-modal-toasted-biscocho" aria-label="Open details for Toasted Biscocho">
-              <span class="product-card__media">
-                <span class="product-card__index" aria-hidden="true">01</span>
-                <span class="product-card__badge">Bestseller</span>
+              <div class="product-media">
+                <span class="product-badge">Bestseller</span>
                 <img
                   src="assets/products/biscocho.webp"
                   alt="Zm's Manna Toasted Biscocho pouch with toasted bread slices"
-                  width="1100" height="1375" decoding="async"
+                  width="1100" height="1100" decoding="async"
                 >
-              </span>
-              <span class="product-card__body">
-                <span class="product-card__category">Toasted specialties</span>
-                <span class="product-card__name">Toasted Biscocho</span>
-                <span class="product-card__footer">
-                  <span class="product-card__spec">100 g &middot; sealed pouch</span>
-                  <span class="product-card__cta">
+              </div>
+              <div class="product-body">
+                <span>Toasted specialties</span>
+                <h3>Toasted Biscocho</h3>
+                <span>
+                  <span>100 g &middot; sealed pouch</span>
+                  <span>
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
                 </span>
-              </span>
+              </div>
             </a>
           </li>
 
-          <li class="showcase__item" id="slide-1">
+          <li>
             <a class="product-card" href="#product-modal-hopia-choco" aria-label="Open details for Hopia Choco">
-              <span class="product-card__media">
-                <span class="product-card__index" aria-hidden="true">02</span>
-                <span class="product-card__badge">Rich filling</span>
+              <div class="product-media">
+                <span class="product-badge">Rich filling</span>
                 <img
                   src="assets/products/hopia.webp"
                   alt="Zm's Manna Hopia Choco pouch with chocolate-filled pastries on a plate"
-                  width="1100" height="1375" decoding="async"
+                  width="1100" height="1080" decoding="async"
                 >
-              </span>
-              <span class="product-card__body">
-                <span class="product-card__category">Chocolate-filled</span>
-                <span class="product-card__name">Hopia Choco</span>
-                <span class="product-card__footer">
-                  <span class="product-card__spec">100 g &middot; sealed pouch</span>
-                  <span class="product-card__cta">
+              </div>
+              <div class="product-body">
+                <span>Chocolate-filled</span>
+                <h3>Hopia Choco</h3>
+                <span>
+                  <span>100 g &middot; sealed pouch</span>
+                  <span>
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
                 </span>
-              </span>
+              </div>
             </a>
           </li>
 
-          <li class="showcase__item" id="slide-2">
+          <li>
             <a class="product-card" href="#product-modal-toasted-mammon" aria-label="Open details for Toasted Mammon">
-              <span class="product-card__media">
-                <span class="product-card__index" aria-hidden="true">03</span>
-                <span class="product-card__badge">Light & airy</span>
+              <div class="product-media">
+                <span class="product-badge">Light &amp; airy</span>
                 <img
                   src="assets/products/mammon.webp"
                   alt="Two pouches of Zm's Manna Toasted Mammon"
                   width="1100" height="1467" decoding="async"
                 >
-              </span>
-              <span class="product-card__body">
-                <span class="product-card__category">Toasted specialties</span>
-                <span class="product-card__name">Toasted Mammon</span>
-                <span class="product-card__footer">
-                  <span class="product-card__spec">100 g &middot; sealed pouch</span>
-                  <span class="product-card__cta">
+              </div>
+              <div class="product-body">
+                <span>Toasted specialties</span>
+                <h3>Toasted Mammon</h3>
+                <span>
+                  <span>100 g &middot; sealed pouch</span>
+                  <span>
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
                 </span>
-              </span>
+              </div>
             </a>
           </li>
 
-          <li class="showcase__item" id="slide-3">
+          <li>
             <a class="product-card" href="#product-modal-patatas" aria-label="Open details for Patatas Biscuits">
-              <span class="product-card__media">
-                <span class="product-card__index" aria-hidden="true">04</span>
-                <span class="product-card__badge">Coffee pairing</span>
+              <div class="product-media">
+                <span class="product-badge">Coffee pairing</span>
                 <img
                   src="assets/products/patatas.webp"
                   alt="Zm's Manna Patatas pouches with a plate of crisp biscuits"
                   width="1100" height="1375" decoding="async"
                 >
-              </span>
-              <span class="product-card__body">
-                <span class="product-card__category">Crisp & light</span>
-                <span class="product-card__name">Patatas Biscuits</span>
-                <span class="product-card__footer">
-                  <span class="product-card__spec">100 g &middot; sealed pouch</span>
-                  <span class="product-card__cta">
+              </div>
+              <div class="product-body">
+                <span>Crisp &amp; light</span>
+                <h3>Patatas Biscuits</h3>
+                <span>
+                  <span>100 g &middot; sealed pouch</span>
+                  <span>
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
                 </span>
-              </span>
+              </div>
             </a>
           </li>
 
-          <li class="showcase__item" id="slide-4">
+          <li>
             <a class="product-card" href="#product-modal-cookie-de-longa" aria-label="Open details for Cookie de Longa">
-              <span class="product-card__media">
-                <span class="product-card__index" aria-hidden="true">05</span>
-                <span class="product-card__badge">Sesame</span>
+              <div class="product-media">
+                <span class="product-badge">Sesame</span>
                 <img
                   src="assets/products/cookie-de-longga.webp"
                   alt="Zm's Manna Cookie de Longa pouch with sesame cookies"
                   width="1100" height="1100" decoding="async"
                 >
-              </span>
-              <span class="product-card__body">
-                <span class="product-card__category">Sesame cookies</span>
-                <span class="product-card__name">Cookie de Longa</span>
-                <span class="product-card__footer">
-                  <span class="product-card__spec">100 g &middot; sealed pouch</span>
-                  <span class="product-card__cta">
+              </div>
+              <div class="product-body">
+                <span>Sesame cookies</span>
+                <h3>Cookie de Longa</h3>
+                <span>
+                  <span>100 g &middot; sealed pouch</span>
+                  <span>
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
                 </span>
-              </span>
+              </div>
             </a>
           </li>
 
-          <li class="showcase__item" id="slide-5">
+          <li>
             <a class="product-card" href="#product-modal-special-biscocho" aria-label="Open details for Special Biscocho">
-              <span class="product-card__media">
-                <span class="product-card__index" aria-hidden="true">06</span>
-                <span class="product-card__badge">Special cut</span>
+              <div class="product-media">
+                <span class="product-badge">Special cut</span>
                 <img
                   src="assets/products/biscocho2.webp"
                   alt="Two pouches of Zm's Manna Special Biscocho"
                   width="1100" height="1467" decoding="async"
                 >
-              </span>
-              <span class="product-card__body">
-                <span class="product-card__category">Toasted specialties</span>
-                <span class="product-card__name">Special Biscocho</span>
-                <span class="product-card__footer">
-                  <span class="product-card__spec">100 g &middot; sealed pouch</span>
-                  <span class="product-card__cta">
+              </div>
+              <div class="product-body">
+                <span>Toasted specialties</span>
+                <h3>Special Biscocho</h3>
+                <span>
+                  <span>100 g &middot; sealed pouch</span>
+                  <span>
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
                 </span>
-              </span>
+              </div>
+            </a>
+          </li>
+
+          <li>
+            <a class="product-card" href="#product-modal-butter-toast" aria-label="Open details for Butter Toast">
+              <div class="product-media">
+                <span class="product-badge">Golden</span>
+                <img
+                  src="assets/products/butter-toast.webp"
+                  alt="Zm's Manna Butter Toast pouch with golden toasted bread squares beside it"
+                  width="1048" height="1400" decoding="async"
+                >
+              </div>
+              <div class="product-body">
+                <span>Buttered &amp; toasted</span>
+                <h3>Butter Toast</h3>
+                <span>
+                  <span>Sealed pouch</span>
+                  <span>
+                    Details
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </span>
+              </div>
+            </a>
+          </li>
+
+          <li>
+            <a class="product-card" href="#product-modal-special-otap" aria-label="Open details for Special Otap">
+              <div class="product-media">
+                <span class="product-badge">Flaky</span>
+                <img
+                  src="assets/products/special-otap.webp"
+                  alt="Zm's Manna Special Otap pouch filled with oval flaky biscuits"
+                  width="1400" height="1400" decoding="async"
+                >
+              </div>
+              <div class="product-body">
+                <span>Flaky biscuits</span>
+                <h3>Special Otap</h3>
+                <span>
+                  <span>Sealed pouch</span>
+                  <span>
+                    Details
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </span>
+              </div>
+            </a>
+          </li>
+
+          <li>
+            <a class="product-card" href="#product-modal-hopia-onion" aria-label="Open details for Hopia Onion">
+              <div class="product-media">
+                <span class="product-badge">Savory</span>
+                <img
+                  src="assets/products/hopia-onion.webp"
+                  alt="Zm's Manna Hopia Onion pouch with small golden filled pastries"
+                  width="1400" height="1116" decoding="async"
+                >
+              </div>
+              <div class="product-body">
+                <span>Savory filling</span>
+                <h3>Hopia Onion</h3>
+                <span>
+                  <span>Sealed pouch</span>
+                  <span>
+                    Details
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </span>
+              </div>
+            </a>
+          </li>
+
+          <li>
+            <a class="product-card" href="#product-modal-loaf-bread" aria-label="Open details for Loaf Bread">
+              <div class="product-media">
+                <span class="product-badge">Sliced</span>
+                <img
+                  src="assets/products/loaf-bread.webp"
+                  alt="Two red-and-gold Zm's Manna bags of sliced bread"
+                  width="1048" height="1400" decoding="async"
+                >
+              </div>
+              <div class="product-body">
+                <span>Daily bread</span>
+                <h3>Loaf Bread</h3>
+                <span>
+                  <span>Whole loaf</span>
+                  <span>
+                    Details
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </span>
+              </div>
+            </a>
+          </li>
+
+          <li>
+            <a class="product-card" href="#product-modal-chiffon-cake" aria-label="Open details for Chiffon Cake">
+              <div class="product-media">
+                <span class="product-badge">Whole bake</span>
+                <img
+                  src="assets/products/chiffon-cake.webp"
+                  alt="Two whole Zm's Manna chiffon cakes in clear dome-lidded tubs"
+                  width="933" height="1400" decoding="async"
+                >
+              </div>
+              <div class="product-body">
+                <span>Chiffon cakes</span>
+                <h3>Chiffon Cake</h3>
+                <span>
+                  <span>Whole cake</span>
+                  <span>
+                    Details
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </span>
+              </div>
+            </a>
+          </li>
+
+          <li>
+            <a class="product-card" href="#product-modal-chiffon-ube" aria-label="Open details for Chiffon Ube">
+              <div class="product-media">
+                <span class="product-badge">Ube</span>
+                <img
+                  src="assets/products/chiffon-ube.webp"
+                  alt="A whole purple ube chiffon cake in a clear dome-lidded tub"
+                  width="1400" height="1116" decoding="async"
+                >
+              </div>
+              <div class="product-body">
+                <span>Chiffon cakes</span>
+                <h3>Chiffon Ube</h3>
+                <span>
+                  <span>Whole cake</span>
+                  <span>
+                    Details
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </span>
+              </div>
+            </a>
+          </li>
+
+          <li>
+            <a class="product-card" href="#product-modal-pudding" aria-label="Open details for Pudding">
+              <div class="product-media">
+                <span class="product-badge">Caramel top</span>
+                <img
+                  src="assets/products/pudding.webp"
+                  alt="A whole golden Zm's Manna pudding with a caramel top in a clear tub"
+                  width="1400" height="1400" decoding="async"
+                >
+              </div>
+              <div class="product-body">
+                <span>Caramel pudding</span>
+                <h3>Pudding</h3>
+                <span>
+                  <span>Whole pudding</span>
+                  <span>
+                    Details
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </span>
+              </div>
+            </a>
+          </li>
+
+          <li>
+            <a class="product-card" href="#product-modal-macaroni" aria-label="Open details for Macaroni">
+              <div class="product-media">
+                <span class="product-badge">Assorted</span>
+                <img
+                  src="assets/products/macaroni.webp"
+                  alt="A clear tub of Zm's Manna macaroni cookies in coloured paper cups"
+                  width="1400" height="1400" decoding="async"
+                >
+              </div>
+              <div class="product-body">
+                <span>Crisp &amp; light</span>
+                <h3>Macaroni</h3>
+                <span>
+                  <span>Tub &middot; assorted</span>
+                  <span>
+                    Details
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </span>
+              </div>
+            </a>
+          </li>
+
+          <li>
+            <a class="product-card" href="#product-modal-ogoy-ogoy" aria-label="Open details for Ogoy-Ogoy">
+              <div class="product-media">
+                <span class="product-badge">Twisted</span>
+                <img
+                  src="assets/products/ogoy-ogoy.webp"
+                  alt="Zm's Manna Ogoy-Ogoy pouch with twisted golden fried dough"
+                  width="933" height="1400" decoding="async"
+                >
+              </div>
+              <div class="product-body">
+                <span>Twisted &amp; crisp</span>
+                <h3>Ogoy-Ogoy</h3>
+                <span>
+                  <span>Sealed pouch</span>
+                  <span>
+                    Details
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </span>
+              </div>
             </a>
           </li>
 
@@ -267,337 +558,626 @@
       </div>
     </div>
 
-    <div class="container collection__footer">
-      <p class="showcase__hint">Swipe or scroll sideways &middot; tap a card for details</p>
+    <div class="container">
+      <p>Swipe or scroll sideways &middot; tap a card for details</p>
     </div>
   </section>
 
-  <!-- ==========================================
-       4. PACKAGING & MERCHANDISING
-       Wholesale packaging specifications
-       ========================================== -->
+  <div class="section-divider" aria-hidden="true"><span>✦</span></div>
 
+  <!-- 5. The packing bench: what the seal has to survive -->
+  <section id="packing-bench" class="section ed-band bench" aria-labelledby="bench-title">
+    <div class="container">
+      <p class="ed-eyebrow ed-eyebrow--rules">The packing bench</p>
+
+      <div class="ed-head">
+        <h2 class="ed-title" id="bench-title">Crisp on Arrival, Across Every Kilometre.</h2>
+
+        <p class="ed-quote">&ldquo;Our 100 g clear pouches seal in the oven warmth and hold off Mindanao&rsquo;s humid highland mornings and sea crossings alike. When an order leaves Purok 2 Lumbo, the seal keeps the butter-snap exactly as it felt when it was lifted from the cooling rack.&rdquo;</p>
+
+        <ul class="ed-meta">
+          <li>Heat-sealed pouches</li>
+          <li>Ingredients &amp; allergens on the front</li>
+          <li>Expiry date on every pack</li>
+        </ul>
+      </div>
+
+      <p class="ed-attribution">&mdash; The Bakehouse Packing Team, Valencia City</p>
+    </div>
+  </section>
+
+  <div class="section-divider" aria-hidden="true"><span>✦</span></div>
+
+  <!-- 6. Packaging and wholesale -->
   <section id="packaging" class="section packaging" aria-labelledby="packaging-title">
     <div class="container">
-      <div class="card card--elevated packaging__card">
-        <div class="packaging__image">
+      <div class="card packaging-card">
+        <div>
           <img src="assets/ad.webp" alt="Zm's Manna product packaging display showing sealed pouches on retail shelving" width="800" height="600">
         </div>
 
-        <div class="packaging__details">
-          <span class="tag tag--gold">Wholesale Ready</span>
-          <h3 id="packaging-title">Packaging & Merchandising Specifications</h3>
-          <p>Engineered for long ambient shelf-life, simple inventory scanning, and attractive display placement.</p>
+        <div>
+          <span class="tag">Wholesale ready</span>
+          <h3 id="packaging-title">Packaging &amp; wholesale</h3>
+          <p>Sealed in clear pouches so the crunch survives the trip home. Every pack carries its ingredients, allergens, and expiry date, with room for a licence number and a POS barcode on the front.</p>
 
-          <ul class="packaging__list">
-            <li><strong>Clear Heat-Sealed Pouches:</strong> Durable plastic with ingredients, allergen labels, and clear expiry date stamp.</li>
-            <li><strong>Barcode & DTI Ready:</strong> Designated slot for official DTI Negosyo Center branding and standard POS barcodes.</li>
-            <li><strong>Standard Net Weight:</strong> Approximately ~100g per retail pouch.</li>
-            <li><strong>Long Shelf Life:</strong> Great for hanging display strips, convenience store counters, and grocery shelves.</li>
+          <ul class="packaging-list">
+            <li><strong>Clear heat-sealed pouch</strong> — 100 g net weight, ingredients and allergens printed on the front.</li>
+            <li><strong>Licence and barcode ready</strong> — space reserved for the DTI Negosyo Center mark and a standard POS barcode.</li>
+            <li><strong>Built for display</strong> — hangs on a strip, stands on a counter, or sits on a grocery shelf.</li>
           </ul>
 
-          <a href="#contact" class="btn btn--primary">Inquire on Bulk Orders</a>
+          <table class="reseller-table">
+            <caption>Reseller quick facts</caption>
+            <tbody>
+              <tr><th scope="row">Retail pack</th><td>100 g clear pouch</td></tr>
+              <tr><th scope="row">Display</th><td>Hanging strip, counter, or shelf</td></tr>
+              <tr><th scope="row">Delivery</th><td>Bukidnon and across Mindanao</td></tr>
+            </tbody>
+          </table>
+          <p class="packaging-note">Carton counts, minimum orders, and lead times — ask the bakehouse.</p>
+
+          <a href="tel:+639261774681" class="btn btn-primary">Ask for the price list</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================
-       5. PRODUCT SHOWCASE GALLERY
-       Additional product photography
-       ========================================== -->
+  <div class="section-divider" aria-hidden="true"><span>✦</span></div>
 
-  <section class="section" aria-labelledby="gallery-title">
+  <!-- 6. The travel journal: where a sealed crate actually goes -->
+  <section id="route" class="section ed-band ed-band--tinted route" aria-labelledby="route-title">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title" id="gallery-title">Product Showcase Gallery</h2>
-        <p class="section-desc">Photos of our packaged products ready for distribution.</p>
-      </div>
+      <div class="route-body">
+        <h2 class="ed-title" id="route-title">From Lumbo Hearth to Mindanao Terminals: The Journey of a Sealed Crate.</h2>
 
-      <div class="grid">
-        <div class="col-3">
-          <div class="gallery__item">
-            <img src="assets/orig/Cookie-de-longga.jpeg" alt="Cookie de Longa sesame cookies in packaging" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="col-3">
-          <div class="gallery__item">
-            <img src="assets/orig/Biscocho.webp" alt="Toasted Biscocho traditional biscuits" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="col-3">
-          <div class="gallery__item">
-            <img src="assets/orig/Mammon.webp" alt="Toasted Mammon light sponge cake slices" loading="lazy" decoding="async">
-          </div>
-        </div>
-        <div class="col-3">
-          <div class="gallery__item">
-            <img src="assets/orig/Hopia.webp" alt="Hopia Choco chocolate-filled pastries" loading="lazy" decoding="async">
-          </div>
+        <div class="route-quote">
+          <p class="ed-quote">&ldquo;Before the Sayre Highway wakes, the cartons are loaded for the mountain descent &mdash; sealed to keep the highland morning crispness all the way to Davao and Cagayan.&rdquo;</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================
-       6. ABOUT THE BAKERY
-       Bakery story, facility, and location
-       ========================================== -->
+    <div class="section-divider" aria-hidden="true"><span>✦</span></div>
 
-  <section id="about" class="section" aria-labelledby="about-title">
+  <!-- 9. About the bakery: the two-card editorial spread -->
+  <section id="about" class="section ed-band about" aria-labelledby="about-title">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title" id="about-title">About Zm's Manna Bakeshop</h2>
-        <p class="section-desc">Our bakery story, facility, and location in Valencia City.</p>
-      </div>
+      <header class="ed-head">
+        <p class="ed-eyebrow">The bakehouse</p>
+        <h2 class="ed-title" id="about-title">About Zm&rsquo;s Manna Bakeshop</h2>
+        <p class="ed-sub">A small-batch hearth in P-2 Malinawon, Lumbo, and the local roots that keep our ovens humming.</p>
+      </header>
 
-      <div class="grid">
-        <!-- Overview -->
-        <div class="col-6">
-          <div class="card card--elevated">
-            <span class="tag tag--gold">Bakery Overview</span>
-            <p class="about__description">
-              Located in P-2 Lumbo, Valencia City, Bukidnon, Zm's Manna Bakeshop is a dedicated local producer of traditional toasted breads, cookies, otap, and pasalubong bakery items.
+      <div class="about-spread">
+        <!-- the story -->
+        <article class="ed-card about-card about-card--story">
+          <p class="ed-chip">Heart of Valencia City</p>
+          <h3 class="about-quote">&ldquo;We bake what we would be proud to bring home to our own tables.&rdquo;</h3>
+
+          <div class="about-body">
+            <p>
+              Zm&rsquo;s Manna Bakeshop was founded on one clear conviction: that the best
+              pasalubong is made, not manufactured &mdash; through patient kitchen technique,
+              real dairy butter, and Bukidnon&rsquo;s golden raw sugar.
             </p>
-            <p class="about__description">
-              We serve walk-in customers, mini marts, supermarkets, and local resellers across Bukidnon with freshly baked products.
+            <p>
+              From early mornings in Purok 2 Malinawon, Barangay Lumbo, our team shapes,
+              toasts, and sorts every sheet tray. What began as a favourite neighbourhood
+              treat is now the pasalubong that travellers carry down the Sayre Highway.
             </p>
-            <div class="about__photo">
-              <img src="assets/promotion-wide.webp" alt="Zm's Manna bakery production facility interior showing baking equipment and staff" loading="lazy" decoding="async">
-            </div>
           </div>
-        </div>
 
-        <!-- Location & Directions -->
-        <div class="col-6">
-          <div class="card card--elevated">
-            <span class="tag tag--gold">Facility Address</span>
-            <h3 style="color: var(--color-text); margin-bottom: 8px;">P-2 Lumbo, Valencia City, Bukidnon</h3>
-            <p class="about__description">Convenient direct access for transport vans, distributor pickups, and regional logistics couriers.</p>
+          <footer class="ed-foot about-foot">
+            <p class="about-foot__stack">
+              <span class="about-label">Bakeshop foundation</span>
+              <strong class="about-foot__strong">Established 2018 in Bukidnon</strong>
+            </p>
+            <p class="about-foot__place">Valencia City, PH</p>
+          </footer>
+        </article>
 
-            <div class="map-card">
-              <div class="map-embed">
-                <iframe
-                  title="Map — Zm’s Manna Bakeshop, P-2 Lumbo, Valencia City, Bukidnon"
-                  src="https://www.google.com/maps?q=P-2+Lumbo,+Valencia+City,+Bukidnon,+Philippines&output=embed"
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                  allowfullscreen></iframe>
-              </div>
-            </div>
+        <!-- location and directions -->
+        <article class="ed-card about-card about-card--visit">
+          <div class="about-row">
+            <p class="about-label">Purok 2 Malinawon guide</p>
+            <p class="ed-chip">Mon&ndash;Sat &middot; 7:00 AM &ndash; 6:00 PM</p>
           </div>
-        </div>
+
+          <h3 class="about-visit-title">Visiting the Bakehouse &amp; Dispatch Hub</h3>
+            
+          <div class="map-embed">
+            <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3951.969744583013!2d125.0812814!3d7.898229699999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32ff198ce7669a61%3A0x97314a2b258cfae!2sZM's%20Manna%20Bakeshop!5e0!3m2!1sen!2sph!4v1796113185013!5m2!1sen!2sph" 
+            width="600" height="450" 
+            style="border:0;" 
+            allowfullscreen="" 
+            loading="lazy" 
+            referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+          </div>
+
+          <footer class="ed-foot about-foot">
+            <p class="about-foot__live">
+              <span class="about-dot" aria-hidden="true"></span>
+              Transport vans &amp; courier pickups
+            </p>
+            <p class="about-foot__note">Direct Sayre Highway access</p>
+          </footer>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================
-       7. CONTACT & INFORMATION
-       Contact details, hours, and wholesale CTA
-       ========================================== -->
 
-  <section id="contact" class="section" aria-labelledby="contact-title">
+  <div class="section-divider" aria-hidden="true"><span>✦</span></div>
+
+  <!-- 7. Terroir: why the crumb behaves the way it does up here -->
+  <section id="terroir" class="section ed-band chem" aria-labelledby="chem-title">
     <div class="container">
-      <div class="section-header">
-        <h2 class="section-title" id="contact-title">Contact & Information</h2>
-        <p class="section-desc">Get in touch with our bakehouse team for orders and questions.</p>
-      </div>
+      <div class="ed-head">
+        <p class="ed-eyebrow ed-eyebrow--rules">Terroir &amp; heat dynamics</p>
 
-      <div class="grid">
-        <div class="col-3">
-          <div class="card card--elevated contact__item">
-            <h5>Official Phone</h5>
-            <p>0926-177-4681</p>
-            <small>Call / SMS Inquiries</small>
-          </div>
-        </div>
+        <h2 class="ed-title ed-title--italic" id="chem-title">The Chemistry of High-Altitude Crunch.</h2>
 
-        <div class="col-3">
-          <div class="card card--elevated contact__item">
-            <h5>Facebook Page</h5>
-            <p>Zm's Manna Bakeshop</p>
-            <small>Official Social Page</small>
-          </div>
-        </div>
+        <p class="ed-quote">&ldquo;At 373 metres above sea level, moisture behaves differently. The double-bake rhythm draws every trace of humidity from the bread core, replacing it with caramelised butter and crystallised cane.&rdquo;</p>
 
-        <div class="col-3">
-          <div class="card card--elevated contact__item">
-            <h5>Address</h5>
-            <p>P-2 Lumbo, Valencia</p>
-            <small>Valencia City, Bukidnon</small>
-          </div>
-        </div>
-
-        <div class="col-3">
-          <div class="card card--elevated contact__item">
-            <h5>Business Hours</h5>
-            <p>7:00 AM - 6:00 PM</p>
-            <small>Monday to Saturday</small>
-          </div>
-        </div>
-      </div>
-
-      <!-- Wholesale CTA -->
-      <div class="card cta-box" role="region" aria-labelledby="cta-title">
-        <div>
-          <h3 id="cta-title">Need wholesale pricing & logistics information?</h3>
-          <p>Call or message the bakehouse and we will walk you through MOQ, pricing, and delivery routes.</p>
-        </div>
-        <a href="#contact" class="btn btn--primary">Contact Us &rarr;</a>
+        <ul class="ed-spec">
+          <li class="ed-spec__item">
+            <span class="ed-spec__label">Elevation</span>
+            <span class="ed-spec__value">373 m ASL</span>
+          </li>
+          <li class="ed-spec__item">
+            <span class="ed-spec__label">Bake cycle</span>
+            <span class="ed-spec__value">Double roast</span>
+          </li>
+          <li class="ed-spec__item">
+            <span class="ed-spec__label">Barrier</span>
+            <span class="ed-spec__value">100 g sealed pouch</span>
+          </li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <!-- ==========================================
-       8. FOOTER
-       ========================================== -->
+  <div class="section-divider" aria-hidden="true"><span>✦</span></div>
+  
+  <!-- 10. Contact & wholesale desk -->
+  <section id="contact" class="section ed-band contact" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="ed-head">
+        <p class="ed-eyebrow ed-eyebrow--dots">Direct communication</p>
+        <h2 class="ed-title ed-title--italic" id="contact-title">Contact &amp; Wholesale Inquiries</h2>
+        <p class="ed-sub">Reach the bakehouse floor directly for batch reservations, wholesale cartons, or reseller route scheduling.</p>
+      </div>
 
+      <ul class="contact-grid">
+        <li>
+          <article class="ed-card contact-tile">
+            <span class="ed-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </span>
+            <p class="contact-label">Direct line</p>
+            <p class="contact-value">0926-177-4681</p>
+            <p class="contact-desc">Mobile call and SMS straight to the bakehouse floor.</p>
+            <div class="ed-rule" aria-hidden="true"></div>
+            <a class="ed-btn ed-btn--block" href="tel:+639261774681">Click to call</a>
+          </article>
+        </li>
+
+        <li>
+          <article class="ed-card contact-tile">
+            <span class="ed-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
+              </svg>
+            </span>
+            <p class="contact-label">Facebook support</p>
+            <p class="contact-value">Direct chat</p>
+            <p class="contact-desc">Product photos, price lists, and daily bake updates.</p>
+            <div class="ed-rule" aria-hidden="true"></div>
+            <a class="ed-btn ed-btn--block" href="https://www.facebook.com/profile.php?id=100063597686860" target="_blank" rel="noopener">Message the bakehouse</a>
+          </article>
+        </li>
+
+        <li>
+          <article class="ed-card contact-tile">
+            <span class="ed-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
+                <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+                <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" />
+                <path d="M2 7h20" />
+              </svg>
+            </span>
+            <p class="contact-label">Social desk</p>
+            <p class="contact-value">Zm&rsquo;s Manna Bakeshop</p>
+            <p class="contact-desc">Follow the daily bake stories and dispatch updates.</p>
+            <div class="ed-rule" aria-hidden="true"></div>
+            <a class="ed-btn ed-btn--block" href="https://www.facebook.com/profile.php?id=100063597686860" target="_blank" rel="noopener">Open Facebook</a>
+          </article>
+        </li>
+
+        <li>
+          <article class="ed-card contact-tile">
+            <span class="ed-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <p class="contact-label">Bakehouse floor</p>
+            <p class="contact-value">P-2 Malinawon</p>
+            <p class="contact-desc">Brgy. Lumbo, Valencia City, Bukidnon 8709.</p>
+            <div class="ed-rule" aria-hidden="true"></div>
+            <a class="ed-btn ed-btn--block" href="https://www.google.com/maps/search/?api=1&amp;query=ZM%27s+Manna+Bakeshop+Valencia+City+Bukidnon" target="_blank" rel="noopener">View on map</a>
+          </article>
+        </li>
+      </ul>
+
+      <section class="contact-desk ed-dark" aria-labelledby="desk-title">
+        <div class="contact-desk-main">
+          <p class="ed-eyebrow ed-eyebrow--dark ed-eyebrow--dots">Direct order desk &amp; freight dispatch</p>
+          <h3 class="contact-desk-title" id="desk-title">Need immediate carton dispatch or reseller quotation?</h3>
+          <p class="contact-desk-copy">Speak directly with the bakehouse. We confirm van pickups and schedule regional cargo waybills across Mindanao.</p>
+        </div>
+
+        <div class="contact-desk-side">
+          <p class="contact-hotline-label">Direct hotline</p>
+          <a class="contact-hotline" href="tel:+639261774681">0926-177-4681</a>
+          <p class="contact-hours">Mon&ndash;Sat &middot; 7:00 AM &ndash; 6:00 PM</p>
+          <a class="ed-btn ed-btn--gold" href="tel:+639261774681">Call dispatch desk</a>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- 9. Footer -->
   <footer class="footer" role="contentinfo">
     <div class="container">
-      <div class="footer__info">
-        <p class="footer__copyright">&copy; 2026 Zm's Manna Bakeshop. All rights reserved. Built by Jay Bonita, Val Ian Dandasan, JJ Bote.</p>
+      <div>
+        <p>Zm's Manna Bakeshop</p>
+        <p>P-2 Malinawon, Lumbo, Valencia City, Bukidnon</p>
+        <p><a href="tel:+639261774681">0926-177-4681</a> · Mon–Sat, 7:00 AM – 6:00 PM</p>
+      </div>
+      <div>
+        <p>&copy; 2026 Zm's Manna Bakeshop. All rights reserved.</p>
+        <p>Built by Jay Bonita, Val Ian Dandasan, JJ Bote.</p>
       </div>
     </div>
   </footer>
 
-  <!-- ==========================================
-       9. PRODUCT DETAILS MODALS
-       ========================================== -->
-
+  <!-- 10. Product details modals (CSS :target only, no JS) -->
   <div class="modal" id="product-modal-toasted-biscocho" role="dialog" aria-modal="true" aria-labelledby="modal-title-toasted-biscocho">
-    <a class="modal__backdrop" href="#close-modal" aria-label="Close details" tabindex="-1"></a>
-    <div class="modal__box">
-      <a class="modal__close" href="#close-modal" aria-label="Close details">&times;</a>
-      <div class="modal__media">
-        <img src="assets/products/biscocho.webp" alt="Zm's Manna Toasted Biscocho pouch with toasted bread slices" width="1100" height="1375" decoding="async">
-      </div>
-      <div class="modal__info">
-        <span class="tag tag--gold">Toasted specialties</span>
-        <h3 class="modal__title" id="modal-title-toasted-biscocho">Toasted Biscocho</h3>
-        <p class="modal__description">Twice-baked crispy bread slices glazed with butter and sugar.</p>
+    <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
+    <div class="modal-box">
+      <a href="#close-modal" aria-label="Close details">&times;</a>
+      <img src="assets/products/biscocho.webp" alt="Zm's Manna Toasted Biscocho pouch with toasted bread slices" width="1100" height="1375" decoding="async">
+      <div>
+        <span class="tag">Toasted specialties</span>
+        <h3 id="modal-title-toasted-biscocho">Toasted Biscocho</h3>
+        <p>Twice-baked crispy bread slices glazed with butter and sugar.</p>
+        <p class="modal-story">Biscocho is the old answer to day-old bread — slice it, sweeten it, and toast it a second time so nothing is wasted.</p>
         <dl class="spec">
-          <div class="spec__row"><dt class="spec__label">Texture</dt><dd class="spec__value">Deep crunch, glassy sugar crust</dd></div>
-          <div class="spec__row"><dt class="spec__label">Flavor notes</dt><dd class="spec__value">Butter, toasted sugar, golden bread</dd></div>
-          <div class="spec__row"><dt class="spec__label">Best enjoyed with</dt><dd class="spec__value">Morning coffee or hot tsokolate</dd></div>
-          <div class="spec__row"><dt class="spec__label">Pack</dt><dd class="spec__value">100 g heat-sealed pouch</dd></div>
-          <div class="spec__row"><dt class="spec__label">Keeping it fresh</dt><dd class="spec__value">Keep sealed to protect the crunch</dd></div>
+          <div><dt>Texture</dt><dd>Deep crunch, glassy sugar crust</dd></div>
+          <div><dt>Flavor notes</dt><dd>Butter, toasted sugar, golden bread</dd></div>
+          <div><dt>Best enjoyed with</dt><dd>Morning coffee or hot tsokolate</dd></div>
+          <div><dt>Pack</dt><dd>100 g heat-sealed pouch</dd></div>
+          <div><dt>Keeping it fresh</dt><dd>Keep sealed to protect the crunch</dd></div>
         </dl>
-        <p class="modal__note">Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
+        <p>Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
       </div>
     </div>
   </div>
 
   <div class="modal" id="product-modal-hopia-choco" role="dialog" aria-modal="true" aria-labelledby="modal-title-hopia-choco">
-    <a class="modal__backdrop" href="#close-modal" aria-label="Close details" tabindex="-1"></a>
-    <div class="modal__box">
-      <a class="modal__close" href="#close-modal" aria-label="Close details">&times;</a>
-      <div class="modal__media">
-        <img src="assets/products/hopia.webp" alt="Zm's Manna Hopia Choco pouch with chocolate-filled pastries on a plate" width="1100" height="1375" decoding="async">
-      </div>
-      <div class="modal__info">
-        <span class="tag tag--gold">Chocolate-filled</span>
-        <h3 class="modal__title" id="modal-title-hopia-choco">Hopia Choco</h3>
-        <p class="modal__description">Flaky crust pockets filled with rich chocolate sweet bean paste.</p>
+    <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
+    <div class="modal-box">
+      <a href="#close-modal" aria-label="Close details">&times;</a>
+      <img src="assets/products/hopia.webp" alt="Zm's Manna Hopia Choco pouch with chocolate-filled pastries on a plate" width="1100" height="1375" decoding="async">
+      <div>
+        <span class="tag">Chocolate-filled</span>
+        <h3 id="modal-title-hopia-choco">Hopia Choco</h3>
+        <p>Flaky crust pockets filled with rich chocolate sweet bean paste.</p>
+        <p class="modal-story">Hopia came to the Philippines with Fujianese traders; the chocolate filling is the local edit.</p>
         <dl class="spec">
-          <div class="spec__row"><dt class="spec__label">Texture</dt><dd class="spec__value">Layered flaky shell, dense fudgy core</dd></div>
-          <div class="spec__row"><dt class="spec__label">Flavor notes</dt><dd class="spec__value">Cocoa, sweet bean paste, pastry</dd></div>
-          <div class="spec__row"><dt class="spec__label">Best enjoyed with</dt><dd class="spec__value">Warm milk or afternoon kape</dd></div>
-          <div class="spec__row"><dt class="spec__label">Pack</dt><dd class="spec__value">100 g heat-sealed pouch</dd></div>
-          <div class="spec__row"><dt class="spec__label">Keeping it fresh</dt><dd class="spec__value">Cool, dry place away from sunlight</dd></div>
+          <div><dt>Texture</dt><dd>Layered flaky shell, dense fudgy core</dd></div>
+          <div><dt>Flavor notes</dt><dd>Cocoa, sweet bean paste, pastry</dd></div>
+          <div><dt>Best enjoyed with</dt><dd>Warm milk or afternoon kape</dd></div>
+          <div><dt>Pack</dt><dd>100 g heat-sealed pouch</dd></div>
+          <div><dt>Keeping it fresh</dt><dd>Cool, dry place away from sunlight</dd></div>
         </dl>
-        <p class="modal__note">Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
+        <p>Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
       </div>
     </div>
   </div>
 
   <div class="modal" id="product-modal-toasted-mammon" role="dialog" aria-modal="true" aria-labelledby="modal-title-toasted-mammon">
-    <a class="modal__backdrop" href="#close-modal" aria-label="Close details" tabindex="-1"></a>
-    <div class="modal__box">
-      <a class="modal__close" href="#close-modal" aria-label="Close details">&times;</a>
-      <div class="modal__media">
-        <img src="assets/products/mammon.webp" alt="Two pouches of Zm's Manna Toasted Mammon" width="1100" height="1467" decoding="async">
-      </div>
-      <div class="modal__info">
-        <span class="tag tag--gold">Toasted specialties</span>
-        <h3 class="modal__title" id="modal-title-toasted-mammon">Toasted Mammon</h3>
-        <p class="modal__description">Light sponge cake slices slow-toasted for an airy, crispy crunch.</p>
+    <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
+    <div class="modal-box">
+      <a href="#close-modal" aria-label="Close details">&times;</a>
+      <img src="assets/products/mammon.webp" alt="Two pouches of Zm's Manna Toasted Mammon" width="1100" height="1467" decoding="async">
+      <div>
+        <span class="tag">Toasted specialties</span>
+        <h3 id="modal-title-toasted-mammon">Toasted Mammon</h3>
+        <p>Light sponge cake slices slow-toasted for an airy, crispy crunch.</p>
+        <p class="modal-story">Mammon is the soft sponge cousin of biscocho — the same second pass through the oven, a lighter crunch.</p>
         <dl class="spec">
-          <div class="spec__row"><dt class="spec__label">Texture</dt><dd class="spec__value">Airy, melt-away crisp</dd></div>
-          <div class="spec__row"><dt class="spec__label">Flavor notes</dt><dd class="spec__value">Vanilla sponge, light caramel</dd></div>
-          <div class="spec__row"><dt class="spec__label">Best enjoyed with</dt><dd class="spec__value">Afternoon tea or kape</dd></div>
-          <div class="spec__row"><dt class="spec__label">Pack</dt><dd class="spec__value">100 g heat-sealed pouch</dd></div>
-          <div class="spec__row"><dt class="spec__label">Keeping it fresh</dt><dd class="spec__value">Away from humidity, reseal tightly</dd></div>
+          <div><dt>Texture</dt><dd>Airy, melt-away crisp</dd></div>
+          <div><dt>Flavor notes</dt><dd>Vanilla sponge, light caramel</dd></div>
+          <div><dt>Best enjoyed with</dt><dd>Afternoon tea or kape</dd></div>
+          <div><dt>Pack</dt><dd>100 g heat-sealed pouch</dd></div>
+          <div><dt>Keeping it fresh</dt><dd>Away from humidity, reseal tightly</dd></div>
         </dl>
-        <p class="modal__note">Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
+        <p>Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
       </div>
     </div>
   </div>
 
   <div class="modal" id="product-modal-patatas" role="dialog" aria-modal="true" aria-labelledby="modal-title-patatas">
-    <a class="modal__backdrop" href="#close-modal" aria-label="Close details" tabindex="-1"></a>
-    <div class="modal__box">
-      <a class="modal__close" href="#close-modal" aria-label="Close details">&times;</a>
-      <div class="modal__media">
-        <img src="assets/products/patatas.webp" alt="Zm's Manna Patatas pouches with a plate of crisp biscuits" width="1100" height="1375" decoding="async">
-      </div>
-      <div class="modal__info">
-        <span class="tag tag--gold">Crisp &amp; light</span>
-        <h3 class="modal__title" id="modal-title-patatas">Patatas Biscuits</h3>
-        <p class="modal__description">Finger-style crunchy biscuit batons with a savory-sweet taste.</p>
+    <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
+    <div class="modal-box">
+      <a href="#close-modal" aria-label="Close details">&times;</a>
+      <img src="assets/products/patatas.webp" alt="Zm's Manna Patatas pouches with a plate of crisp biscuits" width="1100" height="1375" decoding="async">
+      <div>
+        <span class="tag">Crisp &amp; light</span>
+        <h3 id="modal-title-patatas">Patatas Biscuits</h3>
+        <p>Finger-style crunchy biscuit batons with a savory-sweet taste.</p>
+        <p class="modal-story">Finger-length, savoury-sweet, and built for dipping — the merienda biscuit that travels well.</p>
         <dl class="spec">
-          <div class="spec__row"><dt class="spec__label">Texture</dt><dd class="spec__value">Firm snap, fine crumb</dd></div>
-          <div class="spec__row"><dt class="spec__label">Flavor notes</dt><dd class="spec__value">Buttery, lightly sweet, hint of salt</dd></div>
-          <div class="spec__row"><dt class="spec__label">Best enjoyed with</dt><dd class="spec__value">Black coffee for a merienda break</dd></div>
-          <div class="spec__row"><dt class="spec__label">Pack</dt><dd class="spec__value">100 g heat-sealed pouch</dd></div>
-          <div class="spec__row"><dt class="spec__label">Keeping it fresh</dt><dd class="spec__value">Cool, dry shelf and reseal after opening</dd></div>
+          <div><dt>Texture</dt><dd>Firm snap, fine crumb</dd></div>
+          <div><dt>Flavor notes</dt><dd>Buttery, lightly sweet, hint of salt</dd></div>
+          <div><dt>Best enjoyed with</dt><dd>Black coffee for a merienda break</dd></div>
+          <div><dt>Pack</dt><dd>100 g heat-sealed pouch</dd></div>
+          <div><dt>Keeping it fresh</dt><dd>Cool, dry shelf and reseal after opening</dd></div>
         </dl>
-        <p class="modal__note">Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
+        <p>Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
       </div>
     </div>
   </div>
 
   <div class="modal" id="product-modal-cookie-de-longa" role="dialog" aria-modal="true" aria-labelledby="modal-title-cookie-de-longa">
-    <a class="modal__backdrop" href="#close-modal" aria-label="Close details" tabindex="-1"></a>
-    <div class="modal__box">
-      <a class="modal__close" href="#close-modal" aria-label="Close details">&times;</a>
-      <div class="modal__media">
-        <img src="assets/products/cookie-de-longga.webp" alt="Zm's Manna Cookie de Longa pouch with sesame cookies" width="1100" height="1100" decoding="async">
-      </div>
-      <div class="modal__info">
-        <span class="tag tag--gold">Sesame cookies</span>
-        <h3 class="modal__title" id="modal-title-cookie-de-longa">Cookie de Longa</h3>
-        <p class="modal__description">Sesame-topped round cookie sandwiches with a sweet signature filling.</p>
+    <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
+    <div class="modal-box">
+      <a href="#close-modal" aria-label="Close details">&times;</a>
+      <img src="assets/products/cookie-de-longga.webp" alt="Zm's Manna Cookie de Longa pouch with sesame cookies" width="1100" height="1100" decoding="async">
+      <div>
+        <span class="tag">Sesame cookies</span>
+        <h3 id="modal-title-cookie-de-longa">Cookie de Longa</h3>
+        <p>Sesame-topped round cookie sandwiches with a sweet signature filling.</p>
+        <p class="modal-story">A sesame sandwich cookie: crisp shell, sweet centre, and a seed that makes the whole pack smell like a bakery.</p>
         <dl class="spec">
-          <div class="spec__row"><dt class="spec__label">Texture</dt><dd class="spec__value">Crumbly outside, soft sweet centre</dd></div>
-          <div class="spec__row"><dt class="spec__label">Flavor notes</dt><dd class="spec__value">Toasted sesame, butter, caramel sugar</dd></div>
-          <div class="spec__row"><dt class="spec__label">Best enjoyed with</dt><dd class="spec__value">Barako coffee or warm milk</dd></div>
-          <div class="spec__row"><dt class="spec__label">Pack</dt><dd class="spec__value">100 g heat-sealed pouch</dd></div>
-          <div class="spec__row"><dt class="spec__label">Keeping it fresh</dt><dd class="spec__value">Cool, dry place and reseal after opening</dd></div>
+          <div><dt>Texture</dt><dd>Crumbly outside, soft sweet centre</dd></div>
+          <div><dt>Flavor notes</dt><dd>Toasted sesame, butter, caramel sugar</dd></div>
+          <div><dt>Best enjoyed with</dt><dd>Barako coffee or warm milk</dd></div>
+          <div><dt>Pack</dt><dd>100 g heat-sealed pouch</dd></div>
+          <div><dt>Keeping it fresh</dt><dd>Cool, dry place and reseal after opening</dd></div>
         </dl>
-        <p class="modal__note">Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
+        <p>Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
       </div>
     </div>
   </div>
 
   <div class="modal" id="product-modal-special-biscocho" role="dialog" aria-modal="true" aria-labelledby="modal-title-special-biscocho">
-    <a class="modal__backdrop" href="#close-modal" aria-label="Close details" tabindex="-1"></a>
-    <div class="modal__box">
-      <a class="modal__close" href="#close-modal" aria-label="Close details">&times;</a>
-      <div class="modal__media">
-        <img src="assets/products/biscocho2.webp" alt="Two pouches of Zm's Manna Special Biscocho" width="1100" height="1467" decoding="async">
-      </div>
-      <div class="modal__info">
-        <span class="tag tag--gold">Toasted specialties</span>
-        <h3 class="modal__title" id="modal-title-special-biscocho">Special Biscocho</h3>
-        <p class="modal__description">Thicker biscocho slices with a deeper butter-and-sugar glaze and one extra pass through the oven.</p>
+    <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
+    <div class="modal-box">
+      <a href="#close-modal" aria-label="Close details">&times;</a>
+      <img src="assets/products/biscocho2.webp" alt="Two pouches of Zm's Manna Special Biscocho" width="1100" height="1467" decoding="async">
+      <div>
+        <span class="tag">Toasted specialties</span>
+        <h3 id="modal-title-special-biscocho">Special Biscocho</h3>
+        <p>Thicker biscocho slices with a deeper butter-and-sugar glaze and one extra pass through the oven.</p>
+        <p class="modal-story">The same biscocho, cut thicker, with a heavier butter-and-sugar glaze and one more pass in the oven.</p>
         <dl class="spec">
-          <div class="spec__row"><dt class="spec__label">Texture</dt><dd class="spec__value">Thick crunch, caramelised sugar shell</dd></div>
-          <div class="spec__row"><dt class="spec__label">Flavor notes</dt><dd class="spec__value">Butter, muscovado sugar, toasted bread</dd></div>
-          <div class="spec__row"><dt class="spec__label">Best enjoyed with</dt><dd class="spec__value">Hot chocolate or barako coffee</dd></div>
-          <div class="spec__row"><dt class="spec__label">Pack</dt><dd class="spec__value">100 g heat-sealed pouch</dd></div>
-          <div class="spec__row"><dt class="spec__label">Keeping it fresh</dt><dd class="spec__value">Keep sealed to protect the crunch</dd></div>
+          <div><dt>Texture</dt><dd>Thick crunch, caramelised sugar shell</dd></div>
+          <div><dt>Flavor notes</dt><dd>Butter, muscovado sugar, toasted bread</dd></div>
+          <div><dt>Best enjoyed with</dt><dd>Hot chocolate or barako coffee</dd></div>
+          <div><dt>Pack</dt><dd>100 g heat-sealed pouch</dd></div>
+          <div><dt>Keeping it fresh</dt><dd>Keep sealed to protect the crunch</dd></div>
         </dl>
-        <p class="modal__note">Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
+        <p>Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="product-modal-butter-toast" role="dialog" aria-modal="true" aria-labelledby="modal-title-butter-toast">
+    <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
+    <div class="modal-box">
+      <a href="#close-modal" aria-label="Close details">&times;</a>
+      <img src="assets/products/butter-toast.webp" alt="Zm's Manna Butter Toast pouch with golden toasted bread squares beside it" width="1048" height="1400" decoding="async">
+      <div>
+        <span class="tag">Buttered &amp; toasted</span>
+        <h3 id="modal-title-butter-toast">Butter Toast</h3>
+        <p>Square slices of bread baked with butter and sugar until the top turns a deep gold.</p>
+        <p class="modal-story">Butter toast is the bakehouse answer to a plain loaf — buttered, sugared, and toasted until the surface sets into a thin crackling sheet.</p>
+        <dl class="spec">
+          <div><dt>Texture</dt><dd>Crisp golden top, soft crumb</dd></div>
+          <div><dt>Flavor notes</dt><dd>Butter, toasted sugar, warm bread</dd></div>
+          <div><dt>Best enjoyed with</dt><dd>Morning coffee or hot tsokolate</dd></div>
+          <div><dt>Pack</dt><dd>Sealed pouch</dd></div>
+          <div><dt>Keeping it fresh</dt><dd>Keep sealed to protect the crust</dd></div>
+        </dl>
+        <p>Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="product-modal-special-otap" role="dialog" aria-modal="true" aria-labelledby="modal-title-special-otap">
+    <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
+    <div class="modal-box">
+      <a href="#close-modal" aria-label="Close details">&times;</a>
+      <img src="assets/products/special-otap.webp" alt="Zm's Manna Special Otap pouch filled with oval flaky biscuits" width="1400" height="1400" decoding="async">
+      <div>
+        <span class="tag">Flaky biscuits</span>
+        <h3 id="modal-title-special-otap">Special Otap</h3>
+        <p>Oval otap biscuits with paper-thin layers and a crackling sugar glaze.</p>
+        <p class="modal-story">Otap is the Cebuano biscuit that shatters at the first bite — butter-laminated pastry, dusted with sugar, dried slowly so it keeps its layers.</p>
+        <dl class="spec">
+          <div><dt>Texture</dt><dd>Shatter-crisp, paper-thin flakes</dd></div>
+          <div><dt>Flavor notes</dt><dd>Butter, toasted sugar, a whisper of salt</dd></div>
+          <div><dt>Best enjoyed with</dt><dd>Tablea tsokolate or black coffee</dd></div>
+          <div><dt>Pack</dt><dd>Sealed pouch</dd></div>
+          <div><dt>Keeping it fresh</dt><dd>Cool, dry place — the layers are fragile</dd></div>
+        </dl>
+        <p>Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="product-modal-hopia-onion" role="dialog" aria-modal="true" aria-labelledby="modal-title-hopia-onion">
+    <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
+    <div class="modal-box">
+      <a href="#close-modal" aria-label="Close details">&times;</a>
+      <img src="assets/products/hopia-onion.webp" alt="Zm's Manna Hopia Onion pouch with small golden filled pastries" width="1400" height="1116" decoding="async">
+      <div>
+        <span class="tag">Savory filling</span>
+        <h3 id="modal-title-hopia-onion">Hopia Onion</h3>
+        <p>Flaky pastry pockets filled with slow-cooked onion.</p>
+        <p class="modal-story">The savory counterpart to the choco hopia — the same folded shell, filled with onion cooked down until it turns sweet.</p>
+        <dl class="spec">
+          <div><dt>Texture</dt><dd>Layered flaky shell, soft savoury filling</dd></div>
+          <div><dt>Flavor notes</dt><dd>Cooked onion, butter, pastry</dd></div>
+          <div><dt>Best enjoyed with</dt><dd>Hot tea, or a bowl of soup</dd></div>
+          <div><dt>Pack</dt><dd>Sealed pouch</dd></div>
+          <div><dt>Keeping it fresh</dt><dd>Cool, dry place away from sunlight</dd></div>
+        </dl>
+        <p>Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="product-modal-loaf-bread" role="dialog" aria-modal="true" aria-labelledby="modal-title-loaf-bread">
+    <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
+    <div class="modal-box">
+      <a href="#close-modal" aria-label="Close details">&times;</a>
+      <img src="assets/products/loaf-bread.webp" alt="Two red-and-gold Zm's Manna bags of sliced bread" width="1048" height="1400" decoding="async">
+      <div>
+        <span class="tag">Daily bread</span>
+        <h3 id="modal-title-loaf-bread">Loaf Bread</h3>
+        <p>A soft white loaf, sliced and bagged the day it comes out of the oven.</p>
+        <p class="modal-story">The plainest thing we bake, and the one that leaves fastest — a close-crumbed sandwich loaf, sliced thick enough to hold a filling.</p>
+        <dl class="spec">
+          <div><dt>Texture</dt><dd>Soft, fine crumb</dd></div>
+          <div><dt>Flavor notes</dt><dd>Clean wheat, faint sweetness</dd></div>
+          <div><dt>Best enjoyed with</dt><dd>Sandwiches, or toasted with butter</dd></div>
+          <div><dt>Pack</dt><dd>Whole loaf, sliced and bagged</dd></div>
+          <div><dt>Keeping it fresh</dt><dd>Reseal the bag, or freeze the second half</dd></div>
+        </dl>
+        <p>Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="product-modal-chiffon-cake" role="dialog" aria-modal="true" aria-labelledby="modal-title-chiffon-cake">
+    <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
+    <div class="modal-box">
+      <a href="#close-modal" aria-label="Close details">&times;</a>
+      <img src="assets/products/chiffon-cake.webp" alt="Two whole Zm's Manna chiffon cakes in clear dome-lidded tubs" width="933" height="1400" decoding="async">
+      <div>
+        <span class="tag">Chiffon cakes</span>
+        <h3 id="modal-title-chiffon-cake">Chiffon Cake</h3>
+        <p>A tall, airy sponge cake sold whole in a dome-lidded tub.</p>
+        <p class="modal-story">Chiffon gets its lift from whipped egg white rather than butter, which is why it stays light enough to want a second slice.</p>
+        <dl class="spec">
+          <div><dt>Texture</dt><dd>Feather-light, moist crumb</dd></div>
+          <div><dt>Flavor notes</dt><dd>Vanilla, egg, a trace of butter</dd></div>
+          <div><dt>Best enjoyed with</dt><dd>Coffee, or an afternoon birthday</dd></div>
+          <div><dt>Pack</dt><dd>Whole cake, dome-lidded tub</dd></div>
+          <div><dt>Keeping it fresh</dt><dd>Keep covered and eat within a few days</dd></div>
+        </dl>
+        <p>Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="product-modal-chiffon-ube" role="dialog" aria-modal="true" aria-labelledby="modal-title-chiffon-ube">
+    <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
+    <div class="modal-box">
+      <a href="#close-modal" aria-label="Close details">&times;</a>
+      <img src="assets/products/chiffon-ube.webp" alt="A whole purple ube chiffon cake in a clear dome-lidded tub" width="1400" height="1116" decoding="async">
+      <div>
+        <span class="tag">Chiffon cakes</span>
+        <h3 id="modal-title-chiffon-ube">Chiffon Ube</h3>
+        <p>Purple yam folded through a light chiffon sponge, sold whole.</p>
+        <p class="modal-story">The violet comes from grated ube, not colouring — fold it in gently and the crumb stays tender around it.</p>
+        <dl class="spec">
+          <div><dt>Texture</dt><dd>Airy and fine, a touch denser at the base</dd></div>
+          <div><dt>Flavor notes</dt><dd>Ube, vanilla, sweet milk</dd></div>
+          <div><dt>Best enjoyed with</dt><dd>Tsokolate, or a celebration table</dd></div>
+          <div><dt>Pack</dt><dd>Whole cake, dome-lidded tub</dd></div>
+          <div><dt>Keeping it fresh</dt><dd>Keep covered in a cool place</dd></div>
+        </dl>
+        <p>Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="product-modal-pudding" role="dialog" aria-modal="true" aria-labelledby="modal-title-pudding">
+    <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
+    <div class="modal-box">
+      <a href="#close-modal" aria-label="Close details">&times;</a>
+      <img src="assets/products/pudding.webp" alt="A whole golden Zm's Manna pudding with a caramel top in a clear tub" width="1400" height="1400" decoding="async">
+      <div>
+        <span class="tag">Caramel pudding</span>
+        <h3 id="modal-title-pudding">Pudding</h3>
+        <p>A soft baked pudding under a dark caramel top, set in a clear tub.</p>
+        <p class="modal-story">The caramel goes in first and the batter over it, so the sugar turns glassy as the pudding sets and runs when you cut.</p>
+        <dl class="spec">
+          <div><dt>Texture</dt><dd>Silky set, glossy caramel cap</dd></div>
+          <div><dt>Flavor notes</dt><dd>Caramel, egg, vanilla</dd></div>
+          <div><dt>Best enjoyed with</dt><dd>Chilled, after a heavy meal</dd></div>
+          <div><dt>Pack</dt><dd>Whole pudding, dome-lidded tub</dd></div>
+          <div><dt>Keeping it fresh</dt><dd>Keep chilled and level — the caramel runs</dd></div>
+        </dl>
+        <p>Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="product-modal-macaroni" role="dialog" aria-modal="true" aria-labelledby="modal-title-macaroni">
+    <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
+    <div class="modal-box">
+      <a href="#close-modal" aria-label="Close details">&times;</a>
+      <img src="assets/products/macaroni.webp" alt="A clear tub of Zm's Manna macaroni cookies in coloured paper cups" width="1400" height="1400" decoding="async">
+      <div>
+        <span class="tag">Crisp &amp; light</span>
+        <h3 id="modal-title-macaroni">Macaroni</h3>
+        <p>Macaroni-shaped crisp cookies, packed in bright paper cups to pass around.</p>
+        <p class="modal-story">Named for the shape and nothing else — a sweet, hard-baked merienda cookie that survives the trip in a bag.</p>
+        <dl class="spec">
+          <div><dt>Texture</dt><dd>Hard snap, airy crumb</dd></div>
+          <div><dt>Flavor notes</dt><dd>Butter, sugar, vanilla</dd></div>
+          <div><dt>Best enjoyed with</dt><dd>Merienda, or a desk drawer</dd></div>
+          <div><dt>Pack</dt><dd>Clear tub, assorted paper cups</dd></div>
+          <div><dt>Keeping it fresh</dt><dd>Keep the tub closed between servings</dd></div>
+        </dl>
+        <p>Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="product-modal-ogoy-ogoy" role="dialog" aria-modal="true" aria-labelledby="modal-title-ogoy-ogoy">
+    <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
+    <div class="modal-box">
+      <a href="#close-modal" aria-label="Close details">&times;</a>
+      <img src="assets/products/ogoy-ogoy.webp" alt="Zm's Manna Ogoy-Ogoy pouch with twisted golden fried dough" width="933" height="1400" decoding="async">
+      <div>
+        <span class="tag">Twisted &amp; crisp</span>
+        <h3 id="modal-title-ogoy-ogoy">Ogoy-Ogoy</h3>
+        <p>Twisted strips of sweet dough, fried golden and dusted with sugar.</p>
+        <p class="modal-story">Ogoy-ogoy turns up on every fiesta table in Bukidnon — twisted by hand, fried until it cracks, and gone before the coffee cools.</p>
+        <dl class="spec">
+          <div><dt>Texture</dt><dd>Crisp outside, light chew inside</dd></div>
+          <div><dt>Flavor notes</dt><dd>Fried dough, sugar, vanilla</dd></div>
+          <div><dt>Best enjoyed with</dt><dd>Cold soda or hot coffee</dd></div>
+          <div><dt>Pack</dt><dd>Sealed pouch</dd></div>
+          <div><dt>Keeping it fresh</dt><dd>Best within the week; reseal after opening</dd></div>
+        </dl>
+        <p>Baked in small batches and stocked daily at the bakehouse and partner counters around Bukidnon.</p>
       </div>
     </div>
   </div>

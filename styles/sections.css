@@ -12,119 +12,145 @@
   isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: clamp(600px, 100vh, 1080px);
+  /* A full-bleed opening: the hero owns the first screen, so the photograph
+     is shown at nearly its whole height instead of being cropped into a
+     35vw letterbox. `svh` keeps it stable while mobile browser chrome
+     collapses; the vh line above is the fallback for older engines. */
+  min-height: clamp(640px, 100vh - var(--header-h), 1000px);
+  min-height: clamp(640px, 100svh - var(--header-h), 1000px);
   overflow: hidden;
   background-color: var(--color-navy-950);
   color: var(--color-text-inverse);
-  border-bottom: 2px solid var(--color-primary);
 }
 
-.banner__media,
-.banner__scrim,
-.banner__grain {
+.banner > img,
+.banner-scrim,
+.banner-grain {
   position: absolute;
   inset: 0;
 }
 
-.banner__media img {
+.banner > img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 55%;
+  object-position: center 50%;
 }
 
-/* Navy gradient scrim for text legibility */
-.banner__scrim {
-  background:
-    linear-gradient(
-      90deg,
-      var(--color-scrim-start) 0%,
-      rgba(9, 30, 49, 0.82) 32%,
-      var(--color-scrim-mid) 62%,
-      var(--color-scrim-end) 100%
-    ),
-    linear-gradient(
-      180deg,
-      rgba(9, 30, 49, 0.55) 0%,
-      rgba(9, 30, 49, 0) 38%,
-      var(--color-scrim-mid) 100%
-    );
+/* The comp's overlay: a navy gradient plus a 2px blur, which softens the
+   busy product photography without hiding it. */
+.banner-scrim {
+  background: linear-gradient(
+    180deg,
+    var(--color-scrim-top) 0%,
+    var(--color-scrim-mid) 50%,
+    var(--color-scrim-bottom) 100%
+  );
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
 }
 
-/* Fine film grain overlay */
-.banner__grain {
-  opacity: 0.18;
+/* Fine film grain overlay. Kept for one job only: a gradient this tall
+   bands on 8-bit displays, and a touch of noise dithers it away. */
+.banner-grain {
+  opacity: 0.1;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
   background-size: 180px 180px;
   pointer-events: none;
 }
 
-.banner__inner {
+.banner > .container {
   position: relative;
   z-index: 1;
   width: 100%;
-  padding-block: clamp(72px, 11vh, 128px);
+  padding-block: clamp(64px, 10vh, 112px);
 }
 
-.banner__copy {
-  max-width: 40rem;
+.banner-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 1100px;
+  margin-inline: auto;
+  text-align: center;
 }
 
-.banner .tag {
-  color: var(--color-primary);
-  margin-bottom: 20px;
-}
-
-.banner .tag::before,
-.banner .tag::after {
-  background-color: var(--color-primary);
-}
-
-.banner__headline {
+/* One line at every width. The size is fluid so the sentence never
+   wraps; the floor keeps it readable at 320 px. */
+.banner h1 {
   font-family: var(--font-display);
-  font-variation-settings: "SOFT" var(--font-var-soft), "WONK" var(--font-var-wonk);
-  font-size: var(--text-display-lg);
-  font-weight: 800;
-  line-height: var(--leading-tight);
-  letter-spacing: -0.032em;
-  color: var(--color-cream-50);
+  max-width: none;
+  font-size: clamp(1rem, 6vw, 4rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+  color: #fffdf8;
   margin: 0 0 22px;
+  text-shadow: 0 2px 30px rgba(6, 20, 34, 0.4);
+}
+
+.banner-lede {
+  max-width: 70ch;
+  margin: 0 auto 18px;
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1rem + 0.9vw, 1.5rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.625;
+  color: var(--color-amber-light);
   text-wrap: balance;
-  text-shadow: 0 2px 30px rgba(6, 20, 34, 0.35);
+  text-shadow: 0 1px 18px rgba(6, 20, 34, 0.5);
 }
 
-.banner__lede {
-  font-size: clamp(1rem, 0.95rem + 0.35vw, 1.16rem);
-  line-height: var(--leading-relaxed);
-  color: rgba(244, 239, 226, 0.82);
-  max-width: 34rem;
-  margin: 0 0 34px;
+.banner-body {
+  max-width: 54ch;
+  margin: 0 auto 34px;
+  font-size: clamp(0.875rem, 0.84rem + 0.2vw, 1rem);
+  line-height: 1.625;
+  color: rgba(237, 228, 216, 0.94);
+  text-shadow: 0 1px 12px rgba(6, 20, 34, 0.45);
 }
 
-.banner__actions {
+.banner-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 14px;
 }
 
+/* The house motto, set as the signature line under the headline.
+   The italic is the Playfair Display italic file. */
+.banner-motto {
+  margin: -4px 0 22px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 0.8rem + 1.2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--color-amber-raw);
+  text-shadow: 0 1px 14px rgba(6, 20, 34, 0.45);
+}
+
 /* banner button variants */
-.btn--banner-primary {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-primary-text);
-  box-shadow: 0 10px 28px rgba(244, 193, 15, 0.28);
+.btn-banner-primary {
+  background-color: var(--color-amber-raw);
+  border-color: var(--color-amber-raw);
+  color: #142129;
+  box-shadow: 0 10px 26px rgba(9, 30, 49, 0.34);
 }
 
-.btn--banner-primary:hover,
-.btn--banner-primary:focus {
-  background-color: #ffce2e;
-  border-color: #ffce2e;
+.btn-banner-primary:hover,
+.btn-banner-primary:focus {
+  background-color: var(--color-amber-dark);
+  border-color: var(--color-amber-dark);
   transform: translateY(-2px);
-  box-shadow: 0 14px 32px rgba(244, 193, 15, 0.34);
+  box-shadow: 0 14px 32px rgba(9, 30, 49, 0.40);
 }
 
-.btn--banner-ghost {
+.btn-banner-ghost {
   background-color: rgba(244, 239, 226, 0.07);
   border-color: rgba(244, 239, 226, 0.5);
   color: var(--color-text-inverse);
@@ -132,8 +158,8 @@
   -webkit-backdrop-filter: blur(4px);
 }
 
-.btn--banner-ghost:hover,
-.btn--banner-ghost:focus {
+.btn-banner-ghost:hover,
+.btn-banner-ghost:focus {
   background-color: var(--color-text-inverse);
   border-color: var(--color-text-inverse);
   color: var(--color-text);
@@ -142,40 +168,46 @@
 
 /* banner responsive */
 @media (max-width: 900px) {
-  .banner {
-    min-height: clamp(500px, 76vh, 680px);
-  }
-
-  .banner__scrim {
+  /* The scrim needs to hold the copy at 4.5:1 where the bright pouches sit
+     behind it; the hero keeps filling the screen from the base rule. */
+  .banner-scrim {
     background:
       linear-gradient(
         180deg,
-        rgba(9, 30, 49, 0.55) 0%,
-        rgba(9, 30, 49, 0.7) 45%,
-        rgba(9, 30, 49, 0.9) 100%
+        rgba(9, 30, 49, 0.74) 0%,
+        rgba(9, 30, 49, 0.82) 40%,
+        rgba(9, 30, 49, 0.9) 78%,
+        rgba(9, 30, 49, 0.95) 100%
       );
-  }
-
-  .banner__copy {
-    max-width: 100%;
   }
 }
 
 @media (max-width: 560px) {
   .banner {
     min-height: 0;
-    align-items: flex-end;
   }
 
-  .banner__inner {
-    padding-block: 96px 56px;
+  .banner > .container {
+    padding-block: clamp(56px, 12vh, 88px);
   }
 
-  .banner__headline {
-    font-size: clamp(1.85rem, 7.4vw, 2.6rem);
+  .banner h1 {
+    font-size: clamp(1rem, 6vw, 2.4rem);
   }
 
-  .banner__actions .btn {
+  .banner-lede {
+    font-size: clamp(1rem, 4.8vw, 1.5rem);
+  }
+
+  .banner-body {
+    font-size: 0.875rem;
+  }
+
+  .banner-actions {
+    width: 100%;
+  }
+
+  .banner-actions .btn {
     flex: 1 1 100%;
   }
 }
@@ -192,38 +224,32 @@
   --card-h: var(--card-height);
   --card-gap: clamp(14px, 2vw, 24px);
 
-  padding: clamp(64px, 9vw, 116px) 0 clamp(40px, 6vw, 64px);
+  /* Same vertical padding as every other band; the divider owns the gap
+     between bands (see SECTION DIVIDER below). */
+  padding-block: var(--section-space);
+  padding-inline: 0;
   background-color: var(--color-bg);
   overflow: hidden;
   overflow: clip;
 }
 
 /* Collection header */
-.collection__header {
+.collection > .container:first-of-type {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: clamp(24px, 4vw, 64px);
-  margin-bottom: clamp(28px, 3.6vw, 44px);
 }
 
-.collection__title {
+.collection-title {
   font-family: var(--font-display);
-  font-variation-settings: "SOFT" var(--font-var-soft), "WONK" var(--font-var-wonk);
   font-size: var(--text-display-md);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.035em;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
   color: var(--color-text);
   margin: 0 0 14px;
-}
-
-.collection__desc {
-  margin: 0;
-  max-width: 46ch;
-  font-size: 1rem;
-  line-height: var(--leading-relaxed);
-  color: var(--color-slate-600);
+  text-wrap: balance;
 }
 
 /* Showcase (carousel container) */
@@ -231,36 +257,40 @@
   position: relative;
 }
 
-/* The scroll box. padding-inline = half the free space, so the FIRST and
-   LAST card can also reach the centre. */
-.showcase__viewport {
+/* The scroll box. No inline padding: the rail bleeds to both viewport edges,
+   so the leftmost card has no gap on its left and the rightmost card none on
+   its right — the cards run edge to edge instead of stopping short on a
+   runway. The centre-focus animation below lights whichever card lands on the
+   middle of the screen — card 03 at a 1536 px window. */
+.showcase-viewport {
   overflow-x: auto;
   overflow-y: hidden;
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   padding-block: 20px 64px;               /* room for the lift + shadow */
-  padding-inline: calc(50% - var(--card-w) / 2);
+  padding-inline: 0;
   scrollbar-width: thin;
   scrollbar-color: rgba(19, 52, 82, 0.35) transparent;
 }
 
-.showcase__viewport:focus-visible {
-  outline: 3px solid var(--color-border-focus);
+.showcase-viewport:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
   outline-offset: -3px;
   border-radius: var(--radius-card);
 }
 
-.showcase__track {
+.showcase-track {
   display: flex;
   gap: var(--card-gap);
   width: max-content;
   margin: 0;
   padding: 0;
   list-style: none;
+  counter-reset: product;
 }
 
-.showcase__item {
+.showcase-track > li {
   flex: 0 0 var(--card-w);
   width: var(--card-w);
   height: var(--card-h);
@@ -290,11 +320,11 @@
 }
 
 .product-card:focus-visible {
-  outline: 3px solid var(--color-border-focus);
+  outline: 3px solid var(--color-focus-ring);
   outline-offset: 4px;
 }
 
-.product-card__media {
+.product-media {
   position: relative;
   display: block;
   flex: 1 1 auto;
@@ -303,7 +333,7 @@
   background-color: var(--color-cream-100);
 }
 
-.product-card__media img {
+.product-media img {
   display: block;
   width: 100%;
   height: 100%;
@@ -313,18 +343,24 @@
   user-select: none;
 }
 
-.product-card__index {
+/* The 01…20 corner number, generated from DOM order — no markup needed */
+.product-card {
+  counter-increment: product;
+}
+
+.product-media::before {
+  content: counter(product, decimal-leading-zero);
   position: absolute;
   top: 12px;
   left: 14px;
   z-index: 2;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  color: rgba(19, 52, 82, 0.5);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--color-slate-600);
 }
 
-.product-card__badge {
+.product-badge {
   position: absolute;
   top: 10px;
   right: 10px;
@@ -333,14 +369,14 @@
   border-radius: var(--radius-full);
   background-color: var(--color-primary);
   color: var(--color-primary-text);
-  font-size: 0.52rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   box-shadow: 0 4px 12px rgba(19, 52, 82, 0.16);
 }
 
-.product-card__body {
+.product-body {
   display: flex;
   flex: 0 0 auto;
   flex-direction: column;
@@ -348,21 +384,20 @@
   padding: 14px 16px 16px;
 }
 
-.product-card__category {
+.product-body > span:first-child {
   display: block;
   margin: 0;
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.17em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  color: #8a6a2f;
+  color: var(--color-accent-text);
 }
 
-.product-card__name {
+.product-body h3 {
   display: block;
   margin: 0;
   font-family: var(--font-display);
-  font-variation-settings: "SOFT" var(--font-var-soft), "WONK" var(--font-var-wonk);
   font-size: clamp(1.12rem, 0.98rem + 0.42vw, 1.34rem);
   font-weight: 700;
   line-height: 1.05;
@@ -370,7 +405,7 @@
   color: var(--color-text);
 }
 
-.product-card__footer {
+.product-body > span:last-child {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -380,78 +415,53 @@
   border-top: 1px solid rgba(19, 52, 82, 0.12);
 }
 
-.product-card__spec {
-  font-size: 0.66rem;
+.product-body > span:last-child > span:first-child {
+  font-size: 0.75rem;
   letter-spacing: 0.02em;
-  color: var(--color-slate-500);
+  color: var(--color-slate-600);
 }
 
-.product-card__cta {
+.product-body > span:last-child > span:last-child {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.68rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--color-text);
   white-space: nowrap;
 }
 
-.product-card__cta svg {
+.product-body > span:last-child svg {
   width: 12px;
   height: 12px;
   transition: transform 0.3s var(--ease-out);
 }
 
-.product-card:hover .product-card__cta svg {
+.product-card:hover .product-body > span:last-child svg {
   transform: translate(2px, -2px);
 }
 
-/* Centre emphasis: the card in the middle of the viewport grows and glows.
-   It is driven by the card's own position while scrolling (no JS). */
-@keyframes cardFocus {
-  0%, 100% {
-    transform: scale(0.86);
-    opacity: 0.5;
-    border-color: rgba(19, 52, 82, 0.12);
-    box-shadow: var(--shadow-sm);
-  }
-  35%, 65% {
-    transform: scale(0.88);
-    opacity: 0.62;
-  }
-  50% {
-    transform: scale(1);
-    opacity: 1;
-    border-color: rgba(244, 193, 15, 0.95);
-    box-shadow:
-      var(--shadow-xl),
-      0 0 0 1px rgba(244, 193, 15, 0.55);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  .product-card {
-    animation: cardFocus linear both;
-    animation-timeline: view(inline);
-  }
-}
+/* Centre emphasis: the card in the middle of the screen grows and takes the
+   gold ring; its neighbours stay slightly smaller but fully readable. The
+   keyframes and the scroll-driven wiring live in styles/animation.css. */
 
 /* Browsers without scroll-driven animation: all cards stay full size */
 
 /* Collection footer: just a hint */
-.collection__footer {
+.collection > .container:last-child {
   display: flex;
   justify-content: center;
   margin-top: clamp(0px, 1vw, 12px);
 }
 
-.showcase__hint {
+.collection > .container:last-child p {
   margin: 0;
-  font-size: 0.72rem;
-  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   text-align: center;
-  color: var(--color-slate-500);
+  text-wrap: balance;
+  color: var(--color-slate-600);
 }
 
 /* =========================================================
@@ -464,13 +474,13 @@
     --card-h: clamp(340px, 48vw, 420px);
   }
 
-  .collection__header {
+  .collection > .container:first-of-type {
     flex-direction: column;
     align-items: flex-start;
     gap: 22px;
   }
 
-  .collection__title {
+  .collection-title {
     max-width: 14ch;
   }
 }
@@ -481,7 +491,7 @@
     --card-h: min(126vw, 430px);
   }
 
-  .product-card__body {
+  .product-body {
     padding: 12px 14px 14px;
   }
 }
@@ -494,7 +504,7 @@
   background: none;
 }
 
-.packaging__card {
+.packaging-card {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
   gap: var(--box-pad-lg);
@@ -506,41 +516,44 @@
   border: 1px solid var(--color-border);
 }
 
-.packaging__image img {
+.packaging-card img {
   width: 100%;
   border-radius: 16px;
   object-fit: cover;
   box-shadow: var(--shadow-lg);
 }
 
-.packaging__details h3 {
+.packaging-card > div:last-child h3 {
   font-family: var(--font-display);
-  font-variation-settings: "SOFT" var(--font-var-soft), "WONK" var(--font-var-wonk);
-  font-size: 1.9rem;
+  font-size: clamp(1.875rem, 1.5rem + 1vw, 2.25rem);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
   color: var(--color-text);
   margin: 0 0 14px;
 }
 
-.packaging__details > p {
+.packaging-card > div:last-child > p {
   color: var(--color-slate-600);
   margin: 0 0 20px;
+  font-size: 0.875rem;
 }
 
-.packaging__list {
+.packaging-list {
   list-style: none;
   padding: 0;
   margin: 0 0 28px;
 }
 
-.packaging__list li {
+.packaging-list li {
   position: relative;
   padding-left: 24px;
   margin-bottom: 12px;
-  font-size: 0.94rem;
+  font-size: 0.875rem;
   color: var(--color-text);
 }
 
-.packaging__list li::before {
+.packaging-list li::before {
   content: '✦';
   position: absolute;
   left: 0;
@@ -548,201 +561,199 @@
   font-size: 0.9rem;
 }
 
+/* Reseller quick facts — mini marts and supermarkets scan for numbers,
+   not prose. This replaces the third and fourth specification bullets. */
+.reseller-table {
+  width: 100%;
+  margin: 0 0 12px;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.reseller-table caption {
+  caption-side: top;
+  padding-bottom: 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--color-accent-text);
+}
+
+.reseller-table th,
+.reseller-table td {
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(19, 52, 82, 0.12);
+  text-align: left;
+  vertical-align: top;
+}
+
+.reseller-table th {
+  width: 42%;
+  padding-right: 16px;
+  font-weight: 600;
+  color: var(--color-slate-600);
+}
+
+.reseller-table td {
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.packaging-note {
+  margin: 0 0 24px;
+  font-size: 0.75rem;
+  line-height: var(--leading-relaxed);
+  color: var(--color-slate-600);
+}
+
 @media (max-width: 992px) {
-  .packaging__card {
+  .packaging-card {
     grid-template-columns: 1fr;
   }
 }
 
 /* =========================================================
-   PHOTO GALLERY
+   SECTION DIVIDER
+   The hinge between bands. It owns the whole inter-section gap:
+   the bands either side drop their edge padding, so the rhythm is
+   one measured --section-gap instead of padding + divider + padding.
    ========================================================= */
 
-.gallery__item {
-  border-radius: 16px;
-  overflow: hidden;
-  height: 230px;
-  box-shadow: var(--shadow-md);
-  border: 2px solid var(--color-border);
-}
-
-.gallery__item img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.35s ease;
-}
-
-.gallery__item:hover img {
-  transform: scale(1.07);
-}
-
-/* =========================================================
-   ABOUT SECTION
-   ========================================================= */
-
-.about__description {
-  font-size: 0.96rem;
-  color: var(--color-slate-600);
-  margin: 0 0 16px;
-}
-
-.about__photo {
-  margin-top: auto;
-  padding-top: 12px;
-}
-
-.about__photo img {
-  width: 100%;
-  height: 315px;
-  object-fit: cover;
-  border-radius: 14px;
-}
-
-.map-card {
-  margin-top: auto;
+.section-divider {
   display: flex;
-  flex-direction: column;
-  background-color: var(--color-bg);
-  border: 1px dashed var(--color-secondary);
-  border-radius: 14px;
-  padding: 12px;
-  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 22px);
+  /* Half the gap above, half below, so the ornament sits dead centre
+     of the space it creates. */
+  padding-block: calc((var(--section-gap) - 1rem) / 2);
+  background: none;
+  color: var(--color-gold-400);
 }
 
-.map-embed {
-  margin-top: 12px;
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: 0 4px 12px rgba(19, 52, 82, 0.08);
-  width: 100%;
-  height: 315px;
-  flex: 1 1 auto;
+.section-divider::before,
+.section-divider::after {
+  content: "";
+  width: min(180px, 22vw);
+  height: 1px;
 }
 
-.map-embed iframe {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border: 0;
+/* The rule fades toward the page edge so the ornament reads as a hinge
+   rather than a clipped line. */
+.section-divider::before {
+  background: linear-gradient(90deg, transparent, rgba(19, 52, 82, 0.28));
 }
 
+.section-divider::after {
+  background: linear-gradient(90deg, rgba(19, 52, 82, 0.28), transparent);
+}
+
+.section-divider span {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+/* Strip the edge padding next to a divider so the two never stack up. */
+.section:has(+ .section-divider),
+.collection:has(+ .section-divider) {
+  padding-bottom: 0;
+}
+
+.section-divider + .section,
+.section-divider + .collection {
+  padding-top: 0;
+}
+
+/* Without :has() the bands keep their own padding, so shrink the divider to
+   the remainder instead of doubling the gap. */
+@supports not selector(:has(*)) {
+  .section-divider {
+    padding-block: clamp(8px, calc((var(--section-gap) - 2 * var(--section-space) - 1rem) / 2), 64px);
+  }
+}
 
 /* =========================================================
-   CONTACT SECTION
+   STORY / BAKEHOUSE BAND
+   Replaces the old photo gallery, which duplicated the carousel
+   and forced mismatched crops into a fixed 230px height.
    ========================================================= */
 
-.contact__item {
+.story {
+  /* Shares the page's continuous paper surface — no band of its own. */
+  background: none;
+}
+
+.story-intro {
+  max-width: 800px;
+  margin-inline: auto;
   text-align: center;
-  padding: 26px 20px;
 }
 
-.contact__item h5 {
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  color: var(--color-secondary);
-  margin: 0 0 8px;
-}
-
-.contact__item p {
+.story h2 {
   font-family: var(--font-display);
-  font-variation-settings: "SOFT" var(--font-var-soft), "WONK" var(--font-var-wonk);
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: var(--text-display-heading);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   color: var(--color-text);
-  margin: 0 0 6px;
+  margin: 0 0 20px;
+  text-wrap: balance;
 }
 
-.contact__item small {
-  font-size: 0.82rem;
-  color: var(--color-slate-500);
+.story-body {
+  max-width: 62ch;
+  margin: 0 auto 16px;
+  font-size: 1rem;
+  line-height: 1.625;
+  color: var(--color-slate-700);
 }
 
-/* CTA Box */
-.cta-box {
-  margin-top: 32px;
-  background: linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%);
-  border: 2px solid var(--color-primary);
-  flex-direction: row;
+/* Provenance ledger: the facts a reseller actually scans for, set as a
+   quiet ribbon rather than a row of pills. */
+.story-ledger {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--grid-gap);
-  padding: var(--box-pad) var(--box-pad-lg);
-  border-radius: var(--radius-box);
+  justify-content: center;
+  gap: 10px 16px;
+  max-width: 840px;
+  margin: 24px auto 0;
+  padding: 0;
+  list-style: none;
 }
 
-.cta-box h3 {
-  font-family: var(--font-display);
-  font-variation-settings: "SOFT" var(--font-var-soft), "WONK" var(--font-var-wonk);
-  font-size: 1.6rem;
-  color: var(--color-text-inverse);
-  margin: 0 0 6px;
-}
-
-.cta-box p {
-  color: var(--color-slate-300);
-  margin: 0;
-  font-size: 0.95rem;
-}
-
-.cta-box .btn--primary {
-  background-color: var(--color-primary);
-  color: var(--color-primary-text);
+.story-ledger li {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-slate-700);
   white-space: nowrap;
 }
 
-.cta-box .btn--primary:hover {
-  background-color: var(--color-primary-hover);
+.story-ledger li + li::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 16px;
+  border-radius: 50%;
+  background-color: var(--color-gold-400);
 }
 
-@media (max-width: 768px) {
-  .cta-box {
-    flex-direction: column;
-    text-align: center;
+@media (max-width: 900px) {
+  .story-ledger {
+    gap: 8px 12px;
   }
-}
 
-/* =========================================================
-   SCROLL REVEAL ANIMATIONS
-   ========================================================= */
-
-@keyframes scrollFadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(32px) scale(0.72);
+  .story-ledger li {
+    font-size: 0.75rem;
+    white-space: normal;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
 
-/* Fallback for browsers without timeline support */
-.section-header,
-.card,
-.gallery__item {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@supports (animation-timeline: view()) {
-  .section-header,
-  .card,
-  .gallery__item {
-    animation: scrollFadeIn linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 30%;
-    will-change: opacity, transform;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  @supports (animation-timeline: view()) {
-    .section-header,
-    .card,
-    .gallery__item {
-      animation: none;
-    }
+  .story-ledger li + li::before {
+    margin-right: 12px;
   }
 }

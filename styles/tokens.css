@@ -4,8 +4,6 @@
    shadows, radii, transitions, and z-index.
    ========================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,SOFT,WONK,wght@0,9..144,100,1,600..800;1,9..144,100,1,600..800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-
 :root {
   /* ------------------------------------------------------------------
      COLOR PALETTE
@@ -38,6 +36,11 @@
   --color-gold-300: #e8c07d;
   --color-gold-200: #f0d9a8;
   --color-gold-100: #f8ecce;
+
+  /* Amber — the accent sampled from the approved comp */
+  --color-amber-raw:   #e5a93c;
+  --color-amber-dark:  #c88b27;
+  --color-amber-light: #fdf6e2;
 
   /* Sky — Secondary accent */
   --color-sky-600: #1d7aa0;
@@ -77,20 +80,32 @@
   --color-text-inverse:    var(--color-cream-50);
   --color-border:          var(--color-slate-200);
   --color-border-focus:    var(--color-gold-500);
-  --color-primary:         var(--color-gold-500);
-  --color-primary-hover:   var(--color-gold-600);
-  --color-primary-text:    var(--color-navy-900);
+  /* Focus ring for light surfaces. Gold on cream is only 1.47:1; navy
+     clears the 3:1 WCAG 2.2 floor. Dark surfaces re-declare this to gold. */
+  --color-focus-ring:      var(--color-navy-800);
+  --color-primary:         var(--color-amber-raw);
+  --color-primary-hover:   var(--color-amber-dark);
+  --color-primary-text:    var(--color-navy-950);
   --color-secondary:       var(--color-sky-500);
   --color-secondary-hover: var(--color-sky-600);
   --color-accent:          var(--color-gold-400);
-  --color-header-bg:       var(--color-navy-900);
-  --color-header-border:   var(--color-gold-500);
+  /* Gold dark enough for small text on any paper surface, including the
+     page's cream-100 (5.1:1) — use for labels, eyebrows and spec keys.
+     --color-accent is for decoration only. */
+  --color-accent-text:     #7d6026;
+  --color-header-bg:       var(--color-cream-50);
+  --color-header-border:   rgba(19, 52, 82, 0.14);
   --color-footer-bg:       var(--color-navy-900);
   --color-footer-border:   var(--color-gold-500);
   --color-overlay:         rgba(11, 39, 70, 0.55);
-  --color-scrim-start:     rgba(9, 30, 49, 0.94);
-  --color-scrim-mid:       rgba(9, 30, 49, 0.42);
-  --color-scrim-end:       rgba(9, 30, 49, 0.12);
+  /* Banner scrim ramp. Deliberately near-neutral: navy-900 (#133452) carries
+     a B-R spread of 63, so at 75% over a warm photograph it tinted the whole
+     hero periwinkle instead of charcoal. These stops hold the same luminance
+     (they are marginally darker, so contrast only improves) with a B-R
+     spread of 20-22, which lets the photo's own warmth through. */
+  --color-scrim-top:       rgba(16, 26, 36, 0.80);
+  --color-scrim-mid:       rgba(30, 42, 52, 0.75);
+  --color-scrim-bottom:    rgba(13, 21, 30, 0.90);
 
   /* ------------------------------------------------------------------
      SPACING SCALE
@@ -115,23 +130,29 @@
   --space-32:  128px;
 
   /* Semantic spacing aliases */
-  --gutter:           var(--space-6);
-  --section-space:    var(--space-18);
+  --gutter:           48px;
+  --section-space:    var(--space-18);   /* own padding inside a band */
+  --section-gap:      96px;              /* content-to-content across a divider */
   --section-head-gap: var(--space-12);
   --grid-gap:         var(--space-6);
   --box-pad:          var(--space-8);
   --box-pad-lg:       var(--space-10);
-  --header-h:         80px;
+  /* Kept in sync with the rendered header (see components.css). Used by
+     scroll-padding and by the hero, so the image fills the first screen. */
+  --header-h:         72px;
 
   /* ------------------------------------------------------------------
      TYPOGRAPHY
      ------------------------------------------------------------------ */
-  --font-display: 'Fraunces', Georgia, serif;
-  --font-ui:      'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-
-  /* Font variation settings for Fraunces */
-  --font-var-soft: 100;
-  --font-var-wonk: 1;
+  /* Display = Playfair Display (self-hosted, see styles/fonts.css). The
+     fallbacks are transitional serifs so a failed font request still reads
+     like an editorial bakehouse rather than like a system dialog. */
+  --font-display: 'Playfair Display', 'Iowan Old Style', 'Palatino Linotype',
+                  Palatino, Georgia, ui-serif, serif;
+  /* UI = Plus Jakarta Sans (self-hosted), the sans in the approved comp. */
+  --font-ui:      'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system,
+                  BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
+                  Arial, 'Noto Sans', sans-serif;
 
   /* Type scale — clamp(min, preferred, max) */
   --text-xs:       0.62rem;   /* 9.9px */
@@ -144,8 +165,9 @@
   --text-4xl:      2.25rem;   /* 36px */
 
   /* Display sizes (fluid) */
-  --text-display-sm:  clamp(1.75rem, 1.2rem + 1.8vw, 2.35rem);   /* section-title */
-  --text-display-md:  clamp(2.1rem, 1.1rem + 3.2vw, 3.9rem);     /* collection-title */
+  --text-display-sm:  clamp(1.75rem, 1.2rem + 1.8vw, 2.35rem);   /* compact headings */
+  --text-display-heading: clamp(1.875rem, 1.35rem + 1.8vw, 2.25rem); /* section-title */
+  --text-display-md:  clamp(2rem, 1.5rem + 1.9vw, 3rem);       /* collection-title */
   --text-display-lg:  clamp(2.05rem, 1.15rem + 2.95vw, 3.85rem); /* banner h1 */
   --text-display-xl:  clamp(2.5rem, 1.5rem + 4vw, 4.5rem);       /* large marketing */
 
@@ -208,7 +230,7 @@
   /* ------------------------------------------------------------------
      LAYOUT CONSTANTS
      ------------------------------------------------------------------ */
-  --page-max:    1750px;
+  --page-max:    1280px;
   --container-max: 1200px;
   --card-width:     clamp(198px, 18vw, 262px);
   --card-height:    clamp(336px, 30.5vw, 444px);
@@ -239,13 +261,13 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* Smooth scrolling and its reduced-motion reset live in styles/animation.css */
   scroll-padding-top: var(--header-h);
   -webkit-text-size-adjust: 100%;
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-border-focus);
+  outline: 3px solid var(--color-focus-ring);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -299,14 +321,4 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-navy-900);
 }
 
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+/* Reduced motion is handled in styles/animation.css */

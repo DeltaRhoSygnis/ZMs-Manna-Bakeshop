@@ -14,68 +14,68 @@
   padding-inline: var(--gutter);
 }
 
+/* Bands share one continuous paper surface. The old per-section cream
+   gradient made every boundary a visible seam, and the section divider
+   (a solid --color-bg strip between them) read as an accidental band.
+   One surface lets the divider be the only hinge between chapters. */
 .section {
   padding-block: var(--section-space);
-  background: linear-gradient(180deg, var(--color-cream-25) 0%, var(--color-cream-50) 100%);
+  background-color: transparent;
 }
 
-/* Alternating section backgrounds */
-.section:nth-of-type(odd) {
-  background: linear-gradient(180deg, var(--color-cream-25) 0%, var(--color-cream-50) 100%);
-}
+/* =========================================================
+   DISPLAY TYPE
+   Playfair Display carries the display rank, Plus Jakarta Sans
+   carries the body. The face is a single-weight variable roman;
+   its weight and italic style are set where each element needs them.
+   ========================================================= */
 
 .section-header {
   text-align: center;
-  max-width: 650px;
+  /* Wide enough for a display-size title in Playfair Display ("Contact &
+     Information" sits on one line here), while the description below
+     keeps a readable measure of its own. */
+  max-width: 840px;
   margin: 0 auto var(--section-head-gap);
+}
+
+/* Optional kicker above a section title. Gold, tracked out, and set in
+   the interface face so it reads as a label rather than as display type. */
+.section-kicker {
+  margin: 0 0 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-accent-text);
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-variation-settings: "SOFT" var(--font-var-soft), "WONK" var(--font-var-wonk);
-  font-size: var(--text-display-sm);
-  font-weight: 700;
+  font-size: var(--text-display-heading);
+  font-weight: 400;
   color: var(--color-text);
   margin: 0 0 12px;
-  line-height: var(--leading-tight);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .section-desc {
-  font-size: var(--text-base);
+  font-size: 0.875rem;
+  line-height: var(--leading-normal);
   color: var(--color-slate-600);
-  margin: 0;
+  max-width: 56ch;
+  margin: 0 auto;
 }
 
-/* 12-column grid */
+/* Card grids. The children are the cards themselves, so no column
+   classes are needed: the sections that use one set their track count
+   in editorial.css. */
 .grid {
   display: grid;
-  grid-template-columns: repeat(12, 1fr);
   gap: var(--grid-gap);
 }
-
-.col-1  { grid-column: span 1; }
-.col-2  { grid-column: span 2; }
-.col-3  { grid-column: span 3; }
-.col-4  { grid-column: span 4; }
-.col-5  { grid-column: span 5; }
-.col-6  { grid-column: span 6; }
-.col-7  { grid-column: span 7; }
-.col-8  { grid-column: span 8; }
-.col-9  { grid-column: span 9; }
-.col-10 { grid-column: span 10; }
-.col-11 { grid-column: span 11; }
-.col-12 { grid-column: span 12; }
-
-/* Flex utilities */
-.flex { display: flex; }
-.flex-center { display: flex; align-items: center; justify-content: center; }
-.flex-between { display: flex; align-items: center; justify-content: space-between; }
-.flex-col { display: flex; flex-direction: column; }
-.gap-1 { gap: var(--space-1); }
-.gap-2 { gap: var(--space-2); }
-.gap-3 { gap: var(--space-3); }
-.gap-4 { gap: var(--space-4); }
-.gap-6 { gap: var(--space-6); }
 
 /* =========================================================
    EDITORIAL TAG
@@ -86,11 +86,11 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: 0.75rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--color-accent);
+  letter-spacing: 0.12em;
+  color: var(--color-accent-text);
   margin-bottom: 16px;
 }
 
@@ -103,14 +103,12 @@
   background-color: currentColor;
 }
 
-/* Tag variants */
-.tag--gold { color: var(--color-gold-400); }
-.tag--sky  { color: var(--color-sky-500); }
+/* Tag variants — the gold colour is the default, so the markup only
+   needs the one class. */
 
 /* =========================================================
    BUTTONS
-   Base: .btn
-   Variants: .btn--primary, .btn--outline, .btn--ghost, .btn--block
+   Base: .btn, gold variant .btn-primary
    ========================================================= */
 
 .btn {
@@ -118,10 +116,10 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 13px 28px;
+  padding: 14px 32px;
   border-radius: var(--radius-pill);
-  font-size: 0.92rem;
-  font-weight: 600;
+  font-size: 0.875rem;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
   transition: all var(--transition-base);
@@ -130,65 +128,49 @@
 }
 
 .btn:focus-visible {
-  outline: 3px solid var(--color-border-focus);
+  outline: 3px solid var(--color-focus-ring);
   outline-offset: 3px;
 }
 
 /* Primary — Gold fill */
-.btn--primary {
+.btn-primary {
   background-color: var(--color-primary);
   color: var(--color-primary-text);
-  box-shadow: 0 4px 14px rgba(244, 193, 15, 0.25);
+  box-shadow: 0 4px 14px rgba(9, 30, 49, 0.18);
 }
 
-.btn--primary:hover,
-.btn--primary:focus {
+.btn-primary:hover,
+.btn-primary:focus {
   background-color: var(--color-primary-hover);
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(244, 193, 15, 0.3);
+  box-shadow: 0 6px 20px rgba(9, 30, 49, 0.22);
 }
 
-/* Outline — Navy border */
-.btn--outline {
-  background-color: transparent;
-  color: var(--color-text);
-  border-color: var(--color-text);
-}
-
-.btn--outline:hover,
-.btn--outline:focus {
-  background-color: var(--color-text);
-  color: var(--color-bg);
-  transform: translateY(-2px);
-}
-
-/* Ghost — Transparent with backdrop blur */
-.btn--ghost {
-  background-color: rgba(244, 239, 226, 0.07);
-  border-color: rgba(244, 239, 226, 0.5);
+/* Dark — Navy fill, cream type. The header CTA in the light bar. */
+.btn-dark {
+  background-color: var(--color-navy-900);
+  border-color: var(--color-navy-900);
   color: var(--color-text-inverse);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 4px 14px rgba(9, 30, 49, 0.16);
 }
 
-.btn--ghost:hover,
-.btn--ghost:focus {
-  background-color: var(--color-text-inverse);
-  border-color: var(--color-text-inverse);
-  color: var(--color-text);
+.btn-dark:hover,
+.btn-dark:focus {
+  background-color: var(--color-navy-800);
+  border-color: var(--color-navy-800);
   transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(9, 30, 49, 0.22);
 }
 
-/* Block — Full width */
-.btn--block {
-  width: 100%;
-  box-sizing: border-box;
+/* A gold fill needs a navy ring: a gold ring on gold is invisible. */
+.btn-primary:focus-visible,
+.btn-banner-primary:focus-visible {
+  outline-color: var(--color-navy-900);
 }
 
 /* =========================================================
    CARDS / BOXES
-   Base: .card
-   Variants: .card--elevated, .card--interactive
+   Base: .card — every card lifts on hover.
    ========================================================= */
 
 .card {
@@ -206,14 +188,36 @@
   transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
 }
 
-.card--elevated:hover {
+.card:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow-card-hover);
   border-color: var(--color-primary);
 }
 
-.card--interactive {
-  cursor: pointer;
+/* =========================================================
+   SKIP LINK
+   Visible only when focused — lets keyboard users jump straight
+   past the sticky header to the page content.
+   ========================================================= */
+
+.skip-link {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: calc(var(--z-header) + 1);
+  padding: 12px 22px;
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-primary-text);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transform: translate(-50%, -120%);
+  transition: transform var(--transition-base);
+}
+
+.skip-link:focus-visible {
+  transform: translate(-50%, 0);
+  outline-offset: -3px;
 }
 
 /* =========================================================
@@ -221,19 +225,20 @@
    ========================================================= */
 
 .header {
-  background-color: var(--color-header-bg);
-  border-bottom: 1px solid var(--color-header-border);
+  background-color: var(--color-cream-50);
+  border-bottom: 1px solid rgba(19, 52, 82, 0.14);
+  box-shadow: 0 1px 0 rgba(19, 52, 82, 0.04);
   position: sticky;
   top: 0;
   z-index: var(--z-header);
   width: 100%;
 }
 
-.header__row {
+.header > .container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px 16px;
+  gap: 12px 20px;
   padding-block: 12px;
 }
 
@@ -242,81 +247,99 @@
   display: flex;
   align-items: center;
   text-decoration: none;
-  gap: 10px;
+  gap: 11px;
 }
 
-.logo__img {
-  height: 50px;
+.logo img {
+  height: 46px;
   width: auto;
-  border-radius: 50%;
+  border-radius: 10px;
+  /* The badge artwork ships on white; multiply drops that white into the
+     cream header instead of printing a white square behind the mark. */
+  mix-blend-mode: multiply;
 }
 
-.logo__text {
+.logo > span {
   display: flex;
   flex-direction: column;
-  line-height: 1.1;
+  line-height: 1.02;
 }
 
-.logo__name {
-  font-size: 1.67rem;
+.logo strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
   font-weight: 700;
-  color: var(--color-text-inverse);
-  margin: 0;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--color-navy-900);
+  white-space: nowrap;
 }
 
-.logo__location {
-  font-size: 0.75rem;
+.logo small {
+  margin-top: 2px;
+  font-size: 0.6875rem;
   font-weight: 600;
-  color: var(--color-slate-300);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--color-slate-600);
 }
 
 /* Navigation */
-.nav__list {
+.header nav ul {
   display: flex;
-  gap: 24px;
+  gap: 36px;
   margin: 0;
   padding: 0;
   align-items: center;
+  list-style: none;
 }
 
-.nav__link {
+.header nav a {
+  display: inline-block;
   text-decoration: none;
-  color: var(--color-text-inverse);
-  font-size: 1rem;
+  color: var(--color-text);
+  font-size: 0.75rem;
   font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   transition: color var(--transition-fast);
-  padding-bottom: 6px;
+  padding-block: 9px 7px;
   position: relative;
 }
 
-.nav__link::after {
+.header nav a::after {
   content: '';
   position: absolute;
   width: 0;
-  height: 2px;
+  height: 1.5px;
   bottom: 0;
   left: 50%;
-  background-color: var(--color-primary);
+  background-color: var(--color-amber-raw);
   transition: width var(--transition-base), left var(--transition-base);
 }
 
-.nav__link:hover::after,
-.nav__link[aria-current="page"]::after {
+.header nav a:hover::after,
+.header nav a:focus-visible::after,
+.header nav a[aria-current="page"]::after {
   width: 100%;
   left: 0;
 }
 
-.nav__link:hover {
-  color: var(--color-primary);
+.header nav a:hover {
+  color: var(--color-accent-text);
 }
 
-.nav__link[aria-current="page"] {
-  color: var(--color-primary);
+.header nav a[aria-current="page"] {
+  color: var(--color-accent-text);
 }
 
 /* Header CTA button */
-.header__cta .btn--primary {
-  box-shadow: 0 4px 14px rgba(244, 193, 15, 0.25);
+.header > .container > .btn {
+  padding: 10px 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 /* Scroll progress bar */
@@ -327,35 +350,82 @@
   width: 100%;
   height: 2px;
   background: linear-gradient(90deg, var(--color-navy-900), var(--color-primary), var(--color-primary));
+  /* The scroll-driven grow lives in styles/animation.css */
   transform-origin: left;
-  animation: growProgress linear;
-  animation-timeline: scroll();
-}
-
-@keyframes growProgress {
-  from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
 }
 
 /* =========================================================
    FOOTER
    ========================================================= */
 
+/* Dark surfaces need the light ring. Gold-filled controls override this
+   below so a gold ring never sits on a gold fill. */
+.banner,
+.footer {
+  --color-focus-ring: var(--color-gold-500);
+}
+
 .footer {
   background-color: var(--color-footer-bg);
   border-top: 2px solid var(--color-footer-border);
-  padding: 20px 0;
+  padding: 26px 0;
   margin-top: 0;
 }
 
-.footer__info {
-  max-width: 100%;
+.footer > .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px 40px;
 }
 
-.footer__copyright {
-  font-size: 15px;
+.footer > .container > div:first-child {
+  max-width: 34rem;
+}
+
+.footer p {
+  margin: 0 0 4px;
+  font-size: 0.75rem;
   color: var(--color-slate-300);
+}
+
+.footer > .container > div:first-child p:first-child {
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-text-inverse);
+}
+
+.footer p a {
+  color: var(--color-cream-100);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer p a:hover {
+  color: var(--color-primary);
+}
+
+.footer > .container > div:last-child {
+  text-align: right;
+}
+
+.footer > .container > div:last-child p:last-child {
   margin: 0;
+  font-size: 0.6875rem;
+  color: var(--color-slate-400);
+}
+
+@media (max-width: 640px) {
+  .footer > .container {
+    flex-direction: column;
+  }
+
+  .footer > .container > div:last-child {
+    text-align: left;
+  }
 }
 
 /* =========================================================
@@ -386,14 +456,16 @@
   transition: opacity var(--transition-slow), visibility 0s;
 }
 
-/* Full-screen link behind the box: clicking outside the box closes it */
-.modal__backdrop {
+/* The first link is the full-screen backdrop: clicking outside the box
+   closes the modal. It is absolutely positioned, so the box's grid only
+   has two real children — the image and the copy column. */
+.modal > a:first-child {
   position: absolute;
   inset: 0;
   cursor: default;
 }
 
-.modal__box {
+.modal-box {
   position: relative;
   z-index: 1;                    /* above the backdrop link */
   display: grid;
@@ -409,11 +481,12 @@
   transition: transform var(--transition-spring);
 }
 
-.modal:target .modal__box {
+.modal:target .modal-box {
   transform: none;
 }
 
-.modal__close {
+/* Close button, the only link inside the box */
+.modal-box > a {
   position: absolute;
   top: 0.875rem;
   right: 0.875rem;
@@ -434,111 +507,65 @@
   transition: background var(--transition-base), color var(--transition-base), rotate var(--transition-base);
 }
 
-.modal__close:hover {
+.modal-box > a:hover {
   background: var(--color-primary);
   color: var(--color-navy-900);
   rotate: 90deg;
 }
 
-.modal__close:focus-visible {
-  outline: 3px solid var(--color-border-focus);
+.modal-box > a:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
   outline-offset: 2px;
 }
 
-/* Modal media half */
-.modal__media {
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 28.75rem;
-  padding: 1.4rem;
-  overflow: hidden;
-  background: linear-gradient(
-    150deg,
-    var(--modal-gradient-from, var(--color-gold-400)),
-    var(--modal-gradient-to, var(--color-gold-600))
-  );
-}
-
-.modal__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    circle at 50% 40%,
-    rgba(255, 255, 255, 0.16),
-    transparent 70%
-  );
-}
-
-.modal__media img {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+/* Media half. The image fills its grid cell, so the wrapper div and its
+   gradient are gone — the photo covered them anyway. */
+.modal-box > img {
+  display: block;
   width: 100%;
   height: 100%;
+  min-height: 28.75rem;
   object-fit: cover;
 }
 
-.modal__media img.is-contained {
-  padding: 2.4rem;
-  object-fit: contain;
-  filter: drop-shadow(0 1.125rem 1.75rem rgba(0, 0, 0, 0.22));
-}
-
-.modal__media--logo {
-  background: var(--color-cream-25);
-}
-
-.modal__fallback {
-  position: relative;
-  z-index: 0;
-  font-family: var(--font-display);
-  font-size: 3.4rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.55);
-  letter-spacing: -0.03em;
-}
-
-.modal__media--missing img {
-  display: none;
-}
-
-.modal__media--missing .modal__fallback {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-/* Modal info half */
-.modal__info {
+/* Copy half */
+.modal-box > div {
   padding: 2.2rem 2.2rem 2.4rem;
   color: var(--color-text);
 }
 
-.modal__info .tag {
-  color: var(--color-accent);
+.modal-box .tag {
+  color: var(--color-accent-text);
   margin-bottom: 0;
 }
 
-.modal__title {
+.modal-box h3 {
   margin: 0.7rem 0 0.5rem;
   font-family: var(--font-display);
-  font-variation-settings: "SOFT" var(--font-var-soft), "WONK" var(--font-var-wonk);
-  font-size: 1.9rem;
-  font-weight: 800;
-  line-height: var(--leading-tight);
-  letter-spacing: -0.03em;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
   color: var(--color-text);
 }
 
-.modal__description {
+/* First paragraph is the description, third is the batch note. The story
+   in between carries its own class because it is set differently. */
+.modal-box p:nth-of-type(1) {
   margin-bottom: 1.4rem;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   line-height: var(--leading-relaxed);
   color: var(--color-slate-600);
 }
 
-/* Spec list */
+.modal-box p:nth-of-type(3) {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.55;
+  color: var(--color-slate-500);
+}
+
+/* Spec list. Each row is a div in the dl; dt and dd style themselves. */
 .spec {
   display: flex;
   flex-direction: column;
@@ -546,7 +573,7 @@
   margin: 0 0 1.4rem;
 }
 
-.spec__row {
+.spec > div {
   display: grid;
   grid-template-columns: 9.25rem 1fr;
   gap: 0.8rem;
@@ -554,28 +581,35 @@
   border-bottom: 1px dashed rgba(19, 52, 82, 0.16);
 }
 
-.spec__label {
+.spec dt {
   padding-top: 0.15rem;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #8a6a2f;
+  color: var(--color-accent-text);
 }
 
-.spec__value {
+.spec dd {
   margin: 0;
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.5;
   color: var(--color-slate-700);
 }
 
-.modal__note {
-  margin: 0;
-  font-size: 0.82rem;
+/* One line of story above the spec table. The traveller is already reading
+   this modal — it is the cheapest place on the page to add voice. The real
+   Playfair Display italic file separates story from spec. */
+.modal-story {
+  margin: 0 0 18px;
+  padding-left: 14px;
+  border-left: 2px solid var(--color-gold-300);
+  font-family: var(--font-display);
   font-style: italic;
-  line-height: 1.55;
-  color: var(--color-slate-500);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--color-slate-700);
 }
 
 /* Page scroll lock while a modal is open (replaces the old JS class) */
@@ -589,48 +623,120 @@ html:has(.modal:target) {
 
 @media (max-width: 1024px) {
   :root {
-    --gutter: 20px;
+    --gutter: 32px;
     --section-space: 60px;
+    --section-gap: 88px;
     --section-head-gap: 40px;
     --box-pad: 26px;
     --box-pad-lg: 32px;
   }
 }
 
-@media (max-width: 992px) {
-  .nav {
-    display: flex;
+@media (max-width: 1200px) {
+  .header nav ul {
+    gap: 20px;
   }
 
-  .nav__list {
-    gap: 14px;
+  .header nav a {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
   }
 
-  .nav__link {
-    font-size: 0.88rem;
+  .header > .container > .btn {
+    padding: 10px 18px;
+    font-size: 0.72rem;
   }
 }
 
-@media (max-width: 768px) {
-  .nav {
-    overflow-x: auto;
-    max-width: 100%;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
+@media (max-width: 1024px) {
+  .header nav ul {
+    gap: 14px;
   }
 
-  .nav::-webkit-scrollbar {
-    display: none;
+  .header nav a {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+/* Below 1080px the three header items can no longer share a row: the logo
+   wraps, the nav clips mid-word and the CTA overlaps it. Fold the nav onto
+   its own second row instead of turning it into a scrolling strip. */
+@media (max-width: 1080px) {
+  :root {
+    --header-h: 106px;   /* nav folds onto a second row below this width */
   }
 
-  .nav__list {
-    gap: 12px;
-    flex-wrap: nowrap;
+  .header > .container {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "logo cta"
+      "nav  nav";
+    align-items: center;
+    gap: 8px 12px;
+    padding-block: 10px;
+  }
+
+  .logo {
+    grid-area: logo;
+    min-width: 0;
+  }
+
+  .header > .container > .btn {
+    grid-area: cta;
+  }
+
+  .header nav {
+    grid-area: nav;
+  }
+
+  .logo img {
+    height: 44px;
+  }
+
+  .logo strong {
+    font-size: 1.4rem;
     white-space: nowrap;
   }
 
-  .nav__link {
-    font-size: 0.84rem;
+  .header nav ul {
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-block: 2px;
+  }
+
+  .header nav a {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    padding-block: 6px 4px;
+  }
+}
+
+/* The CTA already goes to the contact section, so drop the duplicate
+   "Visit Lumbo" link before the nav is forced onto a second line. */
+@media (max-width: 560px) {
+  .nav-visit {
+    display: none;
+  }
+
+  .header nav ul {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .header nav a {
+    font-size: 0.6875rem;
+    letter-spacing: 0;
+  }
+}
+
+/* At the smallest phones the craft link has a same-page alternative: the
+   story band sits immediately below the hero. Keep the remaining three
+   nav targets at a legible size instead of shrinking the type. */
+@media (max-width: 340px) {
+  .nav-craft {
+    display: none;
   }
 }
 
@@ -639,104 +745,93 @@ html:has(.modal:target) {
     padding: 0.875rem;
   }
 
-  .modal__box {
+  .modal-box {
     grid-template-columns: 1fr;
   }
 
-  .modal__media {
+  .modal-box > img {
     min-height: 15rem;
   }
 
-  .modal__info {
+  .modal-box > div {
     padding: 1.6rem 1.5rem 1.8rem;
   }
 
-  .spec__row {
+  .spec > div {
     grid-template-columns: 7.5rem 1fr;
   }
 }
 
 @media (max-width: 768px) {
   :root {
-    --gutter: 16px;
+    --gutter: 24px;
     --section-space: 48px;
+    --section-gap: 76px;
     --section-head-gap: 32px;
     --grid-gap: 16px;
     --box-pad: 22px;
     --box-pad-lg: 22px;
-  }
-
-  .col-2,
-  .col-3,
-  .col-4 {
-    grid-column: span 12;
   }
 }
 
 @media (max-width: 480px) {
   :root {
     --section-space: 40px;
+    --section-gap: 64px;
     --box-pad: 18px;
     --box-pad-lg: 18px;
-    --header-h: 68px;
+    --header-h: 106px;
+    --gutter: 20px;
   }
 
-  .logo__location {
+  .logo small {
     display: none;
   }
 
-  .header__cta .btn {
-    padding: 9px 14px;
-    font-size: 0.8rem;
+  .header > .container > .btn {
+    padding: 9px 12px;
+    font-size: 0.6875rem;
+    letter-spacing: 0.03em;
   }
 
-  .modal__box {
+  .modal-box {
     border-radius: 1.25rem;
   }
 
-  .modal__media {
+  .modal-box > img {
     min-height: 12rem;
   }
 
-  .modal__title {
+  .modal-box h3 {
     font-size: 1.55rem;
   }
 
-  .spec__row {
+  .spec > div {
     grid-template-columns: 1fr;
     gap: 0.2rem;
   }
 }
 
-@media (max-width: 360px) {
-  .logo__img {
-    height: 34px;
+@media (max-width: 400px) {
+  :root {
+    --header-h: 98px;    /* smaller logo badge */
+  }
+
+  .logo img {
+    height: 36px;
   }
 
   .logo {
     gap: 8px;
   }
 
-  .logo__name {
-    font-size: 1rem;
+  .logo strong {
+    font-size: 1.1rem;
   }
 
-  .header__cta .btn {
-    padding: 8px 10px;
-    font-size: 0.72rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .modal,
-  .modal__box,
-  .modal__close,
-  .scroll-progress {
-    transition: none;
-    animation: none;
-  }
-
-  .modal__box {
-    transform: none;
+  .header > .container > .btn {
+    padding: 8px 9px;
+    font-size: 0.6875rem;
+    letter-spacing: 0;
   }
 }

@@ -16,7 +16,8 @@ Zm's Manna Bakeshop is a small-batch bakehouse in P-2 Lumbo, Valencia City, Buki
 - **No dependencies** — no framework, no bundler, no npm install.
 - **Responsive** — hand-tuned layouts for 360 / 768 / 1024 / 1440 px.
 - **Accessible** — keyboard-navigable carousel, focus-trapped modal, reduced-motion support.
-- **LCP-optimized** — banner image preloaded with high priority.
+- **LCP-optimized** — banner image preloaded with high priority; two self-hosted WOFF2 subsets totalling 98 KB, both preloaded, no third-party font request.
+- **Zero JavaScript** — carousel, modals and scroll reveals are pure CSS.
 
 ## Page sections
 
@@ -24,9 +25,9 @@ Zm's Manna Bakeshop is a small-batch bakehouse in P-2 Lumbo, Valencia City, Buki
 | --- | --- |
 | `#home` | Full-bleed banner with brand tagline |
 | `#products` | Product catalog carousel with modal detail view |
-| `#packaging` | Packaging & merchandising specifications |
-| Gallery | Product showcase grid |
-| `#about` | The bakery story |
+| `#story` | How the bakehouse toasts and packs — the storytelling section |
+| `#packaging` | Packaging and resale facts for wholesale buyers |
+| `#about` | The bakery, the address, and the map |
 | `#contact` | Contact details, hours, address and map |
 | Footer | Links, DTI note, credits |
 
@@ -46,13 +47,17 @@ Or just open `index.html` directly in your browser.
 ZMs-Manna-Bakeshop/
 ├── index.html              # The whole page
 ├── styles/
-│   ├── main.css            # Entry point (imports the rest)
-│   ├── tokens.css          # Design tokens & reset
-│   ├── components.css      # Reusable UI components
-│   └── sections.css        # Page-specific sections
-├── scripts/
-│   └── catalog.js          # Product data + carousel/modal logic
-└── assets/                 # Photos, logo, favicon, screenshot
+│   ├── fonts.css           # @font-face for the two self-hosted typefaces
+│   ├── tokens.css          # Design tokens, reset, base elements
+│   ├── components.css      # Buttons, cards, header, footer, modal, skip link
+│   ├── sections.css        # Banner, carousel, story, packaging, about, contact
+│   ├── editorial.css       # Editorial spreads and buttons
+│   └── animation.css       # Keyframes, scroll-driven motion, reduced motion
+├── docs/
+│   ├── DESIGN-REVIEW.md    # Critique and improvement plan
+│   └── COPY.md             # Copy deck with confirmed facts
+└── assets/
+    └── fonts/              # Fraunces + DM Sans, latin subset, WOFF2
 ```
 
 ## Tech stack
@@ -60,19 +65,26 @@ ZMs-Manna-Bakeshop/
 - **HTML5** — semantic markup, accessibility attributes
 - **CSS3** — custom properties, grid, flexbox, container queries
 - **Vanilla JavaScript (ES2020+)** — state, carousel, modal, focus management
-- **Google Fonts** — Fraunces & Plus Jakarta Sans
+- **Type** — Fraunces (display) + DM Sans (interface), self-hosted WOFF2, latin subset, preloaded
 
 ## Stylesheet architecture
 
-Styles load in this order via `@import` in `main.css`:
+Six external stylesheets, linked directly from `<head>` in cascade order:
 
-1. `tokens.css` — colors, spacing, typography, shadows, radii, transitions, z-index, breakpoints
-2. `components.css` — buttons, cards, layout, header, footer, modal, grid
-3. `sections.css` — banner, carousel, packaging, gallery, about, contact
+1. `fonts.css` — `@font-face` for the two self-hosted typefaces
+2. `tokens.css` — colors, spacing, typography, shadows, radii, transitions, z-index, breakpoints
+3. `components.css` — buttons, cards, layout, header, footer, modal, skip link
+4. `sections.css` — banner, carousel, story, packaging, about, contact
+5. `editorial.css` — editorial spreads and their buttons
+6. `animation.css` — every `@keyframes`, scroll-driven declaration and the reduced-motion policy
+
+No `@import` and no `<style>` blocks: an import chain makes the browser
+discover each file serially and blocks first paint. No inline `style=""`
+attributes either — every declaration lives in one of the six files.
 
 Three rules hold it together:
 
-1. **JavaScript owns state, CSS owns appearance.** JS toggles classes or sets custom properties; stylesheets react.
+1. **CSS owns appearance.** There is no JavaScript on the page at all: the carousel is scroll-snap, the modals are `:target`, the scroll reveals are `animation-timeline`.
 2. **One stylesheet per concern.** Tokens for decisions, components for reusable UI, sections for page-specific layout.
 3. **Tokens carry the layout.** Spacing lives in `:root`; change the rhythm in one place.
 
@@ -80,17 +92,21 @@ Three rules hold it together:
 
 | Task | Where to edit |
 | --- | --- |
-| Change a colour or font | `styles/tokens.css` → `:root` |
+| Change which font is used | `styles/tokens.css` → `--font-display` / `--font-ui` |
+| Replace a font file | drop the WOFF2 in `assets/fonts/`, update `styles/fonts.css` |
+| Change a colour | `styles/tokens.css` → `:root` |
 | Change site-wide spacing | `styles/tokens.css` → `--gutter`, `--section-space`, `--grid-gap`, `--box-pad` |
 | Add a button style | `styles/components.css` → `.btn` variants |
-| Edit product names, photos, copy, gradients | `scripts/catalog.js` → `PRODUCTS` |
+| Edit a product's name, photo or spec table | `index.html` — the card and its `#product-modal-*` block |
+| Edit the story or marketing copy | `index.html`; see `docs/COPY.md` for the deck and open questions |
 | Change hours / address / phone | `index.html` (contact section and footer) — keep in sync |
 | Add a new section | Markup in `index.html`, styles in `styles/sections.css`, tokens in `tokens.css` |
 | Change breakpoints | `styles/components.css` and `styles/sections.css` |
+| Add or change motion | `styles/animation.css` — keyframes, scroll timelines, reduced-motion policy |
 
 ## Conventions
 
-- **Class naming:** BEM — `.component`, `.component__element`, `.component--modifier`
+- **Class naming:** flat, one or two tokens — `.card`, `.product-name`, `.btn btn-primary`. No `__` prefixes. Element parts inherit the component name (`product-card` → `product-name`, `product-media`) or drop the prefix entirely inside the component's own block.
 - **Cards** separated by hairline borders, not heavy shadows
 - **Copy** stays in the bakehouse's own register: location, hours, phone, DTI note, product notes
 - **Semantic color aliases** in components (e.g. `var(--color-primary)`, never `#F4C10F`)
@@ -124,4 +140,3 @@ MIT — see [LICENSE](LICENSE) if present. Otherwise, all rights reserved by Zm'
 - **Address:** P-2 Lumbo, Valencia City, Bukidnon
 - **Phone:** see contact section of the site
 - **Website:** single-page site (this repo)
-path: /home/anonymous/ZMs-Manna-Bakeshop/README.md

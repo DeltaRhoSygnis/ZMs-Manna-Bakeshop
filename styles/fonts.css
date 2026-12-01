@@ -1,0 +1,54 @@
+/* =========================================================
+   FONTS.CSS — self-hosted typefaces
+   =========================================================
+   Two families, latin subset only, WOFF2, served from this
+   origin. No request to fonts.googleapis.com or fonts.gstatic.com,
+   so no extra DNS lookup and no third-party render dependency.
+
+     Playfair Display   display   variable wght 400–900, roman + italic
+     Plus Jakarta Sans  interface variable wght 200–800
+
+   Total weight: 105 KB. `swap` rather than `block` because a slow
+   font must never hide the copy or the phone number; all three files
+   are preloaded in <head>, so in practice the swap is invisible.
+
+   The pairing follows the approved comps in `imrpovements.md`:
+   Playfair Display for the editorial serif headline and the italic
+   motto, Plus Jakarta Sans for the interface and body copy.
+   ========================================================= */
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../assets/fonts/playfair-display-latin-var.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+                 U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+                 U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+                 U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('../assets/fonts/playfair-display-latin-italic-var.woff2') format('woff2');
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+                 U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+                 U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+                 U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('../assets/fonts/plus-jakarta-sans-latin-var.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6,
+                 U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+                 U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
+                 U+FEFF, U+FFFD;
+}
