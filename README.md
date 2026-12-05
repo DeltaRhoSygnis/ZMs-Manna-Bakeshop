@@ -2,13 +2,13 @@
 
 > Small-batch biscuit, bread & pasalubong bakehouse — P-2 Lumbo, Valencia City, Bukidnon.
 
-[![Status](https://img.shields.io/badge/status-live-brightgreen)](#) [![Stack](https://img.shields.io/badge/stack-HTML%20%7C%20CSS%20%7C%20JS-lightgrey)](#) [![License](https://img.shields.io/badge/license-MIT-blue)](#license)
+[![Status](https://img.shields.io/badge/status-live-brightgreen)](#) [![Stack](https://img.shields.io/badge/stack-HTML%20%7C%20CSS-lightgrey)](#) [![License](https://img.shields.io/badge/license-MIT-blue)](#license)
 
 ![Zm's Manna Bakeshop homepage](assets/screenshot.webp)
 
 ## About
 
-Zm's Manna Bakeshop is a small-batch bakehouse in P-2 Lumbo, Valencia City, Bukidnon, serving biscuits, bread and pasalubong. This repository is the source for its public website — a single, fast, dependency-free static page built with plain HTML, CSS and JavaScript.
+Zm's Manna Bakeshop is a small-batch bakehouse in P-2 Lumbo, Valencia City, Bukidnon, serving biscuits, bread and pasalubong. This repository is the source for its public website — a single, fast, dependency-free static page built with plain HTML and CSS.
 
 ## Highlights
 
@@ -23,13 +23,14 @@ Zm's Manna Bakeshop is a small-batch bakehouse in P-2 Lumbo, Valencia City, Buki
 
 | Section | Description |
 | --- | --- |
-| `#home` | Full-bleed banner with brand tagline |
-| `#products` | Product catalog carousel with modal detail view |
-| `#story` | How the bakehouse toasts and packs — the storytelling section |
+| `#home` | Full-bleed banner: the brand line and the two entry points |
+| `#craft` | The double bake as a three-step radio timeline — pure CSS, keyboard-reachable |
+| `#products` | Fifteen-product scroll-snap rail, each card a `:target` detail modal |
+| `#dispatch` | Sayre Highway itinerary (`<details name>`) beside the 100 g pouch spec stamp |
 | `#packaging` | Packaging and resale facts for wholesale buyers |
 | `#about` | The bakery, the address, and the map |
-| `#contact` | Contact details, hours, address and map |
-| Footer | Links, DTI note, credits |
+| `#contact` | Contact details, hours, address and the dispatch desk |
+| Footer | Address, hours, credits |
 
 ## Getting started
 
@@ -48,24 +49,21 @@ ZMs-Manna-Bakeshop/
 ├── index.html              # The whole page
 ├── styles/
 │   ├── fonts.css           # @font-face for the two self-hosted typefaces
-│   ├── tokens.css          # Design tokens, reset, base elements
+│   ├── tokens.css          # Design tokens, reset, base elements, snap plan
 │   ├── components.css      # Buttons, cards, header, footer, modal, skip link
-│   ├── sections.css        # Banner, carousel, story, packaging, about, contact
-│   ├── editorial.css       # Editorial spreads and buttons
+│   ├── sections.css        # Chapters, banner, carousel, packaging, contact
+│   ├── editorial.css       # Editorial grammar + the two interactive artifacts
 │   └── animation.css       # Keyframes, scroll-driven motion, reduced motion
-├── docs/
-│   ├── DESIGN-REVIEW.md    # Critique and improvement plan
-│   └── COPY.md             # Copy deck with confirmed facts
 └── assets/
-    └── fonts/              # Fraunces + DM Sans, latin subset, WOFF2
+    ├── fonts/              # Playfair Display + Plus Jakarta Sans, latin subset, WOFF2
+    └── products/           # One 1100 px product shot per item
 ```
 
 ## Tech stack
 
 - **HTML5** — semantic markup, accessibility attributes
-- **CSS3** — custom properties, grid, flexbox, container queries
-- **Vanilla JavaScript (ES2020+)** — state, carousel, modal, focus management
-- **Type** — Fraunces (display) + DM Sans (interface), self-hosted WOFF2, latin subset, preloaded
+- **CSS3** — custom properties, grid, flexbox, scroll-snap, `:has()`, scroll-driven animation
+- **Type** — Playfair Display (display) + Plus Jakarta Sans (interface), self-hosted WOFF2, latin subset, preloaded
 
 ## Stylesheet architecture
 
@@ -74,8 +72,8 @@ Six external stylesheets, linked directly from `<head>` in cascade order:
 1. `fonts.css` — `@font-face` for the two self-hosted typefaces
 2. `tokens.css` — colors, spacing, typography, shadows, radii, transitions, z-index, breakpoints
 3. `components.css` — buttons, cards, layout, header, footer, modal, skip link
-4. `sections.css` — banner, carousel, story, packaging, about, contact
-5. `editorial.css` — editorial spreads and their buttons
+4. `sections.css` — chapter snapping, banner, carousel, packaging, about, contact
+5. `editorial.css` — editorial grammar, the bake timeline, the dispatch strip
 6. `animation.css` — every `@keyframes`, scroll-driven declaration and the reduced-motion policy
 
 No `@import` and no `<style>` blocks: an import chain makes the browser
@@ -114,11 +112,13 @@ Three rules hold it together:
 ## Accessibility
 
 - Every interactive element reachable by keyboard
-- Visible focus (3 px gold outline) on all focusable elements
-- Carousel: arrow keys, drag/swipe, dot navigation, `aria-roledescription="carousel"`
-- Modal: focus trap, `Escape` to close, focus restoration, `aria-modal="true"`
+- Visible focus (3 px ring) on all focusable elements
+- Carousel: swipe, drag, and arrow keys inside the scroll box; `aria-roledescription="carousel"`
+- Product modals: `:target` panels with a labelled close control and a full-screen backdrop link; the page scroll locks while one is open
+- Bake timeline: real radio inputs behind the step labels, so arrow keys move between steps
+- Itinerary: native `<details>` summaries, which are keyboard- and screen-reader-operable without ARIA
 - Meaningful `alt` text; decorative images `aria-hidden="true"`
-- `prefers-reduced-motion` respected
+- `prefers-reduced-motion` respected, including the scroll-driven reveals
 - Heading hierarchy `h1` → `h2` → `h3` (no skipped levels)
 
 ## Verification
@@ -127,8 +127,8 @@ There is no build or test suite. Verify by hand:
 
 1. Open `index.html` or serve with `python3 -m http.server 8899`.
 2. Check at 360 / 768 / 1024 / 1440 px widths.
-3. Tab through the page: header links, buttons, carousel controls, dots, modal (trap + Escape), confirm focus returns to trigger.
-4. Toggle `prefers-reduced-motion` in DevTools and confirm content is still visible.
+3. Tab through the page: header links, hero buttons, the three bake steps, the carousel, each product modal's close and inquire links.
+4. Toggle `prefers-reduced-motion` in DevTools and confirm the artifact plates are still visible and still switch steps.
 5. Confirm no console errors and no broken images.
 
 ## License

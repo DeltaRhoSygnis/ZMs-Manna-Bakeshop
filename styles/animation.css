@@ -61,6 +61,29 @@
 }
 
 /* ---------------------------------------------------------
+   ARTIFACT ENTRANCE — the two interactive chapters
+   One authored moment per chapter: the plate resolves out of a
+   soft blur as it rises into view. Scroll-driven, so it needs no
+   observer and costs nothing on load.
+   --------------------------------------------------------- */
+@keyframes artifactIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+    filter: blur(6px);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .bake-artifact,
+  .dispatch-grid {
+    animation: artifactIn linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 26%;
+  }
+}
+
+/* ---------------------------------------------------------
    SMOOTH SCROLLING
    Moved here from tokens.css so the motion policy is one file.
    --------------------------------------------------------- */
@@ -90,6 +113,13 @@ html {
   .modal-box > a,
   .scroll-progress {
     transition: none;
+    animation: none;
+  }
+
+  /* Scroll-driven reveals are timeline-based: the global duration reset
+     does not stop them, so they are switched off by name. */
+  .bake-artifact,
+  .dispatch-grid {
     animation: none;
   }
 

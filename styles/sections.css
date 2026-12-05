@@ -1,7 +1,45 @@
 /* =========================================================
    SECTIONS.CSS — Page-Specific Section Styles
-   banner, Collection (Carousel), Packaging, Gallery, About, Contact
+   Chapters, banner, Collection (Carousel), Packaging, About, Contact
    ========================================================= */
+
+/* =========================================================
+   CHAPTER SNAPPING — one screen per chapter
+   ---------------------------------------------------------
+   Proximity, never mandatory: the contact band is taller than a
+   screen and must keep scrolling freely. Each chapter is at least
+   one screen tall and centres its own content, so a scroll settles
+   on a whole chapter instead of clipping one in half.
+   ========================================================= */
+
+#home {
+  scroll-snap-align: start;
+}
+
+#craft,
+#packaging,
+#dispatch,
+#about,
+#contact {
+  min-height: calc(100svh - var(--header-h));
+  scroll-snap-align: start;
+  display: grid;
+  align-content: center;
+}
+
+/* The carousel is a scroll container in its own right. It takes the
+   chapter height and the snap point, but stays a block-level column —
+   making it a *grid* container sizes the rail's grid item against the
+   track's max-content width and stops it scrolling. Flex column keeps
+   the rail stretching to the section width while still centring the
+   chapter vertically. */
+#products {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--header-h));
+  scroll-snap-align: start;
+}
 
 /* =========================================================
    banner SECTION
@@ -76,6 +114,20 @@
   text-align: center;
 }
 
+/* The masthead dateline: where the bakehouse is and when it started.
+   Set as tracked small caps rather than a category kicker — it carries
+   identity facts a pasalubong buyer is actually looking for. */
+.banner-dateline {
+  margin: 0 0 18px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--color-gold-200);
+  text-shadow: 0 1px 14px rgba(6, 20, 34, 0.5);
+}
+
 /* One line at every width. The size is fluid so the sentence never
    wraps; the floor keeps it readable at 320 px. */
 .banner h1 {
@@ -102,15 +154,6 @@
   color: var(--color-amber-light);
   text-wrap: balance;
   text-shadow: 0 1px 18px rgba(6, 20, 34, 0.5);
-}
-
-.banner-body {
-  max-width: 54ch;
-  margin: 0 auto 34px;
-  font-size: clamp(0.875rem, 0.84rem + 0.2vw, 1rem);
-  line-height: 1.625;
-  color: rgba(237, 228, 216, 0.94);
-  text-shadow: 0 1px 12px rgba(6, 20, 34, 0.45);
 }
 
 .banner-actions {
@@ -199,8 +242,8 @@
     font-size: clamp(1rem, 4.8vw, 1.5rem);
   }
 
-  .banner-body {
-    font-size: 0.875rem;
+  .banner-dateline {
+    letter-spacing: 0.16em;
   }
 
   .banner-actions {
@@ -671,89 +714,5 @@
 @supports not selector(:has(*)) {
   .section-divider {
     padding-block: clamp(8px, calc((var(--section-gap) - 2 * var(--section-space) - 1rem) / 2), 64px);
-  }
-}
-
-/* =========================================================
-   STORY / BAKEHOUSE BAND
-   Replaces the old photo gallery, which duplicated the carousel
-   and forced mismatched crops into a fixed 230px height.
-   ========================================================= */
-
-.story {
-  /* Shares the page's continuous paper surface — no band of its own. */
-  background: none;
-}
-
-.story-intro {
-  max-width: 800px;
-  margin-inline: auto;
-  text-align: center;
-}
-
-.story h2 {
-  font-family: var(--font-display);
-  font-size: var(--text-display-heading);
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  color: var(--color-text);
-  margin: 0 0 20px;
-  text-wrap: balance;
-}
-
-.story-body {
-  max-width: 62ch;
-  margin: 0 auto 16px;
-  font-size: 1rem;
-  line-height: 1.625;
-  color: var(--color-slate-700);
-}
-
-/* Provenance ledger: the facts a reseller actually scans for, set as a
-   quiet ribbon rather than a row of pills. */
-.story-ledger {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px 16px;
-  max-width: 840px;
-  margin: 24px auto 0;
-  padding: 0;
-  list-style: none;
-}
-
-.story-ledger li {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--color-slate-700);
-  white-space: nowrap;
-}
-
-.story-ledger li + li::before {
-  content: '';
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  margin-right: 16px;
-  border-radius: 50%;
-  background-color: var(--color-gold-400);
-}
-
-@media (max-width: 900px) {
-  .story-ledger {
-    gap: 8px 12px;
-  }
-
-  .story-ledger li {
-    font-size: 0.75rem;
-    white-space: normal;
-  }
-
-  .story-ledger li + li::before {
-    margin-right: 12px;
   }
 }

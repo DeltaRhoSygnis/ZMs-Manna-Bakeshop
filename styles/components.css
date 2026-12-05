@@ -549,20 +549,13 @@
   color: var(--color-text);
 }
 
-/* First paragraph is the description, third is the batch note. The story
-   in between carries its own class because it is set differently. */
-.modal-box p:nth-of-type(1) {
-  margin-bottom: 1.4rem;
+/* The description is the only prose line in the modal now. */
+.modal-desc {
+  margin: 0 0 1.4rem;
   font-size: 0.875rem;
   line-height: var(--leading-relaxed);
   color: var(--color-slate-600);
-}
-
-.modal-box p:nth-of-type(3) {
-  margin: 0;
-  font-size: 0.75rem;
-  line-height: 1.55;
-  color: var(--color-slate-500);
+  text-wrap: pretty;
 }
 
 /* Spec list. Each row is a div in the dl; dt and dd style themselves. */
@@ -597,19 +590,30 @@
   color: var(--color-slate-700);
 }
 
-/* One line of story above the spec table. The traveller is already reading
-   this modal — it is the cheapest place on the page to add voice. The real
-   Playfair Display italic file separates story from spec. */
-.modal-story {
-  margin: 0 0 18px;
-  padding-left: 14px;
-  border-left: 2px solid var(--color-gold-300);
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.45;
-  color: var(--color-slate-700);
+/* The one route out of a product modal that is not "close": straight to
+   the order desk. A buyer reading a spec sheet should not have to hunt
+   for the phone number afterwards. */
+.modal-inquire {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 26px;
+  border: 1px solid var(--color-navy-900);
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--color-navy-900);
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+.modal-inquire:hover,
+.modal-inquire:focus-visible {
+  background-color: var(--color-navy-900);
+  color: var(--color-cream-50);
 }
 
 /* Page scroll lock while a modal is open (replaces the old JS class) */
