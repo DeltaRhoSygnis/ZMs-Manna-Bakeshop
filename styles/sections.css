@@ -386,7 +386,7 @@
   user-select: none;
 }
 
-/* The 01…20 corner number, generated from DOM order — no markup needed */
+/* The 01…18 corner number, generated from DOM order — no markup needed */
 .product-card {
   counter-increment: product;
 }

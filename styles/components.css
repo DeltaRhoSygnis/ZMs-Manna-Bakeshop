@@ -558,6 +558,19 @@
   text-wrap: pretty;
 }
 
+/* Filipino pull-quote: the bakehouse voice, one line per product. */
+.modal-quote {
+  margin: 0 0 1.4rem;
+  padding-left: 14px;
+  border-left: 2px solid var(--color-gold-300);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--color-navy-900);
+  text-wrap: pretty;
+}
+
 /* Spec list. Each row is a div in the dl; dt and dd style themselves. */
 .spec {
   display: flex;

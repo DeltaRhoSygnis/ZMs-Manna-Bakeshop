@@ -25,7 +25,7 @@ Zm's Manna Bakeshop is a small-batch bakehouse in P-2 Lumbo, Valencia City, Buki
 | --- | --- |
 | `#home` | Full-bleed banner: the brand line and the two entry points |
 | `#craft` | The double bake as a three-step radio timeline — pure CSS, keyboard-reachable |
-| `#products` | Fifteen-product scroll-snap rail, each card a `:target` detail modal |
+| `#products` | Eighteen-product scroll-snap rail, each card a `:target` detail modal |
 | `#dispatch` | Sayre Highway itinerary (`<details name>`) beside the 100 g pouch spec stamp |
 | `#packaging` | Packaging and resale facts for wholesale buyers |
 | `#about` | The bakery, the address, and the map |
