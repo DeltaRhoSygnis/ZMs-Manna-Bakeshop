@@ -1,6 +1,6 @@
 /* =========================================================
    SECTIONS.CSS — Page-Specific Section Styles
-   Chapters, banner, Collection (Carousel), Packaging, About, Contact
+   Chapters, banner, and product carousel
    ========================================================= */
 
 /* =========================================================
@@ -17,9 +17,6 @@
 }
 
 #story,
-#packaging,
-#dispatch,
-#about,
 #contact {
   min-height: calc(100svh - var(--header-h));
   scroll-snap-align: start;
@@ -228,10 +225,6 @@
     font-size: clamp(1rem, 4.8vw, 1.5rem);
   }
 
-  .banner-dateline {
-    letter-spacing: 0.16em;
-  }
-
   .banner-actions {
     width: 100%;
   }
@@ -413,7 +406,7 @@
   padding: 14px 16px 16px;
 }
 
-.product-body > span:first-child {
+.product-category {
   display: block;
   margin: 0;
   font-size: 0.6875rem;
@@ -434,7 +427,7 @@
   color: var(--color-text);
 }
 
-.product-body > span:last-child {
+.product-details {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -444,13 +437,13 @@
   border-top: 1px solid rgba(19, 52, 82, 0.12);
 }
 
-.product-body > span:last-child > span:first-child {
+.product-size {
   font-size: 0.75rem;
   letter-spacing: 0.02em;
   color: var(--color-slate-600);
 }
 
-.product-body > span:last-child > span:last-child {
+.product-details-link {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -460,13 +453,13 @@
   white-space: nowrap;
 }
 
-.product-body > span:last-child svg {
+.product-details-link svg {
   width: 12px;
   height: 12px;
   transition: transform 0.3s var(--ease-out);
 }
 
-.product-card:hover .product-body > span:last-child svg {
+.product-card:hover .product-details-link svg {
   transform: translate(2px, -2px);
 }
 
@@ -522,124 +515,6 @@
 
   .product-body {
     padding: 12px 14px 14px;
-  }
-}
-
-/* =========================================================
-   PACKAGING SECTION
-   ========================================================= */
-
-.packaging {
-  background: none;
-}
-
-.packaging-card {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: var(--box-pad-lg);
-  align-items: center;
-  padding: var(--box-pad-lg);
-  background-color: var(--color-cream-10);
-  box-shadow: var(--shadow-md);
-  border-radius: var(--radius-box);
-  border: 1px solid var(--color-border);
-}
-
-.packaging-card img {
-  width: 100%;
-  border-radius: 16px;
-  object-fit: cover;
-  box-shadow: var(--shadow-lg);
-}
-
-.packaging-card > div:last-child h3 {
-  font-family: var(--font-display);
-  font-size: clamp(1.875rem, 1.5rem + 1vw, 2.25rem);
-  font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  color: var(--color-text);
-  margin: 0 0 14px;
-}
-
-.packaging-card > div:last-child > p {
-  color: var(--color-slate-600);
-  margin: 0 0 20px;
-  font-size: 0.875rem;
-}
-
-.packaging-list {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 28px;
-}
-
-.packaging-list li {
-  position: relative;
-  padding-left: 24px;
-  margin-bottom: 12px;
-  font-size: 0.875rem;
-  color: var(--color-text);
-}
-
-.packaging-list li::before {
-  content: '✦';
-  position: absolute;
-  left: 0;
-  color: var(--color-primary);
-  font-size: 0.9rem;
-}
-
-/* Reseller quick facts — mini marts and supermarkets scan for numbers,
-   not prose. This replaces the third and fourth specification bullets. */
-.reseller-table {
-  width: 100%;
-  margin: 0 0 12px;
-  border-collapse: collapse;
-  font-size: 0.75rem;
-}
-
-.reseller-table caption {
-  caption-side: top;
-  padding-bottom: 8px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  text-align: left;
-  color: var(--color-accent-text);
-}
-
-.reseller-table th,
-.reseller-table td {
-  padding: 9px 0;
-  border-bottom: 1px solid rgba(19, 52, 82, 0.12);
-  text-align: left;
-  vertical-align: top;
-}
-
-.reseller-table th {
-  width: 42%;
-  padding-right: 16px;
-  font-weight: 600;
-  color: var(--color-slate-600);
-}
-
-.reseller-table td {
-  font-weight: 500;
-  color: var(--color-text);
-}
-
-.packaging-note {
-  margin: 0 0 24px;
-  font-size: 0.75rem;
-  line-height: var(--leading-relaxed);
-  color: var(--color-slate-600);
-}
-
-@media (max-width: 992px) {
-  .packaging-card {
-    grid-template-columns: 1fr;
   }
 }
 

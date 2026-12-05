@@ -38,11 +38,11 @@
        animation.css is last so the motion layer and the reduced-motion policy
        have the final say over motion declared in the component files. -->
   <link rel="stylesheet" href="styles/fonts.css?v=32">
-  <link rel="stylesheet" href="styles/tokens.css?v=32">
-  <link rel="stylesheet" href="styles/components.css?v=32">
-  <link rel="stylesheet" href="styles/sections.css?v=32">
-  <link rel="stylesheet" href="styles/editorial.css?v=32">
-  <link rel="stylesheet" href="styles/animation.css?v=32">
+  <link rel="stylesheet" href="styles/tokens.css?v=34">
+  <link rel="stylesheet" href="styles/components.css?v=34">
+  <link rel="stylesheet" href="styles/sections.css?v=34">
+  <link rel="stylesheet" href="styles/editorial.css?v=34">
+  <link rel="stylesheet" href="styles/animation.css?v=34">
 
   <script type="application/ld+json">
   {
@@ -89,9 +89,8 @@
         <ul>
           <li><a href="#home">Home</a></li>
           <li><a href="#products">Products</a></li>
-          <li><a href="#packaging">Wholesale</a></li>
-          <li><a href="#about">Our story</a></li>
-          <li class="nav-visit"><a href="#contact">Visit Lumbo</a></li>
+          <li><a href="#story">Our story</a></li>
+          <li class="nav-visit"><a href="#contact">Visit &amp; contact</a></li>
         </ul>
       </nav>
 
@@ -121,7 +120,7 @@
         The Golden Crunch of Valencia.
       </h1>
 
-      <h2 class="banner-motto">&ldquo;Love at first bite!&rdquo;</h2>
+      <p class="banner-motto">&ldquo;Love at first bite!&rdquo;</p>
 
       <p class="banner-lede">
         Twice-toasted biscocho and hearth pastries, baked every dawn in P-2 Lumbo with
@@ -130,52 +129,13 @@
 
       <div class="banner-actions">
         <a href="#products" class="btn btn-banner-primary">Explore specialties</a>
-        <a href="#packaging" class="btn btn-banner-ghost">Wholesale &amp; reseller inquiries</a>
+        <a href="#contact" class="btn btn-banner-ghost">Wholesale &amp; reseller inquiries</a>
       </div>
 
     </div>
   </section>
 
-  <div class="section-divider" aria-hidden="true"><span>✦</span></div>
-
-  <!-- 3. The bakehouse band: the first thing after the hero, because the
-       story is the reason the crunch is worth paying for. -->
-  <section class="section story" id="story" aria-labelledby="story-title">
-    <div class="container">
-      <div class="story-layout">
-        <div class="story-intro">
-          <p class="section-kicker">How we bake</p>
-          <h2 id="story-title">&ldquo;Everything starts as real bread.&rdquo;</h2>
-          <p class="story-body">
-            We slice it, brush it with pure golden butter and raw sugar, then send it through the
-            oven a second time until the sugar sets glassy. That second pass is the signature
-            crunch in every biscocho and mammon we pack.
-          </p>
-          <p class="story-body">
-            The hopia and cookie de longa are folded and filled by hand, then sealed in clear
-            pouches with the ingredients, allergens, and expiry printed on the front. Sealing is
-            what lets a pouch ride a bus to Cagayan de Oro and still be worth opening at the other
-            end.
-          </p>
-        </div>
-
-        <figure class="story-figure">
-          <img src="assets/products/biscocho.webp" alt="Golden biscocho slices beside a sealed Zm's Manna pouch" width="1100" height="1375" loading="lazy" decoding="async">
-          <figcaption>From the second bake to the journey home.</figcaption>
-        </figure>
-      </div>
-
-      <ul class="story-ledger">
-        <li>Est. Valencia City 2018</li>
-        <li>100 g fresh heat-sealed pouches</li>
-        <li>Mindanao-wide transit</li>
-      </ul>
-    </div>
-  </section>
-
-  <div class="section-divider" aria-hidden="true"><span>✦</span></div>
-
-  <!-- 4. Product collection -->
+  <!-- 3. Product collection -->
   <section class="collection" id="products" aria-labelledby="products-title">
     <div class="container">
       <h2 class="collection-title" id="products-title">Take home a taste of Valencia.</h2>
@@ -203,11 +163,11 @@
                 >
               </div>
               <div class="product-body">
-                <span>Toasted specialties</span>
+                <span class="product-category">Toasted specialties</span>
                 <h3>Toasted Biscocho</h3>
-                <span>
-                  <span>100 g &middot; sealed pouch</span>
-                  <span>
+                <span class="product-details">
+                  <span class="product-size">100 g &middot; sealed pouch</span>
+                  <span class="product-details-link">
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
@@ -227,11 +187,11 @@
                 >
               </div>
               <div class="product-body">
-                <span>Chocolate-filled</span>
+                <span class="product-category">Chocolate-filled</span>
                 <h3>Hopia Choco</h3>
-                <span>
-                  <span>100 g &middot; sealed pouch</span>
-                  <span>
+                <span class="product-details">
+                  <span class="product-size">100 g &middot; sealed pouch</span>
+                  <span class="product-details-link">
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
@@ -251,11 +211,11 @@
                 >
               </div>
               <div class="product-body">
-                <span>Toasted specialties</span>
+                <span class="product-category">Toasted specialties</span>
                 <h3>Toasted Mammon</h3>
-                <span>
-                  <span>100 g &middot; sealed pouch</span>
-                  <span>
+                <span class="product-details">
+                  <span class="product-size">100 g &middot; sealed pouch</span>
+                  <span class="product-details-link">
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
@@ -275,11 +235,11 @@
                 >
               </div>
               <div class="product-body">
-                <span>Crisp &amp; light</span>
+                <span class="product-category">Crisp &amp; light</span>
                 <h3>Patatas Biscuits</h3>
-                <span>
-                  <span>100 g &middot; sealed pouch</span>
-                  <span>
+                <span class="product-details">
+                  <span class="product-size">100 g &middot; sealed pouch</span>
+                  <span class="product-details-link">
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
@@ -299,11 +259,11 @@
                 >
               </div>
               <div class="product-body">
-                <span>Sesame cookies</span>
+                <span class="product-category">Sesame cookies</span>
                 <h3>Cookie de Longa</h3>
-                <span>
-                  <span>100 g &middot; sealed pouch</span>
-                  <span>
+                <span class="product-details">
+                  <span class="product-size">100 g &middot; sealed pouch</span>
+                  <span class="product-details-link">
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
@@ -323,11 +283,11 @@
                 >
               </div>
               <div class="product-body">
-                <span>Toasted specialties</span>
+                <span class="product-category">Toasted specialties</span>
                 <h3>Special Biscocho</h3>
-                <span>
-                  <span>100 g &middot; sealed pouch</span>
-                  <span>
+                <span class="product-details">
+                  <span class="product-size">100 g &middot; sealed pouch</span>
+                  <span class="product-details-link">
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
@@ -347,11 +307,11 @@
                 >
               </div>
               <div class="product-body">
-                <span>Buttered &amp; toasted</span>
+                <span class="product-category">Buttered &amp; toasted</span>
                 <h3>Butter Toast</h3>
-                <span>
-                  <span>Sealed pouch</span>
-                  <span>
+                <span class="product-details">
+                  <span class="product-size">Sealed pouch</span>
+                  <span class="product-details-link">
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
@@ -371,11 +331,11 @@
                 >
               </div>
               <div class="product-body">
-                <span>Flaky biscuits</span>
+                <span class="product-category">Flaky biscuits</span>
                 <h3>Special Otap</h3>
-                <span>
-                  <span>Sealed pouch</span>
-                  <span>
+                <span class="product-details">
+                  <span class="product-size">Sealed pouch</span>
+                  <span class="product-details-link">
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
@@ -395,11 +355,11 @@
                 >
               </div>
               <div class="product-body">
-                <span>Savory filling</span>
+                <span class="product-category">Savory filling</span>
                 <h3>Hopia Onion</h3>
-                <span>
-                  <span>Sealed pouch</span>
-                  <span>
+                <span class="product-details">
+                  <span class="product-size">Sealed pouch</span>
+                  <span class="product-details-link">
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
@@ -419,11 +379,11 @@
                 >
               </div>
               <div class="product-body">
-                <span>Daily bread</span>
+                <span class="product-category">Daily bread</span>
                 <h3>Loaf Bread</h3>
-                <span>
-                  <span>Whole loaf</span>
-                  <span>
+                <span class="product-details">
+                  <span class="product-size">Whole loaf</span>
+                  <span class="product-details-link">
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
@@ -443,11 +403,11 @@
                 >
               </div>
               <div class="product-body">
-                <span>Chiffon cakes</span>
+                <span class="product-category">Chiffon cakes</span>
                 <h3>Chiffon Cake</h3>
-                <span>
-                  <span>Whole cake</span>
-                  <span>
+                <span class="product-details">
+                  <span class="product-size">Whole cake</span>
+                  <span class="product-details-link">
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
@@ -467,11 +427,11 @@
                 >
               </div>
               <div class="product-body">
-                <span>Chiffon cakes</span>
+                <span class="product-category">Chiffon cakes</span>
                 <h3>Chiffon Ube</h3>
-                <span>
-                  <span>Whole cake</span>
-                  <span>
+                <span class="product-details">
+                  <span class="product-size">Whole cake</span>
+                  <span class="product-details-link">
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
@@ -491,11 +451,11 @@
                 >
               </div>
               <div class="product-body">
-                <span>Caramel pudding</span>
+                <span class="product-category">Caramel pudding</span>
                 <h3>Pudding</h3>
-                <span>
-                  <span>Whole pudding</span>
-                  <span>
+                <span class="product-details">
+                  <span class="product-size">Whole pudding</span>
+                  <span class="product-details-link">
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
@@ -515,11 +475,11 @@
                 >
               </div>
               <div class="product-body">
-                <span>Crisp &amp; light</span>
+                <span class="product-category">Crisp &amp; light</span>
                 <h3>Macaroni</h3>
-                <span>
-                  <span>Tub &middot; assorted</span>
-                  <span>
+                <span class="product-details">
+                  <span class="product-size">Tub &middot; assorted</span>
+                  <span class="product-details-link">
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
@@ -539,11 +499,11 @@
                 >
               </div>
               <div class="product-body">
-                <span>Twisted &amp; crisp</span>
+                <span class="product-category">Twisted &amp; crisp</span>
                 <h3>Ogoy-Ogoy</h3>
-                <span>
-                  <span>Sealed pouch</span>
-                  <span>
+                <span class="product-details">
+                  <span class="product-size">Sealed pouch</span>
+                  <span class="product-details-link">
                     Details
                     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                   </span>
@@ -563,200 +523,107 @@
 
   <div class="section-divider" aria-hidden="true"><span>✦</span></div>
 
-  <!-- 5. Three small chapters: place, care, and the journey home -->
-  <section class="origin-story" id="packing-bench" aria-label="The story behind every pouch">
-    <article class="origin-chapter origin-chapter--place" aria-labelledby="origin-title">
-      <div class="container origin-place-layout">
-        <figure class="origin-photo origin-photo--bread">
-          <img src="assets/products/biscocho.webp" alt="Golden biscocho slices beside a Zm's Manna pouch" width="1100" height="1375" loading="lazy" decoding="async">
-          <figcaption>Valencia City · Bukidnon</figcaption>
-        </figure>
-        <div class="origin-copy">
-          <p class="origin-index">01 <span>—</span> Baked here</p>
-          <h2 id="origin-title">A little piece of <em>Valencia.</em></h2>
-          <p>Zm&rsquo;s Manna Bakeshop has called Valencia City home since 2018. From Purok 2 Malinawon in Lumbo, biscocho begins with Bukidnon cane sugar and the care we&rsquo;d bring to our own tables.</p>
-          <p class="origin-signoff">Made in Lumbo, Valencia City</p>
+  <!-- The bakehouse story: one invitation, one scrollable reading room. -->
+  <section class="story-portal" id="story" aria-labelledby="story-portal-title">
+    <div class="container story-portal__layout">
+      <div class="story-portal__copy">
+        <p class="story-portal__eyebrow">From our bakehouse in Lumbo</p>
+        <h2 id="story-portal-title">The story behind <em>every bite.</em></h2>
+        <p>Follow the bread from its second bake to the pouch you take home, and meet the Valencia City bakehouse where it begins.</p>
+        <button class="story-portal__open" type="button" popovertarget="bakehouse-story">Step inside our story <span aria-hidden="true">→</span></button>
+        <div class="story-portal__meta"><span>Valencia City · Bukidnon</span>
+          <span>Est. 2018</span>
         </div>
       </div>
-    </article>
+      <div class="story-portal__visual" aria-hidden="true">
+        <img class="story-portal__photo" src="assets/banner.webp" alt="" width="1375" height="767" loading="eager" decoding="async">
+        <div class="story-portal__stamp">Baked<br>in Lumbo<span>✦</span>
+        </div>
+        <span class="story-portal__caption">A little piece of Valencia</span>
+      </div>
+    </div>
+  </section>
 
-    <article class="origin-chapter origin-chapter--care" id="packaging" aria-labelledby="care-title">
-      <div class="container origin-care-layout">
-        <div class="origin-copy origin-copy--care">
-          <p class="origin-index">02 <span>—</span> Packed with care</p>
-          <h2 id="care-title">Ready for the <em>road.</em></h2>
+  <div class="story-reader" id="bakehouse-story" popover role="dialog" aria-labelledby="reader-title">
+    <div class="story-reader__bar">
+      <span>Zm&rsquo;s Manna · The bakehouse journal</span>
+      <button type="button" class="story-reader__close" popovertarget="bakehouse-story" popovertargetaction="hide" aria-label="Close the bakehouse story" autofocus>Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="story-reader__body">
+      <header class="story-reader__intro">
+        <p class="story-reader__eyebrow">Valencia City · Bukidnon</p>
+        <h2 id="reader-title">From our ovens <em>to your table.</em></h2>
+        <p>Everything starts at our bakehouse in Purok 2 Malinawon, Barangay Lumbo. Explore how we bake, pack, and share a little of Valencia.</p>
+      </header>
+      <article class="story-reader__chapter" id="reader-bake">
+        <div>
+          <span class="story-reader__number">01 / How we bake</span>
+          <h3>Everything starts as <em>real bread.</em></h3>
+          <p>We slice it, brush it with butter and cane sugar, then bake it a second time until each piece turns crisp and golden. That second bake gives our biscocho its signature crunch.</p>
+        </div>
+        <figure>
+          <img src="assets/products/biscocho.webp" alt="Biscocho slices beside a Zm's Manna pouch" width="1100" height="1375" loading="lazy">
+          <figcaption>Baked and packed in Lumbo</figcaption>
+        </figure>
+      </article>
+      <article class="story-reader__chapter story-reader__chapter--reverse" id="reader-pack">
+        <div>
+          <span class="story-reader__number">02 / Packed with care</span>
+          <h3>Ready for <em>the road.</em></h3>
           <p>Each 100 g pouch is heat-sealed. Ingredients and allergens are printed on the front, and every pack carries an expiry date.</p>
-          <ul class="origin-facts">
+          <ul>
             <li>100 g clear pouch</li>
-            <li>Ingredients &amp; allergens on pack</li>
+            <li>Ingredients and allergens on pack</li>
             <li>Expiry date on every pack</li>
           </ul>
-          <a href="tel:+639261774681" class="origin-link">Wholesale &amp; reseller inquiries</a>
         </div>
-        <figure class="origin-photo origin-photo--packs">
-          <img src="assets/banner.webp" alt="Zm's Manna sealed pouches arranged with biscuits and coffee" width="1375" height="767" loading="lazy" decoding="async">
+        <figure>
+          <img src="assets/products/butter-toast.webp" alt="Zm's Manna Butter Toast sealed pouch" width="1100" height="1375" loading="lazy">
           <figcaption>Sealed pouches, packed for the trip</figcaption>
         </figure>
-      </div>
-    </article>
-
-    <article class="origin-chapter origin-chapter--journey" id="route" aria-labelledby="journey-title">
-      <div class="container origin-journey-layout">
-        <div class="journey-route" aria-hidden="true">
-          <span class="journey-route__start">Lumbo</span>
-          <svg viewBox="0 0 620 160" preserveAspectRatio="none"><path d="M10 124 C120 124 96 38 218 48 S350 150 436 90 S520 35 610 40"/><circle cx="10" cy="124" r="6"/><circle cx="610" cy="40" r="6"/></svg>
-          <span class="journey-route__end">Mindanao</span>
+      </article>
+      <article class="story-reader__chapter story-reader__chapter--road" id="reader-road">
+        <div>
+          <span class="story-reader__number">03 / The journey</span>
+          <h3>From Lumbo <em>across Mindanao.</em></h3>
+          <p>Sealed cartons make their way to customers across Mindanao, including Cagayan de Oro and Davao. We pack each order for the journey ahead.</p>
         </div>
-        <div class="origin-journey-copy">
-          <p class="origin-index origin-index--light">03 <span>—</span> Made for the journey</p>
-          <h2 id="journey-title">A small note for <em>the road.</em></h2>
-          <p>From Lumbo, sealed cartons make their way to customers across Mindanao, including Cagayan de Oro and Davao.</p>
+        <p class="story-reader__note">“Wherever you&rsquo;re headed, take a little Valencia with you.”<small>— A note from the bakehouse</small></p>
+      </article>
+      <section class="story-reader__about" aria-labelledby="reader-about-title">
+        <span class="story-reader__number">About us</span>
+        <h3 id="reader-about-title">Proudly from <em>Valencia City.</em></h3>
+        <p>Zm&rsquo;s Manna Bakeshop has called Valencia City home since 2018. In Purok 2 Malinawon, our team shapes, toasts, and packs each batch. What began as a neighbourhood treat now travels down the Sayre Highway with the people who visit Valencia.</p>
+        <blockquote>“We bake what we would be proud to bring home to our own tables.”</blockquote>
+        <div class="story-reader__map">
+          <span class="story-reader__map-pin" aria-hidden="true">✦</span>
+          <strong>Find us in Lumbo</strong>
+          <span>Purok 2 Malinawon · Valencia City, Bukidnon</span>
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=ZM%27s+Manna+Bakeshop+Valencia+City+Bukidnon" target="_blank" rel="noopener">Open in Google Maps →</a>
         </div>
-        <div class="envelope envelope--invitation">
-          <button class="envelope__cover" type="button" popovertarget="journey-letter" aria-label="Open a note from Zm's Manna Bakeshop">
-            <span class="envelope__flap" aria-hidden="true"></span>
-            <span class="envelope__label">A note from Lumbo</span>
-            <span class="envelope__hint">Open the letter</span>
-          </button>
-          <div class="envelope__letter" id="journey-letter" popover role="dialog" aria-labelledby="letter-title">
-            <button class="envelope__close" type="button" popovertarget="journey-letter" popovertargetaction="hide" aria-label="Close the letter" autofocus>&times;</button>
-            <p class="origin-index">A note from the bakehouse</p>
-            <div class="ed-head">
-              <h2 class="ed-title" id="letter-title">Wherever you&rsquo;re headed, take a little Valencia with you.</h2>
-              <p class="ed-quote">Thank you for bringing a taste of home along for the journey.</p>
-              <p class="envelope__sign">Zm&rsquo;s Manna Bakeshop &middot; Valencia City</p>
-            </div>
-          </div>
+        <div class="story-reader__end">
+          <span>Visit us in Barangay Lumbo · Mon–Sat, 7:00 AM–6:00 PM</span>
+          <a href="tel:+639261774681">Call the bakehouse →</a>
         </div>
-      </div>
-    </article>
-  </section>
-
-  <div class="section-divider" aria-hidden="true"><span>✦</span></div>
-
-  <!-- 8. About the bakery -->
-  <section id="about" class="section ed-band about" aria-labelledby="about-title">
-    <div class="container">
-      <header class="ed-head">
-        <p class="ed-eyebrow">The bakehouse</p>
-        <h2 class="ed-title" id="about-title">About Zm&rsquo;s Manna Bakeshop</h2>
-        <p class="ed-sub">Baked and packed in Purok 2 Malinawon, Barangay Lumbo, Valencia City.</p>
-      </header>
-
-      <div class="about-spread">
-        <!-- the story -->
-        <article class="ed-card about-card about-card--story">
-          <p class="ed-chip">Heart of Valencia City</p>
-          <h3 class="about-quote">&ldquo;We bake what we would be proud to bring home to our own tables.&rdquo;</h3>
-
-          <div class="about-body">
-            <p>
-              We believe good pasalubong takes time. Our biscocho starts with real bread,
-              dairy butter, and Bukidnon cane sugar before its second bake.
-            </p>
-            <p>
-              In Purok 2 Malinawon, our team shapes, toasts, and packs each batch.
-              What began as a neighbourhood treat now travels down the Sayre Highway
-              with the people who visit Valencia.
-            </p>
-          </div>
-
-          <footer class="ed-foot about-foot">
-            <p class="about-foot__stack">
-              <span class="about-label">Bakeshop foundation</span>
-              <strong class="about-foot__strong">Established 2018 in Bukidnon</strong>
-            </p>
-            <p class="about-foot__place">Valencia City, PH</p>
-          </footer>
-        </article>
-
-        <!-- location and directions -->
-        <article class="ed-card about-card about-card--visit">
-          <div class="about-row">
-            <p class="about-label">Find the bakehouse</p>
-            <p class="ed-chip">Mon&ndash;Sat &middot; 7:00 AM &ndash; 6:00 PM</p>
-          </div>
-
-          <h3 class="about-visit-title">Visit the bakehouse</h3>
-
-          <div class="map-embed">
-            <iframe
-              title="Map to Zm's Manna Bakeshop in Lumbo"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3951.969744583013!2d125.0812814!3d7.898229699999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x32ff198ce7669a61%3A0x97314a2b258cfae!2sZM's%20Manna%20Bakeshop!5e0!3m2!1sen!2sph!4v1796113185013!5m2!1sen!2sph"
-              width="600" height="450" loading="lazy"
-              referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-          </div>
-
-          <footer class="ed-foot about-foot">
-            <p class="about-foot__live">
-              <span class="about-dot" aria-hidden="true"></span>
-              Transport vans &amp; courier pickups
-            </p>
-            <p class="about-foot__note">Direct Sayre Highway access</p>
-          </footer>
-        </article>
-      </div>
+      </section>
     </div>
-  </section>
-
-
-  <div class="section-divider" aria-hidden="true"><span>✦</span></div>
-
-  <!-- 9. The double bake -->
-  <section id="terroir" class="section ed-band chem" aria-label="The double bake">
-    <div class="container">
-      <div class="envelope">
-        <button class="envelope__cover" type="button" popovertarget="chem-letter" aria-label="Open the double-bake letter">
-          <span class="envelope__flap" aria-hidden="true"></span>
-          <span class="envelope__label">Terroir &amp; heat</span>
-          <span class="envelope__hint" aria-hidden="true">Open the letter</span>
-        </button>
-        <div class="envelope__letter" id="chem-letter" popover role="dialog" aria-labelledby="chem-title">
-          <button class="envelope__close" type="button" popovertarget="chem-letter" popovertargetaction="hide" aria-label="Close the double-bake letter" autofocus>&times;</button>
-          <div class="ed-head">
-            <p class="ed-eyebrow ed-eyebrow--rules">Terroir &amp; heat dynamics</p>
-
-            <h2 class="ed-title" id="chem-title">How the second bake makes the crunch.</h2>
-
-            <p class="ed-quote">The first bake sets the loaf. After slicing and brushing it with butter and cane sugar, a second, slower bake dries each piece until crisp.</p>
-            <p class="ed-quote">The heat-sealed pouch helps keep that crunch on the way home.</p>
-
-            <ul class="ed-spec">
-              <li class="ed-spec__item">
-                <span class="ed-spec__label">Elevation</span>
-                <span class="ed-spec__value">373 m ASL</span>
-              </li>
-              <li class="ed-spec__item">
-                <span class="ed-spec__label">Bake cycle</span>
-                <span class="ed-spec__value">Double roast</span>
-              </li>
-              <li class="ed-spec__item">
-                <span class="ed-spec__label">Barrier</span>
-                <span class="ed-spec__value">100 g sealed pouch</span>
-              </li>
-            </ul>
-            <p class="envelope__sign">Zm&rsquo;s Manna Bakeshop &middot; Valencia City</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  </div>
 
   <div class="section-divider" aria-hidden="true"><span>✦</span></div>
 
-  <!-- 10. Contact & wholesale desk -->
-  <section id="contact" class="section ed-band contact" aria-labelledby="contact-title">
+  <!-- 4. Contact and wholesale desk -->
+  <section id="contact" class="section" aria-labelledby="contact-title">
     <div class="container">
-      <div class="ed-head">
-        <p class="ed-eyebrow ed-eyebrow--dots">Get in touch</p>
-        <h2 class="ed-title" id="contact-title">Contact &amp; wholesale inquiries</h2>
-        <p class="ed-sub">Call or message us about products, wholesale cartons, and delivery.</p>
+      <div class="contact-head">
+        <p class="contact-eyebrow contact-eyebrow--dots">Get in touch</p>
+        <h2 class="contact-title" id="contact-title">Contact &amp; wholesale inquiries</h2>
+        <p class="contact-sub">Call or message us about products, wholesale cartons, and delivery.</p>
       </div>
 
       <ul class="contact-grid">
         <li>
-          <article class="ed-card contact-tile">
-            <span class="ed-icon">
+          <article class="contact-card">
+            <span class="contact-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
@@ -764,14 +631,14 @@
             <p class="contact-label">Direct line</p>
             <p class="contact-value">0926-177-4681</p>
             <p class="contact-desc">Mobile call and SMS straight to the bakehouse floor.</p>
-            <div class="ed-rule" aria-hidden="true"></div>
-            <a class="ed-btn ed-btn--block" href="tel:+639261774681">Click to call</a>
+            <div class="contact-rule" aria-hidden="true"></div>
+            <a class="contact-btn contact-btn--block" href="tel:+639261774681">Click to call</a>
           </article>
         </li>
 
         <li>
-          <article class="ed-card contact-tile">
-            <span class="ed-icon">
+          <article class="contact-card">
+            <span class="contact-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" />
               </svg>
@@ -779,14 +646,14 @@
             <p class="contact-label">Facebook support</p>
             <p class="contact-value">Direct chat</p>
             <p class="contact-desc">Product photos, price lists, and daily bake updates.</p>
-            <div class="ed-rule" aria-hidden="true"></div>
-            <a class="ed-btn ed-btn--block" href="https://www.facebook.com/profile.php?id=100063597686860" target="_blank" rel="noopener">Message the bakehouse</a>
+            <div class="contact-rule" aria-hidden="true"></div>
+            <a class="contact-btn contact-btn--block" href="https://www.facebook.com/profile.php?id=100063597686860" target="_blank" rel="noopener">Message the bakehouse</a>
           </article>
         </li>
 
         <li>
-          <article class="ed-card contact-tile">
-            <span class="ed-icon">
+          <article class="contact-card">
+            <span class="contact-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
                 <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
@@ -797,14 +664,14 @@
             <p class="contact-label">Social desk</p>
             <p class="contact-value">Zm&rsquo;s Manna Bakeshop</p>
             <p class="contact-desc">Follow the daily bake stories and dispatch updates.</p>
-            <div class="ed-rule" aria-hidden="true"></div>
-            <a class="ed-btn ed-btn--block" href="https://www.facebook.com/profile.php?id=100063597686860" target="_blank" rel="noopener">Open Facebook</a>
+            <div class="contact-rule" aria-hidden="true"></div>
+            <a class="contact-btn contact-btn--block" href="https://www.facebook.com/profile.php?id=100063597686860" target="_blank" rel="noopener">Open Facebook</a>
           </article>
         </li>
 
         <li>
-          <article class="ed-card contact-tile">
-            <span class="ed-icon">
+          <article class="contact-card">
+            <span class="contact-icon">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
                 <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
                 <circle cx="12" cy="10" r="3" />
@@ -813,15 +680,15 @@
             <p class="contact-label">Bakehouse floor</p>
             <p class="contact-value">P-2 Malinawon</p>
             <p class="contact-desc">Brgy. Lumbo, Valencia City, Bukidnon 8709.</p>
-            <div class="ed-rule" aria-hidden="true"></div>
-            <a class="ed-btn ed-btn--block" href="https://www.google.com/maps/search/?api=1&amp;query=ZM%27s+Manna+Bakeshop+Valencia+City+Bukidnon" target="_blank" rel="noopener">View on map</a>
+            <div class="contact-rule" aria-hidden="true"></div>
+            <a class="contact-btn contact-btn--block" href="https://www.google.com/maps/search/?api=1&amp;query=ZM%27s+Manna+Bakeshop+Valencia+City+Bukidnon" target="_blank" rel="noopener">View on map</a>
           </article>
         </li>
       </ul>
 
-      <section class="contact-desk ed-dark" aria-labelledby="desk-title">
+      <section class="contact-desk contact-dark" aria-labelledby="desk-title">
         <div class="contact-desk-main">
-          <p class="ed-eyebrow ed-eyebrow--dark ed-eyebrow--dots">Wholesale orders</p>
+          <p class="contact-eyebrow contact-eyebrow--dark contact-eyebrow--dots">Wholesale orders</p>
           <h3 class="contact-desk-title" id="desk-title">Need a carton quote or delivery details?</h3>
           <p class="contact-desk-copy">Call the bakehouse to ask about available batches, pickup, and delivery across Mindanao.</p>
         </div>
@@ -830,7 +697,7 @@
           <p class="contact-hotline-label">Direct hotline</p>
           <a class="contact-hotline" href="tel:+639261774681">0926-177-4681</a>
           <p class="contact-hours">Mon&ndash;Sat &middot; 7:00 AM &ndash; 6:00 PM</p>
-          <a class="ed-btn ed-btn--gold" href="tel:+639261774681">Call dispatch desk</a>
+          <a class="contact-btn contact-btn--gold" href="tel:+639261774681">Call dispatch desk</a>
         </div>
       </section>
     </div>
@@ -839,22 +706,36 @@
   </main>
 
   <!-- Footer -->
-  <footer class="footer" role="contentinfo">
+  <footer class="footer" id="footer">
     <div class="container">
-      <div>
-        <p>Zm's Manna Bakeshop</p>
-        <p>P-2 Malinawon, Lumbo, Valencia City, Bukidnon</p>
-        <p><a href="tel:+639261774681">0926-177-4681</a> · Mon–Sat, 7:00 AM – 6:00 PM</p>
+      <div class="footer-invitation">
+        <div><span class="footer-overline">A little piece of Valencia</span><h2>Good things are <em>better shared.</em></h2></div>
+        <a href="#products" class="footer-cta">Explore the bakes <span aria-hidden="true">→</span></a>
       </div>
-      <div>
-        <p>&copy; 2026 Zm's Manna Bakeshop. All rights reserved.</p>
-        <p>Built by Jay Bonita, Val Ian Dandasan, JJ Bote.</p>
+      <div class="footer-main">
+        <div class="footer-brand">
+          <div><strong>Zm&rsquo;s Manna</strong><span>Valencia City · Bukidnon</span></div>
+          <p>A taste of home, made to share.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <span class="footer-label">Explore</span>
+          <a href="#products">Our products</a>
+          <a href="#story">Our story</a>
+          <a href="#contact">Wholesale inquiries</a>
+        </nav>
+        <div class="footer-visit">
+          <span class="footer-label">Visit the bakehouse</span>
+          <p>Purok 2 Malinawon, Barangay Lumbo<br>Valencia City, Bukidnon</p>
+          <a href="tel:+639261774681">0926-177-4681</a>
+          <span>Mon–Sat · 7:00 AM–6:00 PM</span>
+        </div>
       </div>
+      <div class="footer-bottom"><span>&copy; 2026 Zm&rsquo;s Manna Bakeshop</span><span>Built by Jay Bonita, Val Ian Dandasan, JJ Bote.</span><a href="#home">Back to top ↑</a></div>
     </div>
   </footer>
 
   <!-- Product details modals -->
-  <div class="modal" id="product-modal-toasted-biscocho" role="dialog" aria-modal="true" aria-labelledby="modal-title-toasted-biscocho">
+  <div class="modal" id="product-modal-toasted-biscocho" role="dialog" aria-labelledby="modal-title-toasted-biscocho">
     <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
     <div class="modal-box">
       <a href="#close-modal" aria-label="Close details">&times;</a>
@@ -876,7 +757,7 @@
     </div>
   </div>
 
-  <div class="modal" id="product-modal-hopia-choco" role="dialog" aria-modal="true" aria-labelledby="modal-title-hopia-choco">
+  <div class="modal" id="product-modal-hopia-choco" role="dialog" aria-labelledby="modal-title-hopia-choco">
     <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
     <div class="modal-box">
       <a href="#close-modal" aria-label="Close details">&times;</a>
@@ -898,7 +779,7 @@
     </div>
   </div>
 
-  <div class="modal" id="product-modal-toasted-mammon" role="dialog" aria-modal="true" aria-labelledby="modal-title-toasted-mammon">
+  <div class="modal" id="product-modal-toasted-mammon" role="dialog" aria-labelledby="modal-title-toasted-mammon">
     <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
     <div class="modal-box">
       <a href="#close-modal" aria-label="Close details">&times;</a>
@@ -920,7 +801,7 @@
     </div>
   </div>
 
-  <div class="modal" id="product-modal-patatas" role="dialog" aria-modal="true" aria-labelledby="modal-title-patatas">
+  <div class="modal" id="product-modal-patatas" role="dialog" aria-labelledby="modal-title-patatas">
     <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
     <div class="modal-box">
       <a href="#close-modal" aria-label="Close details">&times;</a>
@@ -942,7 +823,7 @@
     </div>
   </div>
 
-  <div class="modal" id="product-modal-cookie-de-longa" role="dialog" aria-modal="true" aria-labelledby="modal-title-cookie-de-longa">
+  <div class="modal" id="product-modal-cookie-de-longa" role="dialog" aria-labelledby="modal-title-cookie-de-longa">
     <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
     <div class="modal-box">
       <a href="#close-modal" aria-label="Close details">&times;</a>
@@ -964,7 +845,7 @@
     </div>
   </div>
 
-  <div class="modal" id="product-modal-special-biscocho" role="dialog" aria-modal="true" aria-labelledby="modal-title-special-biscocho">
+  <div class="modal" id="product-modal-special-biscocho" role="dialog" aria-labelledby="modal-title-special-biscocho">
     <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
     <div class="modal-box">
       <a href="#close-modal" aria-label="Close details">&times;</a>
@@ -986,7 +867,7 @@
     </div>
   </div>
 
-  <div class="modal" id="product-modal-butter-toast" role="dialog" aria-modal="true" aria-labelledby="modal-title-butter-toast">
+  <div class="modal" id="product-modal-butter-toast" role="dialog" aria-labelledby="modal-title-butter-toast">
     <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
     <div class="modal-box">
       <a href="#close-modal" aria-label="Close details">&times;</a>
@@ -1008,7 +889,7 @@
     </div>
   </div>
 
-  <div class="modal" id="product-modal-special-otap" role="dialog" aria-modal="true" aria-labelledby="modal-title-special-otap">
+  <div class="modal" id="product-modal-special-otap" role="dialog" aria-labelledby="modal-title-special-otap">
     <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
     <div class="modal-box">
       <a href="#close-modal" aria-label="Close details">&times;</a>
@@ -1030,7 +911,7 @@
     </div>
   </div>
 
-  <div class="modal" id="product-modal-hopia-onion" role="dialog" aria-modal="true" aria-labelledby="modal-title-hopia-onion">
+  <div class="modal" id="product-modal-hopia-onion" role="dialog" aria-labelledby="modal-title-hopia-onion">
     <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
     <div class="modal-box">
       <a href="#close-modal" aria-label="Close details">&times;</a>
@@ -1052,7 +933,7 @@
     </div>
   </div>
 
-  <div class="modal" id="product-modal-loaf-bread" role="dialog" aria-modal="true" aria-labelledby="modal-title-loaf-bread">
+  <div class="modal" id="product-modal-loaf-bread" role="dialog" aria-labelledby="modal-title-loaf-bread">
     <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
     <div class="modal-box">
       <a href="#close-modal" aria-label="Close details">&times;</a>
@@ -1074,7 +955,7 @@
     </div>
   </div>
 
-  <div class="modal" id="product-modal-chiffon-cake" role="dialog" aria-modal="true" aria-labelledby="modal-title-chiffon-cake">
+  <div class="modal" id="product-modal-chiffon-cake" role="dialog" aria-labelledby="modal-title-chiffon-cake">
     <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
     <div class="modal-box">
       <a href="#close-modal" aria-label="Close details">&times;</a>
@@ -1096,7 +977,7 @@
     </div>
   </div>
 
-  <div class="modal" id="product-modal-chiffon-ube" role="dialog" aria-modal="true" aria-labelledby="modal-title-chiffon-ube">
+  <div class="modal" id="product-modal-chiffon-ube" role="dialog" aria-labelledby="modal-title-chiffon-ube">
     <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
     <div class="modal-box">
       <a href="#close-modal" aria-label="Close details">&times;</a>
@@ -1118,7 +999,7 @@
     </div>
   </div>
 
-  <div class="modal" id="product-modal-pudding" role="dialog" aria-modal="true" aria-labelledby="modal-title-pudding">
+  <div class="modal" id="product-modal-pudding" role="dialog" aria-labelledby="modal-title-pudding">
     <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
     <div class="modal-box">
       <a href="#close-modal" aria-label="Close details">&times;</a>
@@ -1140,7 +1021,7 @@
     </div>
   </div>
 
-  <div class="modal" id="product-modal-macaroni" role="dialog" aria-modal="true" aria-labelledby="modal-title-macaroni">
+  <div class="modal" id="product-modal-macaroni" role="dialog" aria-labelledby="modal-title-macaroni">
     <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
     <div class="modal-box">
       <a href="#close-modal" aria-label="Close details">&times;</a>
@@ -1162,7 +1043,7 @@
     </div>
   </div>
 
-  <div class="modal" id="product-modal-ogoy-ogoy" role="dialog" aria-modal="true" aria-labelledby="modal-title-ogoy-ogoy">
+  <div class="modal" id="product-modal-ogoy-ogoy" role="dialog" aria-labelledby="modal-title-ogoy-ogoy">
     <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
     <div class="modal-box">
       <a href="#close-modal" aria-label="Close details">&times;</a>

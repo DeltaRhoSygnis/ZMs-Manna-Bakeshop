@@ -15,7 +15,7 @@ Zm's Manna Bakeshop is a small-batch bakehouse in P-2 Lumbo, Valencia City, Buki
 - **No build step** — open `index.html` in any browser and it works.
 - **No dependencies** — no framework, no bundler, no npm install.
 - **Responsive** — hand-tuned layouts for 360 / 768 / 1024 / 1440 px.
-- **Accessible** — keyboard-navigable carousel, focus-trapped modal, reduced-motion support.
+- **Accessible** — keyboard-navigable carousel, visible focus, reduced-motion support. The story uses a native non-modal popover; it does not claim a focus trap.
 - **LCP-optimized** — banner image preloaded with high priority; two self-hosted WOFF2 subsets totalling 98 KB, both preloaded, no third-party font request.
 - **Zero JavaScript** — carousel, modals and scroll reveals are pure CSS.
 
@@ -24,11 +24,9 @@ Zm's Manna Bakeshop is a small-batch bakehouse in P-2 Lumbo, Valencia City, Buki
 | Section | Description |
 | --- | --- |
 | `#home` | Full-bleed banner: the brand line and the two entry points |
-| `#craft` | The double bake as a three-step radio timeline — pure CSS, keyboard-reachable |
 | `#products` | Eighteen-product scroll-snap rail, each card a `:target` detail modal |
-| `#dispatch` | Sayre Highway itinerary (`<details name>`) beside the 100 g pouch spec stamp |
-| `#packaging` | Packaging and resale facts for wholesale buyers |
-| `#about` | The bakery, the address, and the map |
+| `#about` | One story cover; its button opens the full, internally scrollable bakehouse story |
+| `#terroir` | The separate double-bake envelope |
 | `#contact` | Contact details, hours, address and the dispatch desk |
 | Footer | Address, hours, credits |
 
@@ -72,8 +70,8 @@ Six external stylesheets, linked directly from `<head>` in cascade order:
 1. `fonts.css` — `@font-face` for the two self-hosted typefaces
 2. `tokens.css` — colors, spacing, typography, shadows, radii, transitions, z-index, breakpoints
 3. `components.css` — buttons, cards, layout, header, footer, modal, skip link
-4. `sections.css` — chapter snapping, banner, carousel, packaging, about, contact
-5. `editorial.css` — editorial grammar, the bake timeline, the dispatch strip
+4. `sections.css` — banner, carousel, story cover, contact
+5. `editorial.css` — editorial grammar, story popover, dispatch strip
 6. `animation.css` — every `@keyframes`, scroll-driven declaration and the reduced-motion policy
 
 No `@import` and no `<style>` blocks: an import chain makes the browser
@@ -82,7 +80,7 @@ attributes either — every declaration lives in one of the six files.
 
 Three rules hold it together:
 
-1. **CSS owns appearance.** There is no JavaScript on the page at all: the carousel is scroll-snap, the modals are `:target`, the scroll reveals are `animation-timeline`.
+1. **CSS and native HTML own interaction.** There is no executable JavaScript on the page: the carousel is scroll-snap, product details use `:target`, and the story, double-bake and journey letters use native popovers.
 2. **One stylesheet per concern.** Tokens for decisions, components for reusable UI, sections for page-specific layout.
 3. **Tokens carry the layout.** Spacing lives in `:root`; change the rhythm in one place.
 
@@ -115,8 +113,7 @@ Three rules hold it together:
 - Visible focus (3 px ring) on all focusable elements
 - Carousel: swipe, drag, and arrow keys inside the scroll box; `aria-roledescription="carousel"`
 - Product modals: `:target` panels with a labelled close control and a full-screen backdrop link; the page scroll locks while one is open
-- Bake timeline: real radio inputs behind the step labels, so arrow keys move between steps
-- Itinerary: native `<details>` summaries, which are keyboard- and screen-reader-operable without ARIA
+- Story: one native, non-modal popover with an internal scroll area, a visible labelled close button and browser Escape behavior. It is not focus-trapped and the page behind is not guaranteed inert.
 - Meaningful `alt` text; decorative images `aria-hidden="true"`
 - `prefers-reduced-motion` respected, including the scroll-driven reveals
 - Heading hierarchy `h1` → `h2` → `h3` (no skipped levels)
@@ -127,8 +124,8 @@ There is no build or test suite. Verify by hand:
 
 1. Open `index.html` or serve with `python3 -m http.server 8899`.
 2. Check at 360 / 768 / 1024 / 1440 px widths.
-3. Tab through the page: header links, hero buttons, the three bake steps, the carousel, each product modal's close and inquire links.
-4. Toggle `prefers-reduced-motion` in DevTools and confirm the artifact plates are still visible and still switch steps.
+3. Tab through the page: header links, hero buttons, the carousel, product details, story opener and popover controls. Check Escape and internal story scrolling.
+4. Toggle `prefers-reduced-motion` in DevTools and confirm content and controls remain visible.
 5. Confirm no console errors and no broken images.
 
 ## License

@@ -71,33 +71,6 @@
   }
 }
 
-/* The story reads as a page turning: a short rise as each part enters.
-   Text starts fully readable, including before the reveal completes. */
-@keyframes storyEnter {
-  from { transform: translateY(18px); }
-  to { transform: none; }
-}
-
-@keyframes storyImageEnter {
-  from { transform: translateY(24px) scale(0.98); opacity: 0.8; }
-  to { transform: none; opacity: 1; }
-}
-
-@supports (animation-timeline: view()) {
-  .story-intro,
-  .story-ledger {
-    animation: storyEnter linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 28%;
-  }
-
-  .story-figure {
-    animation: storyImageEnter linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 34%;
-  }
-}
-
 /* Browsers without scroll-driven animation: all cards stay full size */
 @supports (animation-timeline: view()) {
   .product-card {
@@ -135,19 +108,12 @@ html {
   .modal-box,
   .modal-box > a,
   .scroll-progress,
-  .product-card,
-  .story-intro,
-  .story-figure,
-  .story-ledger,
-  .envelope__letter:popover-open {
+  .product-card {
     transition: none;
     animation: none;
   }
 
-  .product-card,
-  .story-intro,
-  .story-figure,
-  .story-ledger {
+  .product-card {
     transform: none;
     opacity: 1;
   }
@@ -156,30 +122,12 @@ html {
     transform: none;
   }
 
-  .ed-btn {
+  .contact-btn {
     transition: none;
   }
 
-  .ed-btn:hover,
-  .ed-btn:focus-visible {
+  .contact-btn:hover,
+  .contact-btn:focus-visible {
     transform: none;
-  }
-}
-
-/* The letter rises into the top layer when its envelope opens. */
-@keyframes envLetterOut {
-  from {
-    opacity: 0;
-    transform: translateY(24px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .envelope__letter:popover-open {
-    animation: envLetterOut 0.42s var(--ease-out) both;
   }
 }
