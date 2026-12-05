@@ -30,15 +30,6 @@
    its weight and italic style are set where each element needs them.
    ========================================================= */
 
-.section-header {
-  text-align: center;
-  /* Wide enough for a display-size title in Playfair Display ("Contact &
-     Information" sits on one line here), while the description below
-     keeps a readable measure of its own. */
-  max-width: 840px;
-  margin: 0 auto var(--section-head-gap);
-}
-
 /* Optional kicker above a section title. Gold, tracked out, and set in
    the interface face so it reads as a label rather than as display type. */
 .section-kicker {
@@ -48,33 +39,6 @@
   letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--color-accent-text);
-}
-
-.section-title {
-  font-family: var(--font-display);
-  font-size: var(--text-display-heading);
-  font-weight: 400;
-  color: var(--color-text);
-  margin: 0 0 12px;
-  line-height: 1.12;
-  letter-spacing: -0.02em;
-  text-wrap: balance;
-}
-
-.section-desc {
-  font-size: 0.875rem;
-  line-height: var(--leading-normal);
-  color: var(--color-slate-600);
-  max-width: 56ch;
-  margin: 0 auto;
-}
-
-/* Card grids. The children are the cards themselves, so no column
-   classes are needed: the sections that use one set their track count
-   in editorial.css. */
-.grid {
-  display: grid;
-  gap: var(--grid-gap);
 }
 
 /* =========================================================
@@ -549,28 +513,6 @@
   color: var(--color-text);
 }
 
-/* The description is the only prose line in the modal now. */
-.modal-desc {
-  margin: 0 0 1.4rem;
-  font-size: 0.875rem;
-  line-height: var(--leading-relaxed);
-  color: var(--color-slate-600);
-  text-wrap: pretty;
-}
-
-/* Filipino pull-quote: the bakehouse voice, one line per product. */
-.modal-quote {
-  margin: 0 0 1.4rem;
-  padding-left: 14px;
-  border-left: 2px solid var(--color-gold-300);
-  font-family: var(--font-display);
-  font-style: italic;
-  font-size: 0.95rem;
-  line-height: 1.45;
-  color: var(--color-navy-900);
-  text-wrap: pretty;
-}
-
 /* Spec list. Each row is a div in the dl; dt and dd style themselves. */
 .spec {
   display: flex;
@@ -601,32 +543,6 @@
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--color-slate-700);
-}
-
-/* The one route out of a product modal that is not "close": straight to
-   the order desk. A buyer reading a spec sheet should not have to hunt
-   for the phone number afterwards. */
-.modal-inquire {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 12px 26px;
-  border: 1px solid var(--color-navy-900);
-  border-radius: var(--radius-full);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  color: var(--color-navy-900);
-  transition: background-color var(--transition-base), color var(--transition-base);
-}
-
-.modal-inquire:hover,
-.modal-inquire:focus-visible {
-  background-color: var(--color-navy-900);
-  color: var(--color-cream-50);
 }
 
 /* Page scroll lock while a modal is open (replaces the old JS class) */
@@ -745,15 +661,6 @@ html:has(.modal:target) {
   .header nav a {
     font-size: 0.6875rem;
     letter-spacing: 0;
-  }
-}
-
-/* At the smallest phones the craft link has a same-page alternative: the
-   story band sits immediately below the hero. Keep the remaining three
-   nav targets at a legible size instead of shrinking the type. */
-@media (max-width: 340px) {
-  .nav-craft {
-    display: none;
   }
 }
 

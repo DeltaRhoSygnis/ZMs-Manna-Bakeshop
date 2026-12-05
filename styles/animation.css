@@ -25,6 +25,25 @@
   to   { transform: scaleX(1); }
 }
 
+/* A brief welcome on load, with the headline always readable. */
+@keyframes heroRise {
+  from { transform: translateY(16px); }
+  to { transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .banner-inner > h1,
+  .banner-motto,
+  .banner-lede,
+  .banner-actions {
+    animation: heroRise 0.65s var(--ease-out) both;
+  }
+
+  .banner-motto { animation-delay: 0.08s; }
+  .banner-lede { animation-delay: 0.16s; }
+  .banner-actions { animation-delay: 0.24s; }
+}
+
 /* ---------------------------------------------------------
    PRODUCT RAIL — centre emphasis
    The card in the middle of the screen grows and takes the gold
@@ -33,14 +52,14 @@
    --------------------------------------------------------- */
 @keyframes cardFocus {
   0%, 100% {
-    transform: scale(0.86);
-    opacity: 0.88;
+    transform: scale(0.94);
+    opacity: 0.96;
     border-color: rgba(19, 52, 82, 0.12);
     box-shadow: var(--shadow-sm);
   }
   35%, 65% {
-    transform: scale(0.9);
-    opacity: 0.94;
+    transform: scale(0.97);
+    opacity: 0.98;
   }
   50% {
     transform: scale(1);
@@ -52,34 +71,38 @@
   }
 }
 
+/* The story reads as a page turning: a short rise as each part enters.
+   Text starts fully readable, including before the reveal completes. */
+@keyframes storyEnter {
+  from { transform: translateY(18px); }
+  to { transform: none; }
+}
+
+@keyframes storyImageEnter {
+  from { transform: translateY(24px) scale(0.98); opacity: 0.8; }
+  to { transform: none; opacity: 1; }
+}
+
+@supports (animation-timeline: view()) {
+  .story-intro,
+  .story-ledger {
+    animation: storyEnter linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 28%;
+  }
+
+  .story-figure {
+    animation: storyImageEnter linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 34%;
+  }
+}
+
 /* Browsers without scroll-driven animation: all cards stay full size */
 @supports (animation-timeline: view()) {
   .product-card {
     animation: cardFocus linear both;
     animation-timeline: view(inline);
-  }
-}
-
-/* ---------------------------------------------------------
-   ARTIFACT ENTRANCE — the two interactive chapters
-   One authored moment per chapter: the plate resolves out of a
-   soft blur as it rises into view. Scroll-driven, so it needs no
-   observer and costs nothing on load.
-   --------------------------------------------------------- */
-@keyframes artifactIn {
-  from {
-    opacity: 0;
-    transform: translateY(22px) scale(0.985);
-    filter: blur(6px);
-  }
-}
-
-@supports (animation-timeline: view()) {
-  .bake-artifact,
-  .dispatch-grid {
-    animation: artifactIn linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 26%;
   }
 }
 
@@ -111,16 +134,22 @@ html {
   .modal,
   .modal-box,
   .modal-box > a,
-  .scroll-progress {
+  .scroll-progress,
+  .product-card,
+  .story-intro,
+  .story-figure,
+  .story-ledger,
+  .envelope__letter:popover-open {
     transition: none;
     animation: none;
   }
 
-  /* Scroll-driven reveals are timeline-based: the global duration reset
-     does not stop them, so they are switched off by name. */
-  .bake-artifact,
-  .dispatch-grid {
-    animation: none;
+  .product-card,
+  .story-intro,
+  .story-figure,
+  .story-ledger {
+    transform: none;
+    opacity: 1;
   }
 
   .modal-box {
@@ -134,5 +163,23 @@ html {
   .ed-btn:hover,
   .ed-btn:focus-visible {
     transform: none;
+  }
+}
+
+/* The letter rises into the top layer when its envelope opens. */
+@keyframes envLetterOut {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .envelope__letter:popover-open {
+    animation: envLetterOut 0.42s var(--ease-out) both;
   }
 }
