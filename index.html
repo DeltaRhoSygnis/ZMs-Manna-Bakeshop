@@ -1,15 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- UTF-8 supports accented letters and symbols. The viewport tag fits the layout to the device width. -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <!-- The title names the browser tab. The description summarizes the page for search engines. -->
   <title>Zm's Manna Bakeshop — Toasted Biscocho, Hopia &amp; Mammon | Valencia City</title>
   <meta name="description" content="Toasted biscocho, hopia and mammon baked in small batches in P-2 Lumbo, Valencia City, Bukidnon. 100 g retail pouches and wholesale cartons across Mindanao. Call 0926-177-4681.">
+  <!-- Sets the browser toolbar color on devices that support it. -->
   <meta name="theme-color" content="#fbf7ee">
+  <!-- Preferred address for this page when search engines find it at multiple URLs. -->
   <link rel="canonical" href="https://zms-manna-bakeshop.pages.dev/">
 
-  <!-- Link previews: Facebook is how this bakery actually gets shared -->
+  <!-- Open Graph supplies the title, description, and image used in Facebook link previews.
+       The image uses an absolute URL so sharing services can fetch it directly. -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Zm's Manna Bakeshop">
   <meta property="og:title" content="Zm's Manna Bakeshop — toasted biscocho, hopia &amp; mammon, Valencia City">
@@ -20,9 +25,11 @@
   <meta property="og:locale" content="en_PH">
   <meta name="twitter:card" content="summary_large_image">
 
+  <!-- Small bakery icon displayed in the browser tab. -->
   <link rel="icon" href="assets/favicon.ico">
 
-  <!-- banner is the LCP image: fetch it as early as possible -->
+  <!-- Preload starts downloading the main banner before the browser reaches the body.
+       Keep this URL in sync with the banner image below. -->
   <link rel="preload" as="image" href="assets/banner.webp" fetchpriority="high">
 
   <!-- Self-hosted typefaces (105 KB, latin subset): Playfair Display for
@@ -42,8 +49,10 @@
   <link rel="stylesheet" href="styles/components.css?v=34">
   <link rel="stylesheet" href="styles/sections.css?v=34">
   <link rel="stylesheet" href="styles/editorial.css?v=34">
-  <link rel="stylesheet" href="styles/animation.css?v=34">
+  <link rel="stylesheet" href="styles/animation.css?v=35">
 
+  <!-- Structured data gives search engines the bakery address, phone number, and hours.
+       If these details change, update the visible contact details, story reader, and footer too. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -71,12 +80,14 @@
 </head>
 <body>
 
+  <!-- Keyboard users can skip the header and jump straight to the main content. -->
   <a href="#main" class="skip-link">Skip to content</a>
 
   <!-- 1. Header and navigation -->
   <header class="header" role="banner">
     <div class="container">
 
+      <!-- The logo links to the banner. Its aria-label gives the link a name for screen readers. -->
       <a href="#home" class="logo" aria-label="Zm's Manna Bakeshop - Home">
         <img src="assets/ZmsLogo.webp" alt="" aria-hidden="true">
         <span>
@@ -85,6 +96,7 @@
         </span>
       </a>
 
+      <!-- Each link jumps to the section with the matching ID. -->
       <nav aria-label="Main navigation">
         <ul>
           <li><a href="#home">Home</a></li>
@@ -94,16 +106,22 @@
         </ul>
       </nav>
 
-      <a href="#contact" class="btn btn-dark">Inquire wholesale</a>
+      <!-- Shortcut from the header to wholesale contact information. -->
+      <a href="#contact" class="btn btn-banner-primary">Contact Us</a>
 
     </div>
+    <!-- CSS fills this decorative bar as the visitor scrolls down the page. -->
     <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
+  <!-- The skip link lands here. Each major section uses aria-labelledby to take its
+       accessible name from the heading with the matching ID. -->
   <main id="main">
 
   <!-- 2. Banner: full-bleed image, scrim and grain overlays -->
   <section class="banner" id="home" aria-labelledby="banner-headline">
+    <!-- Width and height tell the browser the photo’s proportions before it loads.
+         Alt text describes the photo. fetchpriority gives its download a higher priority. -->
     <img
       src="assets/banner.webp"
       alt="Zm's Manna biscuit pouches arranged on a wooden table beside coffee and fresh biscuits"
@@ -112,9 +130,12 @@
       fetchpriority="high"
       decoding="async"
     >
+    <!-- The scrim darkens the photo for readable text. The grain adds texture.
+         Both layers are decorative and hidden from assistive technology. -->
     <div class="banner-scrim" aria-hidden="true"></div>
     <div class="banner-grain" aria-hidden="true"></div>
 
+    <!-- Text layer with the main heading, bakery motto, and introduction. -->
     <div class="container banner-inner">
       <h1 id="banner-headline">
         The Golden Crunch of Valencia.
@@ -123,10 +144,10 @@
       <p class="banner-motto">&ldquo;Love at first bite!&rdquo;</p>
 
       <p class="banner-lede">
-        Twice-toasted biscocho and hearth pastries, baked every dawn in P-2 Lumbo with
-        real butter and Bukidnon cane sugar.
+        Zm's Manna Bakeshop provides quality baked biscuits toasted bread and pasalubong favorites, produced in P-2 Lumbo, Valencia City, Bukidnon for individual customers to bulk wholesaler buyers across Mindanao.
       </p>
 
+      <!-- Send shoppers to the product list and wholesale buyers to the contact section. -->
       <div class="banner-actions">
         <a href="#products" class="btn btn-banner-primary">Explore specialties</a>
         <a href="#contact" class="btn btn-banner-ghost">Wholesale &amp; reseller inquiries</a>
@@ -141,8 +162,10 @@
       <h2 class="collection-title" id="products-title">Take home a taste of Valencia.</h2>
     </div>
 
-    <!-- each card is a link to its modal (:target), the carousel is pure CSS -->
+    <!-- The viewport scrolls horizontally. The track lays out the cards in one row,
+         and CSS scroll snapping lines up a card as scrolling settles. -->
     <div class="showcase">
+      <!-- tabindex lets keyboard users focus the carousel and scroll through the cards. -->
       <div
         class="showcase-viewport"
         tabindex="0"
@@ -150,6 +173,11 @@
         aria-roledescription="carousel"
         aria-label="Baked favorites. Swipe or scroll sideways to browse."
       >
+        <!-- Every product card follows this format.
+             The media block holds the badge and photo. The body holds the category, name,
+             and package information. The whole card is a link, including the Details label.
+             To add a product, copy a card and a details panel. Give the panel a unique ID,
+             point the card's href to that ID with a leading #, and update the image and alt text. -->
         <ul class="showcase-track">
 
           <li>
@@ -516,11 +544,13 @@
       </div>
     </div>
 
+    <!-- On-page instructions for browsing the carousel and opening a card. -->
     <div class="container">
       <p>Swipe or scroll sideways &middot; tap a card for details</p>
     </div>
   </section>
 
+  <!-- Decorative divider between major sections. aria-hidden keeps the star out of screen reader output. -->
   <div class="section-divider" aria-hidden="true"><span>✦</span></div>
 
   <!-- The bakehouse story: one invitation, one scrollable reading room. -->
@@ -530,11 +560,13 @@
         <p class="story-portal__eyebrow">From our bakehouse in Lumbo</p>
         <h2 id="story-portal-title">The story behind <em>every bite.</em></h2>
         <p>Follow the bread from its second bake to the pouch you take home, and meet the Valencia City bakehouse where it begins.</p>
+        <!-- The button opens the story reader by referencing its popover ID. -->
         <button class="story-portal__open" type="button" popovertarget="bakehouse-story">Step inside our story <span aria-hidden="true">→</span></button>
         <div class="story-portal__meta"><span>Valencia City · Bukidnon</span>
           <span>Est. 2018</span>
         </div>
       </div>
+      <!-- The photo and stamp are decorative. The adjacent text introduces the story. -->
       <div class="story-portal__visual" aria-hidden="true">
         <img class="story-portal__photo" src="assets/banner.webp" alt="" width="1375" height="767" loading="eager" decoding="async">
         <div class="story-portal__stamp">Baked<br>in Lumbo<span>✦</span>
@@ -544,17 +576,23 @@
     </div>
   </section>
 
+  <!-- The browser handles opening and closing this popover.
+       The close button uses the same target ID as the opening button. -->
   <div class="story-reader" id="bakehouse-story" popover role="dialog" aria-labelledby="reader-title">
+    <!-- The close button receives focus when the story reader opens. -->
     <div class="story-reader__bar">
       <span>Zm&rsquo;s Manna · The bakehouse journal</span>
       <button type="button" class="story-reader__close" popovertarget="bakehouse-story" popovertargetaction="hide" aria-label="Close the bakehouse story" autofocus>Close <span aria-hidden="true">×</span></button>
     </div>
+    <!-- Scrollable story content with an introduction, three chapters, and an about section. -->
     <div class="story-reader__body">
       <header class="story-reader__intro">
         <p class="story-reader__eyebrow">Valencia City · Bukidnon</p>
         <h2 id="reader-title">From our ovens <em>to your table.</em></h2>
         <p>Everything starts at our bakehouse in Purok 2 Malinawon, Barangay Lumbo. Explore how we bake, pack, and share a little of Valencia.</p>
       </header>
+      <!-- Each chapter is an article. In chapters with a photo, figure groups the image
+           with its caption. Lazy loading lets the browser defer those images until needed. -->
       <article class="story-reader__chapter" id="reader-bake">
         <div>
           <span class="story-reader__number">01 / How we bake</span>
@@ -590,11 +628,13 @@
         </div>
         <p class="story-reader__note">“Wherever you&rsquo;re headed, take a little Valencia with you.”<small>— A note from the bakehouse</small></p>
       </article>
+      <!-- Bakery background followed by directions, hours, and a phone link. -->
       <section class="story-reader__about" aria-labelledby="reader-about-title">
         <span class="story-reader__number">About us</span>
         <h3 id="reader-about-title">Proudly from <em>Valencia City.</em></h3>
         <p>Zm&rsquo;s Manna Bakeshop has called Valencia City home since 2018. In Purok 2 Malinawon, our team shapes, toasts, and packs each batch. What began as a neighbourhood treat now travels down the Sayre Highway with the people who visit Valencia.</p>
         <blockquote>“We bake what we would be proud to bring home to our own tables.”</blockquote>
+        <!-- The map link opens a search for the bakery rather than embedding a map. -->
         <div class="story-reader__map">
           <span class="story-reader__map-pin" aria-hidden="true">✦</span>
           <strong>Find us in Lumbo</strong>
@@ -614,12 +654,17 @@
   <!-- 4. Contact and wholesale desk -->
   <section id="contact" class="section" aria-labelledby="contact-title">
     <div class="container">
+      <!-- Introduces the types of questions visitors can ask the bakehouse. -->
       <div class="contact-head">
         <p class="contact-eyebrow contact-eyebrow--dots">Get in touch</p>
         <h2 class="contact-title" id="contact-title">Contact &amp; wholesale inquiries</h2>
         <p class="contact-sub">Call or message us about products, wholesale cartons, and delivery.</p>
       </div>
 
+      <!-- Each contact card uses the same layout for an icon, label, details, and action link.
+           The icon SVGs are decorative because the labels identify each contact option.
+           Phone links open the dialer. External links use target="_blank" for a new tab
+           and rel="noopener" to keep the new tab from accessing this page. -->
       <ul class="contact-grid">
         <li>
           <article class="contact-card">
@@ -686,13 +731,16 @@
         </li>
       </ul>
 
+      <!-- The wholesale panel groups the dispatch phone number and business hours. -->
       <section class="contact-desk contact-dark" aria-labelledby="desk-title">
+        <!-- Explains what wholesale buyers can ask about before placing an order. -->
         <div class="contact-desk-main">
           <p class="contact-eyebrow contact-eyebrow--dark contact-eyebrow--dots">Wholesale orders</p>
           <h3 class="contact-desk-title" id="desk-title">Need a carton quote or delivery details?</h3>
           <p class="contact-desk-copy">Call the bakehouse to ask about available batches, pickup, and delivery across Mindanao.</p>
         </div>
 
+        <!-- The tel links hand the phone number to the device’s calling app. -->
         <div class="contact-desk-side">
           <p class="contact-hotline-label">Direct hotline</p>
           <a class="contact-hotline" href="tel:+639261774681">0926-177-4681</a>
@@ -707,16 +755,20 @@
 
   <!-- Footer -->
   <footer class="footer" id="footer">
+    <!-- The footer repeats key page links and keeps the address and hours easy to find. -->
     <div class="container">
+      <!-- Gives visitors a shortcut back to the product collection. -->
       <div class="footer-invitation">
         <div><span class="footer-overline">A little piece of Valencia</span><h2>Good things are <em>better shared.</em></h2></div>
         <a href="#products" class="footer-cta">Explore the bakes <span aria-hidden="true">→</span></a>
       </div>
+      <!-- Groups the bakery name, section links, and practical details for visiting. -->
       <div class="footer-main">
         <div class="footer-brand">
           <div><strong>Zm&rsquo;s Manna</strong><span>Valencia City · Bukidnon</span></div>
           <p>A taste of home, made to share.</p>
         </div>
+        <!-- This label distinguishes footer navigation from the main navigation. -->
         <nav class="footer-nav" aria-label="Footer navigation">
           <span class="footer-label">Explore</span>
           <a href="#products">Our products</a>
@@ -730,11 +782,20 @@
           <span>Mon–Sat · 7:00 AM–6:00 PM</span>
         </div>
       </div>
+      <!-- Copyright, site credits, and a link back to the banner. -->
       <div class="footer-bottom"><span>&copy; 2026 Zm&rsquo;s Manna Bakeshop</span><span>Built by Jay Bonita, Val Ian Dandasan, JJ Bote.</span><a href="#home">Back to top ↑</a></div>
     </div>
   </footer>
 
   <!-- Product details modals -->
+  <!-- Every product details panel follows this format.
+       CSS :target shows the panel whose ID matches the part of the URL after #.
+       The first link covers the backdrop so clicking outside the box closes it.
+       That link and the × button both switch the URL fragment to #close-modal,
+       which matches no panel. tabindex="-1" keeps the backdrop out of the Tab order.
+       The product heading names the dialog through aria-labelledby. Use a unique heading ID
+       for each panel and reference it on the dialog.
+       The description list pairs each detail label (dt) with its value (dd). -->
   <div class="modal" id="product-modal-toasted-biscocho" role="dialog" aria-labelledby="modal-title-toasted-biscocho">
     <a href="#close-modal" aria-label="Close details" tabindex="-1"></a>
     <div class="modal-box">

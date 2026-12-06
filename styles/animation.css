@@ -10,124 +10,111 @@
    neutralise transitions declared in earlier files.
    ========================================================= */
 
-/* ---------------------------------------------------------
-   SCROLL PROGRESS BAR
-   Laid out in components.css; here it is tied to the document
-   scroll position.
-   --------------------------------------------------------- */
-.scroll-progress {
-  animation: growProgress linear;
-  animation-timeline: scroll();
-}
-
 @keyframes growProgress {
   from { transform: scaleX(0); }
-  to   { transform: scaleX(1); }
+  to { transform: scaleX(1); }
 }
 
 /* A brief welcome on load, with the headline always readable. */
 @keyframes heroRise {
-  from { transform: translateY(16px); }
+  from { transform: translateY(8px); }
   to { transform: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
   .banner-inner > h1,
   .banner-motto,
   .banner-lede,
   .banner-actions {
-    animation: heroRise 0.65s var(--ease-out) both;
+    animation: heroRise var(--transition-spring) backwards;
   }
 
-  .banner-motto { animation-delay: 0.08s; }
-  .banner-lede { animation-delay: 0.16s; }
-  .banner-actions { animation-delay: 0.24s; }
+  .banner-motto { animation-delay: 60ms; }
+  .banner-lede { animation-delay: 120ms; }
+  .banner-actions { animation-delay: 180ms; }
+
+  @supports (animation-timeline: scroll(root block)) {
+    .scroll-progress {
+      animation: growProgress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
 }
 
 /* ---------------------------------------------------------
    PRODUCT RAIL — centre emphasis
-   The card in the middle of the screen grows and takes the gold
-   ring; its neighbours sit slightly smaller and a touch softer,
-   but stay fully readable. Driven by scroll position, no JS.
+   Measure the unscaled snap item. Only scale the card and fade
+   its gold ring, so text stays opaque and shadows stay static.
    --------------------------------------------------------- */
 @keyframes cardFocus {
-  0%, 100% {
-    transform: scale(0.94);
-    opacity: 0.96;
-    border-color: rgba(19, 52, 82, 0.12);
-    box-shadow: var(--shadow-sm);
-  }
-  35%, 65% {
-    transform: scale(0.97);
-    opacity: 0.98;
-  }
-  50% {
-    transform: scale(1);
-    opacity: 1;
-    border-color: rgba(244, 193, 15, 0.95);
-    box-shadow:
-      var(--shadow-xl),
-      0 0 0 1px rgba(244, 193, 15, 0.55);
-  }
+  0%, 100% { transform: scale(0.97); }
+  50% { transform: none; }
 }
 
-/* Browsers without scroll-driven animation: all cards stay full size */
-@supports (animation-timeline: view()) {
-  .product-card {
-    animation: cardFocus linear both;
-    animation-timeline: view(inline);
-  }
+@keyframes cardRing {
+  0%, 30%, 70%, 100% { opacity: 0; }
+  50% { opacity: 1; }
 }
 
-/* ---------------------------------------------------------
-   SMOOTH SCROLLING
-   Moved here from tokens.css so the motion policy is one file.
-   --------------------------------------------------------- */
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  @supports (view-timeline: --product-in-view inline) and (animation-timeline: --product-in-view) {
+    .showcase-track > li {
+      view-timeline: --product-in-view inline;
+    }
+
+    .product-card {
+      position: relative;
+      animation: cardFocus ease-in-out both;
+      animation-timeline: --product-in-view;
+    }
+
+    .product-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      border: 2px solid var(--color-border-focus);
+      border-radius: inherit;
+      opacity: 0;
+      pointer-events: none;
+      animation: cardRing linear both;
+      animation-timeline: --product-in-view;
+    }
+  }
 }
 
 /* ---------------------------------------------------------
    REDUCED MOTION
-   One policy for the whole site: collapse durations, switch off
-   scroll-driven motion, and drop the transforms that only exist
-   to animate. Anything that still needs a special case goes in
-   this block, never back into the component file.
+   Keep state changes immediate and leave layout transforms such
+   as the skip link and static photo rotations in place.
    --------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
     scroll-behavior: auto !important;
   }
 
-  .modal,
+  .scroll-progress {
+    display: none;
+  }
+
   .modal-box,
-  .modal-box > a,
-  .scroll-progress,
-  .product-card {
-    transition: none;
-    animation: none;
-  }
-
-  .product-card {
-    transform: none;
-    opacity: 1;
-  }
-
-  .modal-box {
+  .btn:is(:hover, :focus, :focus-visible),
+  .contact-btn:is(:hover, :focus-visible),
+  .story-portal__open:hover,
+  .footer-cta:hover,
+  .product-card:hover .product-details-link svg {
     transform: none;
   }
 
-  .contact-btn {
-    transition: none;
-  }
-
-  .contact-btn:hover,
-  .contact-btn:focus-visible {
-    transform: none;
+  .modal-box > a:hover {
+    rotate: none;
   }
 }
