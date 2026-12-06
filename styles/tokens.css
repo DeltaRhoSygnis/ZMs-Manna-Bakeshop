@@ -265,7 +265,7 @@ html {
   /* Chapters snap, but only by proximity: the long contact band and the
      product rail must keep scrolling freely. scroll-padding keeps a snapped
      section top clear of the sticky header. */
-  scroll-padding-top: calc(var(--header-h) + 1.5rem);
+  scroll-padding-top: var(--header-h);
   scroll-snap-type: y proximity;
   -webkit-text-size-adjust: 100%;
 }

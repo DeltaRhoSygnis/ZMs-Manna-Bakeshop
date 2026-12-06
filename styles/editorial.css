@@ -503,7 +503,7 @@
   width: 77%;
   height: 480px;
   object-fit: cover;
-  border-radius: 45% 45% 12px 12px;
+  border-radius: 50% 48px 50% 0;
   box-shadow: 0 22px 45px #62492829;
   transform: rotate(3deg);
 }
@@ -668,3 +668,11 @@
 .story-reader__map > span:nth-of-type(2) { color: var(--color-slate-600); font-size: .8rem; }
 .story-reader__map a { margin-top: 8px; font-size: .78rem; font-weight: 700; text-underline-offset: 4px; }
 .story-portal__photo { object-position: 52% center; }
+
+/* Phones: let the story cover fit one screen */
+@media (max-width: 760px) {
+  .story-portal__layout { padding-block: 32px; gap: 24px; }
+  .story-portal h2 { margin: 12px 0 16px; }
+  .story-portal__visual { min-height: 0; }
+  .story-portal__photo { height: clamp(170px, 26svh, 330px); }
+}
