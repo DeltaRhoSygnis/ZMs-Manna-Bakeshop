@@ -1,0 +1,171 @@
+/* =========================================================
+   BANNER (final): text on cream at the left, photo at the right.
+   This ONE block replaces every banner patch pasted before it.
+   Keep it at the very END of sections.css.
+   Tweak: photo width (--banner-photo-w), text width (--banner-text-w).
+   ========================================================= */
+.banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(640px, 100vh - var(--header-h), 1000px);
+  min-height: clamp(640px, 100svh - var(--header-h), 1000px);
+  overflow: hidden;
+  --banner-photo-w:68%;
+  --banner-text-w: 30rem;
+  background: var(--color-cream-100);
+  color: var(--color-text);
+}
+
+/* 2. photo: right side, left edge melts into the cream */
+.banner > img {
+  position: absolute;
+  inset: auto 0 0 auto;
+  z-index: 1;
+  width: var(--banner-photo-w);
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+}
+
+.banner > .container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding-block: clamp(64px, 10vh, 112px);
+}
+
+/* 3. text: pinned left, navy, plain sans paragraph */
+.banner-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 1280px;
+  margin-inline: auto;
+  text-align: left;
+}
+
+/* One line at every width. The size is fluid so the sentence never
+   wraps; the floor keeps it readable at 320 px. */
+.banner h1 {
+  font-family: var(--font-display);
+  max-width: none;
+  font-size: clamp(2.2rem, 3.6vw, 3.5rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--color-text);
+  margin: 0 0 22px;
+}
+
+.banner-inner > *,
+.banner h1 {
+  margin-inline: 0;
+  max-width: min(100%, var(--banner-text-w));
+}
+
+.banner-lede {
+  width: 100%;
+  max-width: var(--banner-text-w);   /* same width as the heading and buttons */
+  margin: 0 0 18px;                  /* no auto: stays on the left */
+  text-align: justify;
+  font: normal clamp(1rem, .94rem + .3vw, 1.125rem) / 1.625 var(--font-ui);
+  color: var(--color-text);
+}
+
+.banner-actions { 
+  display: flex;
+  flex-wrap: wrap; 
+  justify-content: flex-start;
+  gap: 14px;
+}
+
+.banner-motto { 
+  margin: -4px 0 22px;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1rem, 0.8rem + 1.2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: var(--color-navy-600);
+  text-shadow: 0 1px 14px rgba(6, 20, 34, 0.45); 
+}
+
+/* banner button variants */
+.btn-banner-primary {
+  background-color: var(--color-amber-raw);
+  border-color: var(--color-amber-raw);
+  color: #142129;
+  box-shadow: 0 10px 26px rgba(9, 30, 49, 0.34);
+}
+
+/* 4. ghost button on cream */
+.btn-banner-ghost {
+  background: transparent;
+  border-color: var(--color-text);
+  color: var(--color-text);
+}
+
+.btn-banner-primary:hover,
+.btn-banner-primary:focus {
+  background-color: var(--color-amber-dark);
+  border-color: var(--color-amber-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(9, 30, 49, 0.40);
+}
+
+.btn-banner-ghost:hover,
+.btn-banner-ghost:focus {
+  background: var(--color-text);
+  border-color: var(--color-text-inverse);
+  color: var(--color-text-inverse);
+  transform: translateY(-2px);
+}
+
+/* 5. tablets & phones: text first, photo band underneath */
+@media (max-width: 900px) {
+  .banner { flex-direction: column; align-items: stretch; min-height: 0; }
+  .banner > .container { padding-block: 40px 28px; }
+  .banner > img {
+    position: static;
+    order: 2;
+    width: 100%;
+    height: clamp(220px, 52vw, 380px);
+    object-fit: cover;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  .banner-inner > *,
+  .banner h1 { max-width: 100%; }
+}
+
+@media (max-width: 560px) {
+  .banner {
+    min-height: 0;
+  }
+
+  .banner > .container {
+    padding-block: clamp(56px, 12vh, 88px);
+  }
+
+  .banner h1 {
+    font-size: clamp(1rem, 6vw, 2.4rem);
+  }
+
+  .banner-lede {
+    font-size: clamp(1rem, 4.8vw, 1.5rem);
+  }
+
+  .banner-actions {
+    width: 100%;
+  }
+
+  .banner-actions .btn {
+    flex: 1 1 100%;
+  }
+}
