@@ -384,6 +384,9 @@
   color: var(--color-text);
 }
 
+.modal-box p { margin: 0 0 1rem; }          
+.modal-box p:last-child { margin-bottom: 0; }
+
 /* Spec list. Each row is a div in the dl; dt and dd style themselves. */
 .spec {
   display: flex;

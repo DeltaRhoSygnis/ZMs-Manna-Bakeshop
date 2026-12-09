@@ -52,14 +52,18 @@
 /* One line at every width. The size is fluid so the sentence never
    wraps; the floor keeps it readable at 320 px. */
 .banner h1 {
-  font-family: var(--font-display);
-  max-width: none;
-  font-size: clamp(2.2rem, 3.6vw, 3.5rem);
-  font-weight: 400;
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  color: var(--color-text);
+  max-width: 100%;
   margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-weight: 400;                       
+  letter-spacing: -.025em;
+  line-height: 1.06;
+  font-size: clamp(3.5rem, 6vw, 6rem);
+}
+
+.banner h1 em {
+  white-space: nowrap; 
+  font-style: italic; font-weight: 400; color: #9a702e; 
 }
 
 .banner-inner > *,
@@ -69,12 +73,13 @@
 }
 
 .banner-lede {
-  width: 100%;
-  max-width: var(--banner-text-w);   /* same width as the heading and buttons */
-  margin: 0 0 18px;                  /* no auto: stays on the left */
-  text-align: justify;
-  font: normal clamp(1rem, .94rem + .3vw, 1.125rem) / 1.625 var(--font-ui);
-  color: var(--color-text);
+  max-width: min(38ch, var(--banner-text-w));   
+  margin: 0 0 22px;
+  text-align: justify;                          
+  hyphens: manual;
+  color: var(--color-slate-600);
+  font-size: 1.06rem;
+  line-height: 1.6;
 }
 
 .banner-actions { 
@@ -92,7 +97,7 @@
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: 0.01em;
-  color: var(--color-navy-600);
+  color: var(--color-gold-400);
   text-shadow: 0 1px 14px rgba(6, 20, 34, 0.45); 
 }
 
@@ -129,43 +134,44 @@
 
 /* 5. tablets & phones: text first, photo band underneath */
 @media (max-width: 900px) {
-  .banner { flex-direction: column; align-items: stretch; min-height: 0; }
+  .banner { 
+    flex-direction: column; 
+    align-items: stretch; 
+   }
+   
   .banner > .container { padding-block: 40px 28px; }
   .banner > img {
     position: static;
     order: 2;
     width: 100%;
     height: clamp(220px, 52vw, 380px);
+    margin-top: auto;
     object-fit: cover;
     mask-image: none;
     -webkit-mask-image: none;
+    margin-top:auto
   }
   .banner-inner > *,
   .banner h1 { max-width: 100%; }
 }
 
-@media (max-width: 560px) {
-  .banner {
-    min-height: 0;
+@media (max-width: 760px) {
+  .banner > .container { padding-block: 52px 32px; }   /* same top and bottom space as the story */
+
+  .banner-motto {                          /* same look as .story-portal__eyebrow */
+    font: 700 .68rem/1.5 var(--font-ui);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #8a6426;
   }
 
-  .banner > .container {
-    padding-block: clamp(56px, 12vh, 88px);
+  .banner h1 {                             /* same size as .story-portal h2 on phones */
+    max-width: 100%;
+    margin: 16px 0 22px;
+    font-size: clamp(2.8rem, 12vw, 4.3rem);
   }
 
-  .banner h1 {
-    font-size: clamp(1rem, 6vw, 2.4rem);
-  }
+  .banner-lede { max-width: 43ch; margin-bottom: 28px; font-size: 1.06rem; }
 
-  .banner-lede {
-    font-size: clamp(1rem, 4.8vw, 1.5rem);
-  }
-
-  .banner-actions {
-    width: 100%;
-  }
-
-  .banner-actions .btn {
-    flex: 1 1 100%;
-  }
+  .banner-actions .btn { flex: 1 1 100%; }   /* buttons fit their text instead of full width */
 }
